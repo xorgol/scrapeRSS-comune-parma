@@ -5,9 +5,10 @@ from dataclasses import dataclass
 from datetime import datetime, timezone
 from enum import Enum
 from pathlib import Path
+import re
 import sys
 import time
-from urllib.parse import urljoin, urlparse, urlunparse
+from urllib.parse import quote, urljoin, urlparse, urlunparse
 
 import requests
 import rfeed
@@ -25,7 +26,9 @@ class SourceMode(str, Enum):
 
     AUTO = "auto"
     PLONE_API = "plone_api"
+    OPENCITY_API = "opencity_api"
     BOOTSTRAP_HTML = "bootstrap_html"
+    NATIVE_RSS = "native_rss"
 
 
 class NonRetryableHttpError(RuntimeError):
@@ -52,6 +55,12 @@ SEARCH_ENDPOINT = "@search"
 SORT_FIELD = "effective"
 SORT_ORDER = "descending"
 
+OPENCITY_SEARCH_PREFIX = "/api/opendata/v2/content/search/"
+OPENCITY_OBJECT_PREFIX = "/openpa/object/"
+OPENCITY_NODE_PREFIX = "/content/view/full/"
+OPENCITY_DEFAULT_LANG = "ita-IT"
+OPENCITY_QUERY_TEMPLATE = "classes [article] sort [published=>desc] limit {limit}"
+
 JSON_ACCEPT_HEADER = "application/json"
 HTML_ACCEPT_HEADER = "text/html,application/xhtml+xml"
 USER_AGENT = "pyRSS-FeedGenerator/2.0"
@@ -72,6 +81,15 @@ KEY_DESCRIPTION = "description"
 KEY_EFFECTIVE = "effective"
 KEY_DATE = "Date"
 
+KEY_SEARCH_HITS = "searchHits"
+KEY_METADATA = "metadata"
+KEY_DATA = "data"
+KEY_NAME = "name"
+KEY_PUBLISHED = "published"
+KEY_OBJECT_ID = "id"
+KEY_MAIN_NODE_ID = "mainNodeId"
+KEY_ABSTRACT = "abstract"
+
 SELECTOR_CARD = ".card"
 SELECTOR_CARD_TITLE = ".card-title"
 SELECTOR_CARD_TEXT = ".card-text"
@@ -80,6 +98,9 @@ TAG_TIME = "time"
 ATTR_HREF = "href"
 ATTR_DATETIME = "datetime"
 SKELETON_PLACEHOLDER = "-"
+
+HTML_TAG_PATTERN = re.compile(r"<[^>]+>")
+WHITESPACE_PATTERN = re.compile(r"\s+")
 
 UTC_Z_SUFFIX = "Z"
 UTC_OFFSET_SUFFIX = "+00:00"
@@ -94,12 +115,14 @@ class FeedConfig:
     default_url: str
     default_feed_title: str
     slug: str = EMPTY_STRING
+    province: str = EMPTY_STRING
     language: str = FEED_LANGUAGE
     portal_types: tuple[str, ...] = DEFAULT_PORTAL_TYPES
     api_prefix_order: tuple[ApiPrefix, ...] = DEFAULT_API_PREFIX_ORDER
     max_items: int = DEFAULT_MAX_ITEMS
     path_query: str | None = None
     mode: SourceMode = SourceMode.AUTO
+    feed_url: str | None = None
 
 
 @dataclass(frozen=True)
@@ -173,6 +196,7 @@ def request_with_retries(
     url: str,
     headers: dict[str, str],
     params: dict[str, str | int | list[str]] | None = None,
+    timeout_seconds: int = REQUEST_TIMEOUT_SECONDS,
 ) -> requests.Response:
     """Perform a GET request, retrying only transient network, 429, or 5xx errors."""
     last_error: requests.RequestException | None = None
@@ -183,7 +207,7 @@ def request_with_retries(
                 url,
                 params=params,
                 headers=headers,
-                timeout=REQUEST_TIMEOUT_SECONDS,
+                timeout=timeout_seconds,
             )
             if response.ok:
                 return response
@@ -202,12 +226,12 @@ def request_with_retries(
     raise RuntimeError(f"Request failed after {MAX_FETCH_ATTEMPTS} attempts: {url}") from last_error
 
 
-def fetch_plone_json(
+def fetch_json_endpoint(
     api_url: str,
-    params: dict[str, str | int | list[str]],
     headers: dict[str, str],
+    params: dict[str, str | int | list[str]] | None = None,
 ) -> dict:
-    """Fetch and decode JSON from a Plone REST API endpoint."""
+    """Fetch and decode a JSON dictionary response from an HTTP endpoint."""
     response = request_with_retries(api_url, headers=headers, params=params)
 
     try:
@@ -247,7 +271,7 @@ def fetch_plone_items(page_url: str, config: FeedConfig) -> tuple[list[rfeed.Ite
     for prefix in config.api_prefix_order:
         api_url = f"{base_url}{prefix.value}{ROOT_PATH}{SEARCH_ENDPOINT}"
         try:
-            payload = fetch_plone_json(api_url, params, headers)
+            payload = fetch_json_endpoint(api_url, headers=headers, params=params)
             items = build_plone_rss_items(payload, config.api_prefix_order)
             return items, prefix
         except (NonRetryableHttpError, RuntimeError) as exc:
@@ -281,6 +305,106 @@ def build_plone_rss_items(payload: dict, prefixes: tuple[ApiPrefix, ...]) -> lis
         )
 
     return items
+
+
+def extract_localized_dict(data_map: object) -> dict:
+    """Pick the Italian translation block from an OpenCity payload, or the first available."""
+    if not isinstance(data_map, dict) or not data_map:
+        return {}
+
+    if isinstance(data_map.get(OPENCITY_DEFAULT_LANG), dict):
+        return data_map[OPENCITY_DEFAULT_LANG]
+
+    for value in data_map.values():
+        if isinstance(value, dict):
+            return value
+
+    return {}
+
+
+def extract_localized_text(value_map: object) -> str:
+    """Pick a localized string from an OpenCity metadata dictionary."""
+    if isinstance(value_map, str):
+        return value_map.strip()
+
+    if not isinstance(value_map, dict):
+        return EMPTY_STRING
+
+    preferred = value_map.get(OPENCITY_DEFAULT_LANG)
+    if isinstance(preferred, str) and preferred.strip():
+        return preferred.strip()
+
+    for candidate in value_map.values():
+        if isinstance(candidate, str) and candidate.strip():
+            return candidate.strip()
+
+    return EMPTY_STRING
+
+
+def clean_html_fragment(raw_text: object) -> str:
+    """Strip inline HTML tags and normalize whitespace for RSS descriptions."""
+    if not isinstance(raw_text, str) or not raw_text.strip():
+        return EMPTY_STRING
+
+    no_tags = HTML_TAG_PATTERN.sub(" ", raw_text)
+    return WHITESPACE_PATTERN.sub(" ", no_tags).strip()
+
+
+def build_opencity_rss_items(payload: dict, base_url: str) -> list[rfeed.Item]:
+    """Convert OpenCity opendata v2 searchHits into rfeed Item objects."""
+    items: list[rfeed.Item] = []
+
+    for hit in payload.get(KEY_SEARCH_HITS, []):
+        if not isinstance(hit, dict):
+            continue
+
+        metadata = hit.get(KEY_METADATA) or {}
+        lang_data = extract_localized_dict(hit.get(KEY_DATA))
+
+        title = clean_html_fragment(lang_data.get(KEY_TITLE)) or extract_localized_text(
+            metadata.get(KEY_NAME)
+        )
+        if not title:
+            continue
+
+        object_id = metadata.get(KEY_OBJECT_ID)
+        main_node_id = metadata.get(KEY_MAIN_NODE_ID)
+        if object_id:
+            link = f"{base_url}{OPENCITY_OBJECT_PREFIX}{object_id}"
+        elif main_node_id:
+            link = f"{base_url}{OPENCITY_NODE_PREFIX}{main_node_id}"
+        else:
+            continue
+
+        description = clean_html_fragment(lang_data.get(KEY_ABSTRACT))
+        pub_date = parse_pub_date(metadata.get(KEY_PUBLISHED))
+
+        items.append(
+            rfeed.Item(
+                title=title,
+                link=link,
+                description=description,
+                guid=rfeed.Guid(link),
+                pubDate=pub_date,
+            )
+        )
+
+    return items
+
+
+def fetch_opencity_items(page_url: str, config: FeedConfig) -> list[rfeed.Item]:
+    """Query an OpenCity Italia / OpenPA v2 search endpoint for recent articles."""
+    parsed = urlparse(page_url)
+    base_url = f"{parsed.scheme}://{parsed.netloc}"
+    query_str = OPENCITY_QUERY_TEMPLATE.format(limit=config.max_items)
+    api_url = f"{base_url}{OPENCITY_SEARCH_PREFIX}{quote(query_str, safe=EMPTY_STRING)}"
+    headers = {
+        HEADER_ACCEPT: JSON_ACCEPT_HEADER,
+        HEADER_USER_AGENT: USER_AGENT,
+    }
+
+    payload = fetch_json_endpoint(api_url, headers=headers)
+    return build_opencity_rss_items(payload, base_url)
 
 
 def build_card_item(
@@ -385,36 +509,47 @@ def fetch_items_for_mode(
     page_url: str,
 ) -> tuple[list[rfeed.Item], SourceMode, ApiPrefix | None]:
     """Fetch feed items using the configured extraction mode."""
+    if config.mode == SourceMode.NATIVE_RSS:
+        raise ValueError("native_rss entries link directly to feed_url and are not scraped")
+
     if config.mode == SourceMode.PLONE_API:
         items, prefix = fetch_plone_items(page_url, config)
         return items, SourceMode.PLONE_API, prefix
+
+    if config.mode == SourceMode.OPENCITY_API:
+        items = fetch_opencity_items(page_url, config)
+        return items, SourceMode.OPENCITY_API, None
 
     if config.mode == SourceMode.BOOTSTRAP_HTML:
         items = fetch_bootstrap_html_items(page_url, config)
         return items, SourceMode.BOOTSTRAP_HTML, None
 
-    # Auto mode prefers the Plone REST API and falls back to Bootstrap Italia HTML if needed.
-    plone_error: Exception | None = None
+    # Auto mode tries Plone API, then OpenCity API, then Bootstrap Italia HTML.
+    errors: list[str] = []
+
     try:
         items, prefix = fetch_plone_items(page_url, config)
         if items:
             return items, SourceMode.PLONE_API, prefix
     except Exception as exc:
-        plone_error = exc
+        errors.append(f"plone_api: {exc}")
+
+    try:
+        opencity_items = fetch_opencity_items(page_url, config)
+        if opencity_items:
+            return opencity_items, SourceMode.OPENCITY_API, None
+    except Exception as exc:
+        errors.append(f"opencity_api: {exc}")
 
     try:
         html_items = fetch_bootstrap_html_items(page_url, config)
-    except Exception as html_exc:
-        if plone_error is not None:
-            raise RuntimeError(
-                f"Both Plone API and HTML scraping failed for {page_url}"
-            ) from plone_error
-        raise RuntimeError(f"HTML scraping failed for {page_url}") from html_exc
+        if html_items:
+            return html_items, SourceMode.BOOTSTRAP_HTML, None
+    except Exception as exc:
+        errors.append(f"bootstrap_html: {exc}")
 
-    if html_items:
-        return html_items, SourceMode.BOOTSTRAP_HTML, None
-
-    raise RuntimeError(f"No items found at {page_url} using Plone API or Bootstrap HTML")
+    joined_errors = "; ".join(errors) if errors else "no items returned"
+    raise RuntimeError(f"Failed to extract items from {page_url} ({joined_errors})")
 
 
 def generate_feed_result(config: FeedConfig, page_url: str) -> FeedGenerationResult:

@@ -22,6 +22,7 @@ concurrency:
 jobs:
   build-and-deploy:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
@@ -47,7 +48,7 @@ jobs:
         env:
           PAGES_BASE_URL: ${{ steps.pages.outputs.base_url }}
         run: |
-          python3 build_feeds.py --config feeds.json --output-dir _site --fallback-base-url "${PAGES_BASE_URL}"
+          python3 build_feeds.py --config feeds.json --output-dir _site --fallback-base-url "${PAGES_BASE_URL}" --workers 16
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3

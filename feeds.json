@@ -1,38 +1,1274 @@
 {
-  "site_title": "Italian Local Government RSS Feeds",
-  "site_description": "RSS 2.0 feeds automatically generated from Italian municipal and regional portals via GitHub Actions and GitHub Pages.",
+  "site_title": "Emilia-Romagna Local Government RSS Feeds",
+  "site_description": "RSS 2.0 feeds automatically discovered and generated for Emilia-Romagna municipal and regional portals via GitHub Actions and GitHub Pages.",
   "feeds": [
     {
       "slug": "comune",
       "title": "Novità Comune di Parma",
+      "province": "PR",
       "url": "https://www.comune.parma.it/it/novita/notizie",
-      "portal_types": ["News Item"],
-      "api_prefixes": ["/api", "/++api++"],
-      "max_items": 30
+      "portal_types": [
+        "News Item"
+      ],
+      "api_prefixes": [
+        "/api",
+        "/++api++"
+      ],
+      "max_items": 30,
+      "mode": "plone_api"
     },
     {
       "slug": "comune-eventi",
       "title": "Eventi Comune di Parma",
+      "province": "PR",
       "url": "https://www.comune.parma.it/it/vivere-parma/eventi",
-      "portal_types": ["Event"],
-      "api_prefixes": ["/api", "/++api++"],
-      "max_items": 30
+      "portal_types": [
+        "Event"
+      ],
+      "api_prefixes": [
+        "/api",
+        "/++api++"
+      ],
+      "max_items": 30,
+      "mode": "plone_api"
     },
     {
       "slug": "regione",
       "title": "Novità Patrimonio Culturale Emilia-Romagna",
+      "province": "Regione",
       "url": "https://patrimonioculturale.regione.emilia-romagna.it/novita/notizie",
-      "portal_types": ["News Item", "ExternalNews"],
-      "api_prefixes": ["/++api++", "/api"],
-      "max_items": 30
+      "portal_types": [
+        "News Item",
+        "ExternalNews"
+      ],
+      "api_prefixes": [
+        "/++api++",
+        "/api"
+      ],
+      "max_items": 30,
+      "mode": "plone_api"
     },
     {
       "slug": "reggio",
       "title": "Novità Comune di Reggio Emilia",
+      "province": "RE",
       "url": "https://www.comune.reggioemilia.it/novita/notizie",
-      "portal_types": ["News Item"],
-      "api_prefixes": ["/++api++", "/api"],
-      "max_items": 30
+      "portal_types": [
+        "News Item"
+      ],
+      "api_prefixes": [
+        "/++api++",
+        "/api"
+      ],
+      "max_items": 30,
+      "mode": "plone_api"
+    },
+    {
+      "slug": "argelato",
+      "title": "Novità Comune di Argelato",
+      "province": "BO",
+      "url": "https://www.comune.argelato.bo.it",
+      "mode": "native_rss",
+      "feed_url": "https://www.comune.argelato.bo.it/rss.xml"
+    },
+    {
+      "slug": "bentivoglio",
+      "title": "Novità Comune di Bentivoglio",
+      "province": "BO",
+      "url": "https://www.comune.bentivoglio.bo.it",
+      "mode": "native_rss",
+      "feed_url": "https://www.comune.bentivoglio.bo.it/rss.xml"
+    },
+    {
+      "slug": "borgo-tossignano",
+      "title": "Novità Comune di Borgo Tossignano",
+      "province": "BO",
+      "url": "https://www.comune.borgotossignano.bo.it",
+      "mode": "native_rss",
+      "feed_url": "https://www.comune.borgotossignano.bo.it/rss.xml"
+    },
+    {
+      "slug": "budrio",
+      "title": "Novità Comune di Budrio",
+      "province": "BO",
+      "url": "https://www.comune.budrio.bo.it",
+      "portal_types": [
+        "News Item"
+      ],
+      "api_prefixes": [
+        "/++api++",
+        "/api"
+      ],
+      "max_items": 30,
+      "mode": "plone_api"
+    },
+    {
+      "slug": "casalfiumanese",
+      "title": "Novità Comune di Casalfiumanese",
+      "province": "BO",
+      "url": "https://www.comune.casalfiumanese.bo.it",
+      "mode": "native_rss",
+      "feed_url": "https://www.comune.casalfiumanese.bo.it/rss.xml"
+    },
+    {
+      "slug": "castel-del-rio",
+      "title": "Novità Comune di Castel del Rio",
+      "province": "BO",
+      "url": "https://www.comune.casteldelrio.bo.it",
+      "mode": "native_rss",
+      "feed_url": "https://www.comune.casteldelrio.bo.it/rss.xml"
+    },
+    {
+      "slug": "castel-di-casio",
+      "title": "Novità Comune di Castel di Casio",
+      "province": "BO",
+      "url": "https://www.comune.casteldicasio.bo.it",
+      "mode": "native_rss",
+      "feed_url": "https://www.comune.casteldicasio.bo.it/feed/"
+    },
+    {
+      "slug": "castel-guelfo-di-bologna",
+      "title": "Novità Comune di Castel Guelfo di Bologna",
+      "province": "BO",
+      "url": "https://www.comune.castelguelfo.bo.it",
+      "mode": "native_rss",
+      "feed_url": "https://www.comune.castelguelfo.bo.it/rss.xml"
+    },
+    {
+      "slug": "castel-maggiore",
+      "title": "Novità Comune di Castel Maggiore",
+      "province": "BO",
+      "url": "https://www.comune.castel-maggiore.bo.it",
+      "mode": "native_rss",
+      "feed_url": "https://www.comune.castel-maggiore.bo.it/rss.xml"
+    },
+    {
+      "slug": "castello-d-argile",
+      "title": "Novità Comune di Castello D'Argile",
+      "province": "BO",
+      "url": "https://www.comune.castello-d-argile.bo.it",
+      "mode": "native_rss",
+      "feed_url": "https://www.comune.castello-d-argile.bo.it/rss.xml"
+    },
+    {
+      "slug": "dozza",
+      "title": "Novità Comune di Dozza",
+      "province": "BO",
+      "url": "https://www.comune.dozza.bo.it",
+      "mode": "native_rss",
+      "feed_url": "https://www.comune.dozza.bo.it/rss.xml"
+    },
+    {
+      "slug": "fontanelice",
+      "title": "Novità Comune di Fontanelice",
+      "province": "BO",
+      "url": "https://www.comune.fontanelice.bo.it",
+      "mode": "native_rss",
+      "feed_url": "https://www.comune.fontanelice.bo.it/rss.xml"
+    },
+    {
+      "slug": "galliera",
+      "title": "Novità Comune di Galliera",
+      "province": "BO",
+      "url": "https://www.comune.galliera.bo.it",
+      "mode": "native_rss",
+      "feed_url": "https://www.comune.galliera.bo.it/rss.xml"
+    },
+    {
+      "slug": "imola",
+      "title": "Novità Comune di Imola",
+      "province": "BO",
+      "url": "https://www.comune.imola.bo.it",
+      "mode": "native_rss",
+      "feed_url": "https://www.comune.imola.bo.it/rss.xml"
+    },
+    {
+      "slug": "molinella",
+      "title": "Novità Comune di Molinella",
+      "province": "BO",
+      "url": "https://www.comune.molinella.bo.it",
+      "mode": "native_rss",
+      "feed_url": "https://www.comune.molinella.bo.it/it/news/feed"
+    },
+    {
+      "slug": "mordano",
+      "title": "Novità Comune di Mordano",
+      "province": "BO",
+      "url": "https://www.comune.mordano.bo.it",
+      "mode": "native_rss",
+      "feed_url": "https://www.comune.mordano.bo.it/rss.xml"
+    },
+    {
+      "slug": "pieve-di-cento",
+      "title": "Novità Comune di Pieve di Cento",
+      "province": "BO",
+      "url": "https://www.comune.pievedicento.bo.it",
+      "mode": "native_rss",
+      "feed_url": "https://www.comune.pievedicento.bo.it/rss.xml"
+    },
+    {
+      "slug": "san-giorgio-di-piano",
+      "title": "Novità Comune di San Giorgio di Piano",
+      "province": "BO",
+      "url": "https://www.comune.san-giorgio-di-piano.bo.it",
+      "mode": "native_rss",
+      "feed_url": "https://www.comune.san-giorgio-di-piano.bo.it/rss.xml"
+    },
+    {
+      "slug": "san-lazzaro-di-savena",
+      "title": "Novità Comune di San Lazzaro di Savena",
+      "province": "BO",
+      "url": "https://www.comune.sanlazzaro.bo.it",
+      "mode": "native_rss",
+      "feed_url": "https://www.comune.sanlazzaro.bo.it/rss.xml"
+    },
+    {
+      "slug": "san-pietro-in-casale",
+      "title": "Novità Comune di San Pietro In Casale",
+      "province": "BO",
+      "url": "https://www.comune.san-pietro-in-casale.bo.it",
+      "mode": "native_rss",
+      "feed_url": "https://www.comune.san-pietro-in-casale.bo.it/rss.xml"
+    },
+    {
+      "slug": "bagno-di-romagna",
+      "title": "Novità Comune di Bagno di Romagna",
+      "province": "FC",
+      "url": "https://www.comune.bagnodiromagna.fc.it",
+      "mode": "native_rss",
+      "feed_url": "https://www.comune.bagnodiromagna.fc.it/feed/"
+    },
+    {
+      "slug": "borghi",
+      "title": "Novità Comune di Borghi",
+      "province": "FC",
+      "url": "https://www.comune.borghi.fc.it",
+      "mode": "native_rss",
+      "feed_url": "https://www.comune.borghi.fc.it/it/news/feed"
+    },
+    {
+      "slug": "cesena",
+      "title": "Novità Comune di Cesena",
+      "province": "FC",
+      "url": "https://www.comune.cesena.fc.it",
+      "mode": "native_rss",
+      "feed_url": "https://www.comune.cesena.fc.it/feed/"
+    },
+    {
+      "slug": "cesenatico",
+      "title": "Novità Comune di Cesenatico",
+      "province": "FC",
+      "url": "https://www.comune.cesenatico.fc.it",
+      "mode": "native_rss",
+      "feed_url": "http://www.comune.cesenatico.fc.it/servizi/feed/ExpRSS_servizio.aspx?tabellaservizio=T_bilanci%7ccampo=bilanci_Categoria1%7ctitle=Comune+di+Cesenatico+(FC)+-+Bilanci%7cfiltrocampi="
+    },
+    {
+      "slug": "forli",
+      "title": "Novità Comune di Forli'",
+      "province": "FC",
+      "url": "https://www.comune.forli.fc.it",
+      "mode": "native_rss",
+      "feed_url": "https://www.comune.forli.fc.it/it/news/feed"
+    },
+    {
+      "slug": "gambettola",
+      "title": "Novità Comune di Gambettola",
+      "province": "FC",
+      "url": "https://www.comune.gambettola.fc.it",
+      "mode": "native_rss",
+      "feed_url": "https://www.comune.gambettola.fc.it/it/news/feed"
+    },
+    {
+      "slug": "gatteo",
+      "title": "Novità Comune di Gatteo",
+      "province": "FC",
+      "url": "https://www.comune.gatteo.fc.it",
+      "mode": "native_rss",
+      "feed_url": "https://www.comune.gatteo.fc.it/it/news/feed"
+    },
+    {
+      "slug": "longiano",
+      "title": "Novità Comune di Longiano",
+      "province": "FC",
+      "url": "https://www.comune.longiano.fc.it",
+      "mode": "native_rss",
+      "feed_url": "http://www.comune.longiano.fc.it/servizi/feed/ExpRSS_servizio.aspx?tabellaservizio=T_moduli%7ccampo=categorie_moduli%7ctitle=Comune+di+Longiano+(FC)+-+Moduli%7cfiltrocampi="
+    },
+    {
+      "slug": "mercato-saraceno",
+      "title": "Novità Comune di Mercato Saraceno",
+      "province": "FC",
+      "url": "https://www.comune.mercatosaraceno.fc.it",
+      "mode": "native_rss",
+      "feed_url": "https://www.comune.mercatosaraceno.fc.it/feed/"
+    },
+    {
+      "slug": "montiano",
+      "title": "Novità Comune di Montiano",
+      "province": "FC",
+      "url": "https://www.comune.montiano.fc.it",
+      "mode": "native_rss",
+      "feed_url": "https://www.comune.montiano.fc.it/feed/"
+    },
+    {
+      "slug": "san-mauro-pascoli",
+      "title": "Novità Comune di San Mauro Pascoli",
+      "province": "FC",
+      "url": "https://www.comune.sanmauropascoli.fc.it",
+      "mode": "native_rss",
+      "feed_url": "https://www.comune.sanmauropascoli.fc.it/it/news/feed"
+    },
+    {
+      "slug": "sarsina",
+      "title": "Novità Comune di Sarsina",
+      "province": "FC",
+      "url": "https://www.comune.sarsina.fc.it",
+      "mode": "native_rss",
+      "feed_url": "https://www.comune.sarsina.fc.it/feed/"
+    },
+    {
+      "slug": "savignano-sul-rubicone",
+      "title": "Novità Comune di Savignano sul Rubicone",
+      "province": "FC",
+      "url": "https://www.comune.savignano-sul-rubicone.fc.it",
+      "mode": "native_rss",
+      "feed_url": "https://www.comune.savignano-sul-rubicone.fc.it/it/news/feed"
+    },
+    {
+      "slug": "sogliano-al-rubicone",
+      "title": "Novità Comune di Sogliano al Rubicone",
+      "province": "FC",
+      "url": "https://www.comune.sogliano.fc.it",
+      "mode": "native_rss",
+      "feed_url": "https://www.comune.sogliano.fc.it/it/news/feed"
+    },
+    {
+      "slug": "verghereto",
+      "title": "Novità Comune di Verghereto",
+      "province": "FC",
+      "url": "https://www.comune.verghereto.fc.it",
+      "mode": "native_rss",
+      "feed_url": "https://www.comune.verghereto.fc.it/feed/"
+    },
+    {
+      "slug": "cento",
+      "title": "Novità Comune di Cento",
+      "province": "FE",
+      "url": "https://www.comune.cento.fe.it",
+      "mode": "native_rss",
+      "feed_url": "https://www.comune.cento.fe.it/it/news/feed"
+    },
+    {
+      "slug": "comacchio",
+      "title": "Novità Comune di Comacchio",
+      "province": "FE",
+      "url": "https://www.comune.comacchio.fe.it",
+      "mode": "native_rss",
+      "feed_url": "https://www.comune.comacchio.fe.it/it/news/feed"
+    },
+    {
+      "slug": "voghiera",
+      "title": "Novità Comune di Voghiera",
+      "province": "FE",
+      "url": "https://www.comune.voghiera.fe.it",
+      "mode": "native_rss",
+      "feed_url": "https://www.comune.voghiera.fe.it/feed/"
+    },
+    {
+      "slug": "bastiglia",
+      "title": "Novità Comune di Bastiglia",
+      "province": "MO",
+      "url": "https://www.comune.bastiglia.mo.it",
+      "mode": "native_rss",
+      "feed_url": "https://www.comune.bastiglia.mo.it/rss.xml"
+    },
+    {
+      "slug": "bomporto",
+      "title": "Novità Comune di Bomporto",
+      "province": "MO",
+      "url": "https://www.comune.bomporto.mo.it",
+      "mode": "native_rss",
+      "feed_url": "https://www.comune.bomporto.mo.it/rss.xml"
+    },
+    {
+      "slug": "camposanto",
+      "title": "Novità Comune di Camposanto",
+      "province": "MO",
+      "url": "https://www.comune.camposanto.mo.it",
+      "mode": "native_rss",
+      "feed_url": "https://www.comune.camposanto.mo.it/rss.xml"
+    },
+    {
+      "slug": "carpi",
+      "title": "Novità Comune di Carpi",
+      "province": "MO",
+      "url": "https://www.comune.carpi.mo.it",
+      "mode": "native_rss",
+      "feed_url": "https://www.comune.carpi.mo.it/feed/"
+    },
+    {
+      "slug": "castelfranco-emilia",
+      "title": "Novità Comune di Castelfranco Emilia",
+      "province": "MO",
+      "url": "https://www.comune.castelfranco-emilia.mo.it",
+      "mode": "native_rss",
+      "feed_url": "https://www.comune.castelfranco-emilia.mo.it/rss.xml"
+    },
+    {
+      "slug": "cavezzo",
+      "title": "Novità Comune di Cavezzo",
+      "province": "MO",
+      "url": "https://www.comune.cavezzo.mo.it",
+      "mode": "native_rss",
+      "feed_url": "https://www.comune.cavezzo.mo.it/rss.xml"
+    },
+    {
+      "slug": "concordia-sulla-secchia",
+      "title": "Novità Comune di Concordia Sulla Secchia",
+      "province": "MO",
+      "url": "https://www.comune.concordia.mo.it",
+      "mode": "native_rss",
+      "feed_url": "https://www.comune.concordia.mo.it/rss.xml"
+    },
+    {
+      "slug": "fanano",
+      "title": "Novità Comune di Fanano",
+      "province": "MO",
+      "url": "https://www.comune.fanano.mo.it",
+      "mode": "native_rss",
+      "feed_url": "https://www.comune.fanano.mo.it/feed/"
+    },
+    {
+      "slug": "finale-emilia",
+      "title": "Novità Comune di Finale Emilia",
+      "province": "MO",
+      "url": "https://www.comune.finale.mo.it",
+      "mode": "native_rss",
+      "feed_url": "https://www.comune.finale.mo.it/rss.xml"
+    },
+    {
+      "slug": "fiorano-modenese",
+      "title": "Novità Comune di Fiorano Modenese",
+      "province": "MO",
+      "url": "https://www.comune.fiorano-modenese.mo.it",
+      "mode": "native_rss",
+      "feed_url": "https://www.comune.fiorano-modenese.mo.it/rss.xml"
+    },
+    {
+      "slug": "formigine",
+      "title": "Novità Comune di Formigine",
+      "province": "MO",
+      "url": "https://www.comune.formigine.mo.it",
+      "mode": "native_rss",
+      "feed_url": "https://www.comune.formigine.mo.it/rss.xml"
+    },
+    {
+      "slug": "frassinoro",
+      "title": "Novità Comune di Frassinoro",
+      "province": "MO",
+      "url": "https://www.comune.frassinoro.mo.it",
+      "mode": "native_rss",
+      "feed_url": "https://www.comune.frassinoro.mo.it/rss.xml"
+    },
+    {
+      "slug": "lama-mocogno",
+      "title": "Novità Comune di Lama Mocogno",
+      "province": "MO",
+      "url": "https://www.comune.lamamocogno.mo.it",
+      "mode": "native_rss",
+      "feed_url": "https://www.comune.lamamocogno.mo.it/feed/"
+    },
+    {
+      "slug": "maranello",
+      "title": "Novità Comune di Maranello",
+      "province": "MO",
+      "url": "https://www.comune.maranello.mo.it",
+      "mode": "native_rss",
+      "feed_url": "https://www.comune.maranello.mo.it/rss.xml"
+    },
+    {
+      "slug": "medolla",
+      "title": "Novità Comune di Medolla",
+      "province": "MO",
+      "url": "https://www.comune.medolla.mo.it",
+      "mode": "native_rss",
+      "feed_url": "https://www.comune.medolla.mo.it/rss.xml"
+    },
+    {
+      "slug": "mirandola",
+      "title": "Novità Comune di Mirandola",
+      "province": "MO",
+      "url": "https://www.comune.mirandola.mo.it",
+      "mode": "native_rss",
+      "feed_url": "https://www.comune.mirandola.mo.it/rss.xml"
+    },
+    {
+      "slug": "modena",
+      "title": "Novità Comune di Modena",
+      "province": "MO",
+      "url": "https://www.comune.modena.it",
+      "mode": "native_rss",
+      "feed_url": "https://www.comune.modena.it/rss.xml"
+    },
+    {
+      "slug": "montefiorino",
+      "title": "Novità Comune di Montefiorino",
+      "province": "MO",
+      "url": "https://www.comune.montefiorino.mo.it",
+      "mode": "native_rss",
+      "feed_url": "https://www.comune.montefiorino.mo.it/rss.xml"
+    },
+    {
+      "slug": "nonantola",
+      "title": "Novità Comune di Nonantola",
+      "province": "MO",
+      "url": "https://www.comune.nonantola.mo.it",
+      "mode": "native_rss",
+      "feed_url": "https://www.comune.nonantola.mo.it/rss.xml"
+    },
+    {
+      "slug": "novi-di-modena",
+      "title": "Novità Comune di Novi di Modena",
+      "province": "MO",
+      "url": "https://www.comune.novi.mo.it",
+      "mode": "native_rss",
+      "feed_url": "https://www.comune.novi.mo.it/feed/"
+    },
+    {
+      "slug": "palagano",
+      "title": "Novità Comune di Palagano",
+      "province": "MO",
+      "url": "https://www.comune.palagano.mo.it",
+      "mode": "native_rss",
+      "feed_url": "https://www.comune.palagano.mo.it/rss.xml"
+    },
+    {
+      "slug": "pavullo-nel-frignano",
+      "title": "Novità Comune di Pavullo Nel Frignano",
+      "province": "MO",
+      "url": "https://www.comune.pavullo-nel-frignano.mo.it",
+      "mode": "native_rss",
+      "feed_url": "https://www.comune.pavullo-nel-frignano.mo.it/feed/"
+    },
+    {
+      "slug": "prignano-sulla-secchia",
+      "title": "Novità Comune di Prignano sulla Secchia",
+      "province": "MO",
+      "url": "https://www.comune.prignano.mo.it",
+      "mode": "native_rss",
+      "feed_url": "https://www.comune.prignano.mo.it/rss.xml"
+    },
+    {
+      "slug": "ravarino",
+      "title": "Novità Comune di Ravarino",
+      "province": "MO",
+      "url": "https://www.comune.ravarino.mo.it",
+      "mode": "native_rss",
+      "feed_url": "https://www.comune.ravarino.mo.it/rss.xml"
+    },
+    {
+      "slug": "san-cesario-sul-panaro",
+      "title": "Novità Comune di San Cesario Sul Panaro",
+      "province": "MO",
+      "url": "https://www.comune.sancesariosulpanaro.mo.it",
+      "mode": "native_rss",
+      "feed_url": "https://www.comune.sancesariosulpanaro.mo.it/rss.xml"
+    },
+    {
+      "slug": "san-felice-sul-panaro",
+      "title": "Novità Comune di San Felice Sul Panaro",
+      "province": "MO",
+      "url": "https://www.comune.sanfelice.mo.it",
+      "mode": "native_rss",
+      "feed_url": "https://www.comune.sanfelice.mo.it/rss.xml"
+    },
+    {
+      "slug": "san-possidonio",
+      "title": "Novità Comune di San Possidonio",
+      "province": "MO",
+      "url": "https://www.comune.sanpossidonio.mo.it",
+      "mode": "native_rss",
+      "feed_url": "https://www.comune.sanpossidonio.mo.it/rss.xml"
+    },
+    {
+      "slug": "san-prospero",
+      "title": "Novità Comune di San Prospero",
+      "province": "MO",
+      "url": "https://www.comune.sanprospero.mo.it",
+      "mode": "native_rss",
+      "feed_url": "https://www.comune.sanprospero.mo.it/rss.xml"
+    },
+    {
+      "slug": "sassuolo",
+      "title": "Novità Comune di Sassuolo",
+      "province": "MO",
+      "url": "https://www.comune.sassuolo.mo.it",
+      "mode": "native_rss",
+      "feed_url": "https://www.comune.sassuolo.mo.it/rss.xml"
+    },
+    {
+      "slug": "soliera",
+      "title": "Novità Comune di Soliera",
+      "province": "MO",
+      "url": "https://www.comune.soliera.mo.it",
+      "mode": "native_rss",
+      "feed_url": "https://www.comune.soliera.mo.it/feed/"
+    },
+    {
+      "slug": "alta-val-tidone",
+      "title": "Novità Comune di Alta Val Tidone",
+      "province": "PC",
+      "url": "https://www.comune.altavaltidone.pc.it",
+      "mode": "native_rss",
+      "feed_url": "https://www.comune.altavaltidone.pc.it/it/news/feed"
+    },
+    {
+      "slug": "borgonovo-val-tidone",
+      "title": "Novità Comune di Borgonovo Val Tidone",
+      "province": "PC",
+      "url": "https://www.comune.borgonovo.pc.it",
+      "mode": "native_rss",
+      "feed_url": "https://www.comune.borgonovo.pc.it/it/news/feed"
+    },
+    {
+      "slug": "cadeo",
+      "title": "Novità Comune di Cadeo",
+      "province": "PC",
+      "url": "https://www.comune.cadeo.pc.it",
+      "mode": "native_rss",
+      "feed_url": "https://www.comune.cadeo.pc.it/it/news/feed"
+    },
+    {
+      "slug": "calendasco",
+      "title": "Novità Comune di Calendasco",
+      "province": "PC",
+      "url": "https://www.comune.calendasco.pc.it",
+      "mode": "native_rss",
+      "feed_url": "https://www.comune.calendasco.pc.it/it/news/feed"
+    },
+    {
+      "slug": "castel-san-giovanni",
+      "title": "Novità Comune di Castel San Giovanni",
+      "province": "PC",
+      "url": "https://www.comune.castelsangiovanni.pc.it",
+      "mode": "native_rss",
+      "feed_url": "https://www.comune.castelsangiovanni.pc.it/it/news/feed"
+    },
+    {
+      "slug": "castell-arquato",
+      "title": "Novità Comune di Castell'Arquato",
+      "province": "PC",
+      "url": "https://www.comune.castellarquato.pc.it",
+      "mode": "native_rss",
+      "feed_url": "https://www.comune.castellarquato.pc.it/it/news/feed"
+    },
+    {
+      "slug": "cortemaggiore",
+      "title": "Novità Comune di Cortemaggiore",
+      "province": "PC",
+      "url": "https://www.comune.cortemaggiore.pc.it",
+      "mode": "native_rss",
+      "feed_url": "https://www.comune.cortemaggiore.pc.it/it/news/feed"
+    },
+    {
+      "slug": "fiorenzuola-d-arda",
+      "title": "Novità Comune di Fiorenzuola D'Arda",
+      "province": "PC",
+      "url": "https://www.comune.fiorenzuola.pc.it",
+      "mode": "native_rss",
+      "feed_url": "https://www.comune.fiorenzuola.pc.it/it/news/feed"
+    },
+    {
+      "slug": "gossolengo",
+      "title": "Novità Comune di Gossolengo",
+      "province": "PC",
+      "url": "https://www.comune.gossolengo.pc.it",
+      "mode": "native_rss",
+      "feed_url": "https://www.comune.gossolengo.pc.it/it/news/feed"
+    },
+    {
+      "slug": "gragnano-trebbiense",
+      "title": "Novità Comune di Gragnano Trebbiense",
+      "province": "PC",
+      "url": "https://www.comune.gragnanotrebbiense.pc.it",
+      "mode": "native_rss",
+      "feed_url": "https://www.comune.gragnanotrebbiense.pc.it/it/news/feed"
+    },
+    {
+      "slug": "lugagnano-val-d-arda",
+      "title": "Novità Comune di Lugagnano Val D'Arda",
+      "province": "PC",
+      "url": "https://www.comune.lugagnano.pc.it/novita/notizie",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
+      "slug": "monticelli-d-ongina",
+      "title": "Novità Comune di Monticelli d'Ongina",
+      "province": "PC",
+      "url": "https://www.comune.monticelli.pc.it",
+      "mode": "native_rss",
+      "feed_url": "https://www.comune.monticelli.pc.it/it/news/feed"
+    },
+    {
+      "slug": "piacenza",
+      "title": "Novità Comune di Piacenza",
+      "province": "PC",
+      "url": "https://www.comune.piacenza.it",
+      "mode": "native_rss",
+      "feed_url": "https://www.comune.piacenza.it/it/news/feed"
+    },
+    {
+      "slug": "piozzano",
+      "title": "Novità Comune di Piozzano",
+      "province": "PC",
+      "url": "https://www.comune.piozzano.pc.it",
+      "mode": "native_rss",
+      "feed_url": "https://www.comune.piozzano.pc.it/it/news/feed"
+    },
+    {
+      "slug": "pontenure",
+      "title": "Novità Comune di Pontenure",
+      "province": "PC",
+      "url": "https://www.comune.pontenure.pc.it",
+      "mode": "native_rss",
+      "feed_url": "https://www.comune.pontenure.pc.it/feed/"
+    },
+    {
+      "slug": "rivergaro",
+      "title": "Novità Comune di Rivergaro",
+      "province": "PC",
+      "url": "https://www.comune.rivergaro.pc.it",
+      "mode": "native_rss",
+      "feed_url": "https://www.comune.rivergaro.pc.it/it/news/feed"
+    },
+    {
+      "slug": "rottofreno",
+      "title": "Novità Comune di Rottofreno",
+      "province": "PC",
+      "url": "https://www.comune.rottofreno.pc.it",
+      "mode": "native_rss",
+      "feed_url": "https://www.comune.rottofreno.pc.it/it/news/feed"
+    },
+    {
+      "slug": "sarmato",
+      "title": "Novità Comune di Sarmato",
+      "province": "PC",
+      "url": "https://www.comune.sarmato.pc.it",
+      "mode": "native_rss",
+      "feed_url": "https://www.comune.sarmato.pc.it/it/news/feed"
+    },
+    {
+      "slug": "travo",
+      "title": "Novità Comune di Travo",
+      "province": "PC",
+      "url": "https://www.comune.travo.pc.it/novita/notizie",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
+      "slug": "ziano-piacentino",
+      "title": "Novità Comune di Ziano Piacentino",
+      "province": "PC",
+      "url": "https://www.comune.ziano.pc.it",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
+      "slug": "collecchio",
+      "title": "Novità Comune di Collecchio",
+      "province": "PR",
+      "url": "https://www.comune.collecchio.pr.it",
+      "mode": "native_rss",
+      "feed_url": "https://www.comune.collecchio.pr.it/feed/"
+    },
+    {
+      "slug": "felino",
+      "title": "Novità Comune di Felino",
+      "province": "PR",
+      "url": "https://www.comune.felino.pr.it",
+      "mode": "native_rss",
+      "feed_url": "https://www.comune.felino.pr.it/feed/"
+    },
+    {
+      "slug": "fidenza",
+      "title": "Novità Comune di Fidenza",
+      "province": "PR",
+      "url": "https://www.comune.fidenza.pr.it",
+      "mode": "native_rss",
+      "feed_url": "https://www.comune.fidenza.pr.it/feed/"
+    },
+    {
+      "slug": "fontanellato",
+      "title": "Novità Comune di Fontanellato",
+      "province": "PR",
+      "url": "https://www.comune.fontanellato.pr.it",
+      "mode": "native_rss",
+      "feed_url": "https://www.comune.fontanellato.pr.it/feed/"
+    },
+    {
+      "slug": "fontevivo",
+      "title": "Novità Comune di Fontevivo",
+      "province": "PR",
+      "url": "https://www.comune.fontevivo.pr.it",
+      "mode": "native_rss",
+      "feed_url": "https://www.comune.fontevivo.pr.it/it/news/feed"
+    },
+    {
+      "slug": "lesignano-de-bagni",
+      "title": "Novità Comune di Lesignano De' Bagni",
+      "province": "PR",
+      "url": "https://www.comune.lesignano-debagni.pr.it",
+      "mode": "native_rss",
+      "feed_url": "https://www.comune.lesignano-debagni.pr.it/it/news/feed"
+    },
+    {
+      "slug": "medesano",
+      "title": "Novità Comune di Medesano",
+      "province": "PR",
+      "url": "https://www.comune.medesano.pr.it",
+      "mode": "native_rss",
+      "feed_url": "https://comune.medesano.pr.it/rss"
+    },
+    {
+      "slug": "monchio-delle-corti",
+      "title": "Novità Comune di Monchio delle Corti",
+      "province": "PR",
+      "url": "https://www.comune.monchio-delle-corti.pr.it",
+      "mode": "native_rss",
+      "feed_url": "https://www.comune.monchio-delle-corti.pr.it/it/news/feed"
+    },
+    {
+      "slug": "roccabianca",
+      "title": "Novità Comune di Roccabianca",
+      "province": "PR",
+      "url": "https://www.comune.roccabianca.pr.it",
+      "mode": "native_rss",
+      "feed_url": "https://www.comune.roccabianca.pr.it/it/news/feed"
+    },
+    {
+      "slug": "sala-baganza",
+      "title": "Novità Comune di Sala Baganza",
+      "province": "PR",
+      "url": "https://www.comune.sala-baganza.pr.it",
+      "mode": "native_rss",
+      "feed_url": "https://www.comune.sala-baganza.pr.it/feed/"
+    },
+    {
+      "slug": "san-secondo-parmense",
+      "title": "Novità Comune di San Secondo Parmense",
+      "province": "PR",
+      "url": "https://www.comune.san-secondo-parmense.pr.it",
+      "mode": "native_rss",
+      "feed_url": "https://www.comune.san-secondo-parmense.pr.it/feed/"
+    },
+    {
+      "slug": "tizzano-val-parma",
+      "title": "Novità Comune di Tizzano Val Parma",
+      "province": "PR",
+      "url": "https://www.comune.tizzano-val-parma.pr.it",
+      "mode": "native_rss",
+      "feed_url": "https://www.comune.tizzano-val-parma.pr.it/it/news/feed"
+    },
+    {
+      "slug": "traversetolo",
+      "title": "Novità Comune di Traversetolo",
+      "province": "PR",
+      "url": "https://www.comune.traversetolo.pr.it",
+      "mode": "native_rss",
+      "feed_url": "https://www.comune.traversetolo.pr.it/feed/"
+    },
+    {
+      "slug": "alfonsine",
+      "title": "Novità Comune di Alfonsine",
+      "province": "RA",
+      "url": "https://www.comune.alfonsine.ra.it",
+      "max_items": 30,
+      "mode": "opencity_api"
+    },
+    {
+      "slug": "bagnacavallo",
+      "title": "Novità Comune di Bagnacavallo",
+      "province": "RA",
+      "url": "https://www.comune.bagnacavallo.ra.it",
+      "max_items": 30,
+      "mode": "opencity_api"
+    },
+    {
+      "slug": "bagnara-di-romagna",
+      "title": "Novità Comune di Bagnara di Romagna",
+      "province": "RA",
+      "url": "https://www.comune.bagnaradiromagna.ra.it",
+      "max_items": 30,
+      "mode": "opencity_api"
+    },
+    {
+      "slug": "cervia",
+      "title": "Novità Comune di Cervia",
+      "province": "RA",
+      "url": "https://www.comune.cervia.ra.it",
+      "mode": "native_rss",
+      "feed_url": "https://www.comune.cervia.ra.it/it/news/feed"
+    },
+    {
+      "slug": "conselice",
+      "title": "Novità Comune di Conselice",
+      "province": "RA",
+      "url": "https://www.comune.conselice.ra.it",
+      "max_items": 30,
+      "mode": "opencity_api"
+    },
+    {
+      "slug": "cotignola",
+      "title": "Novità Comune di Cotignola",
+      "province": "RA",
+      "url": "https://www.comune.cotignola.ra.it",
+      "max_items": 30,
+      "mode": "opencity_api"
+    },
+    {
+      "slug": "fusignano",
+      "title": "Novità Comune di Fusignano",
+      "province": "RA",
+      "url": "https://www.comune.fusignano.ra.it",
+      "max_items": 30,
+      "mode": "opencity_api"
+    },
+    {
+      "slug": "lugo",
+      "title": "Novità Comune di Lugo",
+      "province": "RA",
+      "url": "https://www.comune.lugo.ra.it",
+      "max_items": 30,
+      "mode": "opencity_api"
+    },
+    {
+      "slug": "massa-lombarda",
+      "title": "Novità Comune di Massa Lombarda",
+      "province": "RA",
+      "url": "https://www.comune.massalombarda.ra.it",
+      "max_items": 30,
+      "mode": "opencity_api"
+    },
+    {
+      "slug": "russi",
+      "title": "Novità Comune di Russi",
+      "province": "RA",
+      "url": "https://www.comune.russi.ra.it",
+      "mode": "native_rss",
+      "feed_url": "https://www.comune.russi.ra.it/rss.xml"
+    },
+    {
+      "slug": "sant-agata-sul-santerno",
+      "title": "Novità Comune di Sant'Agata Sul Santerno",
+      "province": "RA",
+      "url": "https://www.comune.santagatasulsanterno.ra.it",
+      "max_items": 30,
+      "mode": "opencity_api"
+    },
+    {
+      "slug": "albinea",
+      "title": "Novità Comune di Albinea",
+      "province": "RE",
+      "url": "https://www.comune.albinea.re.it",
+      "mode": "native_rss",
+      "feed_url": "https://www.comune.albinea.re.it/feed/"
+    },
+    {
+      "slug": "baiso",
+      "title": "Novità Comune di Baiso",
+      "province": "RE",
+      "url": "https://comune.baiso.re.it",
+      "mode": "native_rss",
+      "feed_url": "https://comune.baiso.re.it/it/news/feed"
+    },
+    {
+      "slug": "bibbiano",
+      "title": "Novità Comune di Bibbiano",
+      "province": "RE",
+      "url": "https://www.comune.bibbiano.re.it",
+      "mode": "native_rss",
+      "feed_url": "https://www.comune.bibbiano.re.it/rss.xml"
+    },
+    {
+      "slug": "brescello",
+      "title": "Novità Comune di Brescello",
+      "province": "RE",
+      "url": "https://www.comune.brescello.re.it",
+      "max_items": 30,
+      "mode": "opencity_api"
+    },
+    {
+      "slug": "campagnola-emilia",
+      "title": "Novità Comune di Campagnola Emilia",
+      "province": "RE",
+      "url": "https://www.comune.campagnola-emilia.re.it",
+      "mode": "native_rss",
+      "feed_url": "https://www.comune.campagnola-emilia.re.it/feed/"
+    },
+    {
+      "slug": "campegine",
+      "title": "Novità Comune di Campegine",
+      "province": "RE",
+      "url": "https://www.comune.campegine.re.it",
+      "mode": "native_rss",
+      "feed_url": "https://www.comune.campegine.re.it/rss.xml"
+    },
+    {
+      "slug": "canossa",
+      "title": "Novità Comune di Canossa",
+      "province": "RE",
+      "url": "https://www.comune.canossa.re.it",
+      "mode": "native_rss",
+      "feed_url": "https://www.comune.canossa.re.it/rss.xml"
+    },
+    {
+      "slug": "carpineti",
+      "title": "Novità Comune di Carpineti",
+      "province": "RE",
+      "url": "https://www.comune.carpineti.re.it",
+      "mode": "native_rss",
+      "feed_url": "https://www.comune.carpineti.re.it/feed/"
+    },
+    {
+      "slug": "casalgrande",
+      "title": "Novità Comune di Casalgrande",
+      "province": "RE",
+      "url": "https://www.comune.casalgrande.re.it",
+      "mode": "native_rss",
+      "feed_url": "https://www.comune.casalgrande.re.it/it/news/feed"
+    },
+    {
+      "slug": "castellarano",
+      "title": "Novità Comune di Castellarano",
+      "province": "RE",
+      "url": "https://www.comune.castellarano.re.it",
+      "mode": "native_rss",
+      "feed_url": "https://www.comune.castellarano.re.it/it/news/feed"
+    },
+    {
+      "slug": "castelnovo-ne-monti",
+      "title": "Novità Comune di Castelnovo Ne' Monti",
+      "province": "RE",
+      "url": "https://www.comune.castelnovo-nemonti.re.it",
+      "mode": "native_rss",
+      "feed_url": "https://www.comune.castelnovo-nemonti.re.it/feed/"
+    },
+    {
+      "slug": "cavriago",
+      "title": "Novità Comune di Cavriago",
+      "province": "RE",
+      "url": "https://www.comune.cavriago.re.it",
+      "mode": "native_rss",
+      "feed_url": "https://www.comune.cavriago.re.it/rss.xml"
+    },
+    {
+      "slug": "correggio",
+      "title": "Novità Comune di Correggio",
+      "province": "RE",
+      "url": "https://www.comune.correggio.re.it",
+      "mode": "native_rss",
+      "feed_url": "https://www.comune.correggio.re.it/feed/"
+    },
+    {
+      "slug": "fabbrico",
+      "title": "Novità Comune di Fabbrico",
+      "province": "RE",
+      "url": "https://www.comune.fabbrico.re.it",
+      "mode": "native_rss",
+      "feed_url": "https://www.comune.fabbrico.re.it/feed/"
+    },
+    {
+      "slug": "gattatico",
+      "title": "Novità Comune di Gattatico",
+      "province": "RE",
+      "url": "https://www.comune.gattatico.re.it",
+      "mode": "native_rss",
+      "feed_url": "https://www.comune.gattatico.re.it/rss.xml"
+    },
+    {
+      "slug": "gualtieri",
+      "title": "Novità Comune di Gualtieri",
+      "province": "RE",
+      "url": "https://www.comune.gualtieri.re.it",
+      "mode": "native_rss",
+      "feed_url": "https://www.comune.gualtieri.re.it/it/news/feed"
+    },
+    {
+      "slug": "montecchio-emilia",
+      "title": "Novità Comune di Montecchio Emilia",
+      "province": "RE",
+      "url": "https://www.comune.montecchio-emilia.re.it",
+      "mode": "native_rss",
+      "feed_url": "https://www.comune.montecchio-emilia.re.it/rss.xml"
+    },
+    {
+      "slug": "novellara",
+      "title": "Novità Comune di Novellara",
+      "province": "RE",
+      "url": "https://www.comune.novellara.re.it",
+      "mode": "native_rss",
+      "feed_url": "https://www.comune.novellara.re.it/rss.xml"
+    },
+    {
+      "slug": "quattro-castella",
+      "title": "Novità Comune di Quattro Castella",
+      "province": "RE",
+      "url": "https://www.comune.quattro-castella.re.it",
+      "mode": "native_rss",
+      "feed_url": "https://www.comune.quattro-castella.re.it/feed/"
+    },
+    {
+      "slug": "reggiolo",
+      "title": "Novità Comune di Reggiolo",
+      "province": "RE",
+      "url": "https://www.comune.reggiolo.re.it",
+      "mode": "native_rss",
+      "feed_url": "https://www.comune.reggiolo.re.it/it/news/feed"
+    },
+    {
+      "slug": "rio-saliceto",
+      "title": "Novità Comune di Rio Saliceto",
+      "province": "RE",
+      "url": "https://www.comune.riosaliceto.re.it",
+      "mode": "native_rss",
+      "feed_url": "https://www.comune.riosaliceto.re.it/it/news/feed"
+    },
+    {
+      "slug": "rolo",
+      "title": "Novità Comune di Rolo",
+      "province": "RE",
+      "url": "https://www.comune.rolo.re.it",
+      "mode": "native_rss",
+      "feed_url": "https://www.comune.rolo.re.it/rss.xml"
+    },
+    {
+      "slug": "rubiera",
+      "title": "Novità Comune di Rubiera",
+      "province": "RE",
+      "url": "https://www.comune.rubiera.re.it",
+      "mode": "native_rss",
+      "feed_url": "https://www.comune.rubiera.re.it/it/news/feed"
+    },
+    {
+      "slug": "san-martino-in-rio",
+      "title": "Novità Comune di San Martino In Rio",
+      "province": "RE",
+      "url": "https://www.comune.sanmartinoinrio.re.it",
+      "mode": "native_rss",
+      "feed_url": "https://www.comune.sanmartinoinrio.re.it/feed/"
+    },
+    {
+      "slug": "san-polo-d-enza",
+      "title": "Novità Comune di San Polo D'Enza",
+      "province": "RE",
+      "url": "https://www.comune.sanpolodenza.re.it",
+      "mode": "native_rss",
+      "feed_url": "https://www.comune.sanpolodenza.re.it/rss.xml"
+    },
+    {
+      "slug": "sant-ilario-d-enza",
+      "title": "Novità Comune di Sant'Ilario D'Enza",
+      "province": "RE",
+      "url": "https://www.comune.santilariodenza.re.it",
+      "mode": "native_rss",
+      "feed_url": "https://www.comune.santilariodenza.re.it/rss.xml"
+    },
+    {
+      "slug": "scandiano",
+      "title": "Novità Comune di Scandiano",
+      "province": "RE",
+      "url": "https://www.comune.scandiano.re.it",
+      "mode": "native_rss",
+      "feed_url": "https://www.comune.scandiano.re.it/it/news/feed"
+    },
+    {
+      "slug": "toano",
+      "title": "Novità Comune di Toano",
+      "province": "RE",
+      "url": "https://www.comune.toano.re.it",
+      "mode": "native_rss",
+      "feed_url": "https://www.comune.toano.re.it/feed/"
+    },
+    {
+      "slug": "ventasso",
+      "title": "Novità Comune di Ventasso",
+      "province": "RE",
+      "url": "https://www.comune.ventasso.re.it",
+      "mode": "native_rss",
+      "feed_url": "https://www.comune.ventasso.re.it/feed/"
+    },
+    {
+      "slug": "vetto",
+      "title": "Novità Comune di Vetto",
+      "province": "RE",
+      "url": "https://www.comune.vetto.re.it",
+      "mode": "native_rss",
+      "feed_url": "https://www.comune.vetto.re.it/feed/"
+    },
+    {
+      "slug": "vezzano-sul-crostolo",
+      "title": "Novità Comune di Vezzano Sul Crostolo",
+      "province": "RE",
+      "url": "https://www.comune.vezzano-sul-crostolo.re.it",
+      "mode": "native_rss",
+      "feed_url": "https://www.comune.vezzano-sul-crostolo.re.it/feed/"
+    },
+    {
+      "slug": "viano",
+      "title": "Novità Comune di Viano",
+      "province": "RE",
+      "url": "https://www.comune.viano.re.it",
+      "mode": "native_rss",
+      "feed_url": "https://www.comune.viano.re.it/it/news/feed"
+    },
+    {
+      "slug": "bellaria-igea-marina",
+      "title": "Novità Comune di Bellaria Igea Marina",
+      "province": "RN",
+      "url": "https://www.comune.bellaria-igea-marina.rn.it",
+      "mode": "native_rss",
+      "feed_url": "https://www.comune.bellaria-igea-marina.rn.it/it/news/feed"
+    },
+    {
+      "slug": "casteldelci",
+      "title": "Novità Comune di Casteldelci",
+      "province": "RN",
+      "url": "https://www.comune.casteldelci.rn.it",
+      "mode": "native_rss",
+      "feed_url": "https://www.comune.casteldelci.rn.it/rss.xml"
+    },
+    {
+      "slug": "cattolica",
+      "title": "Novità Comune di Cattolica",
+      "province": "RN",
+      "url": "https://www.cattolica.net",
+      "mode": "native_rss",
+      "feed_url": "https://www.cattolica.net/retecivica-citta-di-cattolica/rss.xml"
+    },
+    {
+      "slug": "riccione",
+      "title": "Novità Comune di Riccione",
+      "province": "RN",
+      "url": "https://www.comune.riccione.rn.it",
+      "mode": "native_rss",
+      "feed_url": "https://www.comune.riccione.rn.it/it/news/feed"
+    },
+    {
+      "slug": "rimini",
+      "title": "Novità Comune di Rimini",
+      "province": "RN",
+      "url": "https://www.comune.rimini.it/novita/notizie",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
+      "slug": "santarcangelo-di-romagna",
+      "title": "Novità Comune di Santarcangelo di Romagna",
+      "province": "RN",
+      "url": "https://www.comune.santarcangelo.rn.it",
+      "mode": "native_rss",
+      "feed_url": "https://www.comune.santarcangelo.rn.it/it/news/feed"
     }
   ]
 }

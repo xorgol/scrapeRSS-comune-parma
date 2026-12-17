@@ -1,11 +1,20 @@
-# Italian Local Government RSS Feeds
+# Emilia-Romagna Local Government RSS Feeds
 
-Config-driven RSS 2.0 feed generator for Italian municipal and regional portals, built and published automatically with **GitHub Actions + GitHub Pages** (free, no VPS or headless Chrome needed).
+Config-driven RSS 2.0 feed aggregator and generator for Italian municipal and regional portals, built and published automatically with **GitHub Actions + GitHub Pages** (free, no VPS or headless Chrome needed).
 
-## Live feeds
+## Coverage & live feeds
 
-- Landing page: https://xorgol.github.io/scrapeRSS-comune-parma/
-- Subscribe to all feeds at once (OPML): https://xorgol.github.io/scrapeRSS-comune-parma/feeds.opml
+- Landing page (searchable, grouped by province): https://xorgol.github.io/scrapeRSS-comune-parma/
+- One-click OPML subscription bundle (all 154 feeds): https://xorgol.github.io/scrapeRSS-comune-parma/feeds.opml
+
+Across **330** Emilia-Romagna municipalities in IndicePA, **154** compatible feeds are currently configured (covering all 9 provinces plus Regione Emilia-Romagna):
+
+- **135** official native RSS feeds linked directly in `index.html` and `feeds.opml` (no redundant scraping)
+- **10** OpenCity Italia / OpenPA API feeds (`opencity_api`)
+- **5** Plone / Volto REST API feeds (`plone_api`)
+- **4** server-rendered Bootstrap Italia HTML feeds (`bootstrap_html`)
+
+### Featured feeds
 
 | Feed | Source portal | RSS URL |
 | --- | --- | --- |
@@ -16,28 +25,46 @@ Config-driven RSS 2.0 feed generator for Italian municipal and regional portals,
 
 ---
 
-## Set up RSS feeds for your own local government
+## Generate feeds for any Italian region automatically
 
-You can host RSS feeds for your own city/region for free on GitHub Pages without running any server:
+You can discover and publish feeds for any Italian region (or a single province) using the official IndicePA open-data dataset:
 
-1. **Fork this repository** on GitHub (click **Fork** in the top-right).
-2. **Enable GitHub Pages via GitHub Actions** in your fork:
-   - Go to **Settings → Pages → Build and deployment → Source** and choose **GitHub Actions**.
-3. **Edit `feeds.json`** to list the portals you want to follow. Minimal 3-field entry:
-   ```json
-   {
-     "site_title": "My Municipality RSS Feeds",
-     "feeds": [
-       {
-         "slug": "my-city",
-         "title": "Novità Comune di ...",
-         "url": "https://www.comune.example.it/novita/notizie"
-       }
-     ]
-   }
+1. **Fork this repository** and enable **Settings → Pages → Build and deployment → Source: GitHub Actions**.
+2. Clone your fork and install dependencies:
+   ```bash
+   git clone https://github.com/<your-username>/scrapeRSS-comune-parma.git
+   cd scrapeRSS-comune-parma
+   pip install -r requirements.txt
    ```
-4. **Commit to `main`** (or open **Actions → Publish RSS feeds to GitHub Pages → Run workflow**).
-5. **Subscribe** in any RSS reader using `https://<your-username>.github.io/<your-repo>/<slug>.rss`, or import `feeds.opml` from your Pages root.
+3. Run `discover_region.py` for your region (or filter to one province with `--province`):
+   ```bash
+   python3 discover_region.py --region "Toscana" --output feeds.json
+   # Or a single province:
+   python3 discover_region.py --region "Toscana" --province FI --output feeds.json
+   ```
+4. Commit and push `feeds.json` to `main` — GitHub Actions builds `*.rss`, `index.html`, and `feeds.opml` hourly and publishes them at `https://<your-username>.github.io/<your-repo>/`.
+
+---
+
+## Add or test a single municipality manually
+
+1. Probe any municipal news or events URL with `--test-url`:
+   ```bash
+   python3 build_feeds.py --test-url https://www.comune.reggioemilia.it/novita/notizie
+   ```
+   It prints the detected backend (`plone_api`, `opencity_api`, or `bootstrap_html`), sample titles, and a ready-to-paste `feeds.json` entry. For Plone events pages, pass `--portal-type Event`:
+   ```bash
+   python3 build_feeds.py --test-url https://www.comune.parma.it/it/vivere-parma/eventi --portal-type Event
+   ```
+2. Build a full local preview (`_site/*.rss`, `_site/index.html`, `_site/feeds.opml`):
+   ```bash
+   python3 build_feeds.py --output-dir _site --workers 16
+   ```
+3. The original single-feed CLI entry points still work too:
+   ```bash
+   python3 selenium101.py > comune.rss
+   python3 selenium-regione.py -o regione.rss
+   ```
 
 ### `feeds.json` reference
 
@@ -45,47 +72,21 @@ Required per feed: `slug` (filename stem, `a-zA-Z0-9_-`), `title`, and `url`. Op
 
 | Field | Default | Description |
 | --- | --- | --- |
+| `mode` | `"auto"` | `"native_rss"`, `"plone_api"`, `"opencity_api"`, `"bootstrap_html"`, or `"auto"`. |
+| `feed_url` | `null` | Required when `mode` is `"native_rss"`; linked directly without scraping. |
+| `province` | `""` | Two-letter province code (e.g. `"PR"`, `"RE"`) or `"Regione"` for grouping in HTML/OPML. |
 | `portal_types` | `["News Item"]` | Plone content types to query (e.g. `["Event"]`, `["News Item", "ExternalNews"]`). |
 | `api_prefixes` | `["/++api++", "/api"]` | Order of Plone REST API prefixes to probe. |
 | `path_query` | `null` | Optional Plone path filter (e.g. `"/it/novita"`). |
-| `max_items` | `30` | Maximum number of items per feed. |
+| `max_items` | `30` | Maximum number of items per generated feed. |
 | `language` | `"it"` | RSS `<language>` tag. |
-| `mode` | `"auto"` | `"auto"` (Plone API then Bootstrap HTML fallback), `"plone_api"`, or `"bootstrap_html"`. |
-
----
-
-## Test a municipality locally before adding it
-
-1. Clone your fork and install the dependencies (`requests`, `rfeed`, `beautifulsoup4`):
-   ```bash
-   git clone https://github.com/<your-username>/scrapeRSS-comune-parma.git
-   cd scrapeRSS-comune-parma
-   pip install -r requirements.txt
-   ```
-2. Probe any municipal news or events URL with `--test-url`:
-   ```bash
-   python3 build_feeds.py --test-url https://www.comune.reggioemilia.it/novita/notizie
-   ```
-   It prints the detected backend (`plone_api` or `bootstrap_html`), sample titles, and a ready-to-paste `feeds.json` entry. For Plone events pages, pass `--portal-type Event`:
-   ```bash
-   python3 build_feeds.py --test-url https://www.comune.parma.it/it/vivere-parma/eventi --portal-type Event
-   ```
-3. Build the entire local preview (`_site/*.rss`, `_site/index.html`, `_site/feeds.opml`):
-   ```bash
-   python3 build_feeds.py --output-dir _site
-   ```
-4. The original single-feed entry points still work too:
-   ```bash
-   python3 selenium101.py > comune.rss
-   python3 selenium-regione.py -o regione.rss
-   python3 selenium101.py https://www.comune.reggioemilia.it/novita/notizie > reggio.rss
-   ```
 
 ---
 
 ## How it works & compatibility notes
 
-- **Plone / Volto REST API (`plone_api`)**: Many Italian PA portals built on [Bootstrap Italia](https://italia.github.io/bootstrap-italia/) + Plone/Volto expose a public `@search` JSON endpoint at `/++api++/@search` or `/api/@search`. `plone_rss.py` fetches titles, descriptions, UTC-normalized `pubDate`s, and strips API prefixes so `<link>` and `<guid>` point to the public web pages.
-- **Bootstrap Italia HTML fallback (`bootstrap_html`)**: If a site doesn't expose the Plone JSON API, `auto` mode falls back to parsing server-rendered `.card-title` / `.card-text` HTML elements via BeautifulSoup (no Selenium or Chrome needed).
-- **Resilient hourly publishing**: `.github/workflows/publish-feeds.yml` runs hourly (`15 * * * *`). If one upstream portal is temporarily unreachable, `build_feeds.py` preserves the previously published `.rss` file from GitHub Pages instead of overwriting it with an error or blank file.
-- **Native RSS alternatives**: Some municipalities—like [Piacenza](https://www.comune.piacenza.it/it/feeds) and [Modena](http://www.comune.modena.it/salastampa/comunicati/RSS)—already publish native RSS feeds. Kudos to them!
+- **Official RSS first (`native_rss`)**: Municipalities that already publish an official RSS/Atom feed (such as Piacenza, Modena, Cesena, Forlì, and many Municipium/WordPress portals) are linked directly in `index.html` and `feeds.opml` without redundant scraping. Kudos to them!
+- **Plone / Volto REST API (`plone_api`)**: Portals exposing `@search` JSON at `/++api++/@search` or `/api/@search` return structured titles, descriptions, and UTC-normalized `pubDate`s, with API prefixes stripped from item links.
+- **OpenCity Italia / OpenPA (`opencity_api`)**: Portals built on OpenCity expose recent articles via `/api/opendata/v2/content/search/...`.
+- **Bootstrap Italia HTML fallback (`bootstrap_html`)**: Server-rendered `.card-title` / `.card-text` pages are parsed via BeautifulSoup (no Selenium or Chrome needed).
+- **Resilient parallel builds**: `.github/workflows/publish-feeds.yml` runs hourly (`15 * * * *`) using `--workers 16` and `--fallback-base-url`, preserving previously published feeds on transient upstream errors and tolerating single-site outages.
