@@ -5,14 +5,14 @@ Config-driven RSS 2.0 feed aggregator and generator for Italian municipal and re
 ## Coverage & live feeds
 
 - Landing page (searchable, grouped by province): https://xorgol.github.io/scrapeRSS-comune-parma/
-- One-click OPML subscription bundle (all 154 feeds): https://xorgol.github.io/scrapeRSS-comune-parma/feeds.opml
+- One-click OPML subscription bundle (all 155 feeds): https://xorgol.github.io/scrapeRSS-comune-parma/feeds.opml
 
-Across **330** Emilia-Romagna municipalities in IndicePA, **154** compatible feeds are currently configured (covering all 9 provinces plus Regione Emilia-Romagna):
+Across **330** Emilia-Romagna municipalities in IndicePA, **155** compatible feeds are currently configured (covering all 9 provinces plus Regione Emilia-Romagna):
 
 - **135** official native RSS feeds linked directly in `index.html` and `feeds.opml` (no redundant scraping)
 - **10** OpenCity Italia / OpenPA API feeds (`opencity_api`)
 - **5** Plone / Volto REST API feeds (`plone_api`)
-- **4** server-rendered Bootstrap Italia HTML feeds (`bootstrap_html`)
+- **5** server-rendered Bootstrap Italia HTML feeds (`bootstrap_html`)
 
 ### Featured feeds
 
@@ -22,6 +22,7 @@ Across **330** Emilia-Romagna municipalities in IndicePA, **154** compatible fee
 | Eventi Comune di Parma | https://www.comune.parma.it/it/vivere-parma/eventi | https://xorgol.github.io/scrapeRSS-comune-parma/comune-eventi.rss |
 | Novità Patrimonio Culturale Emilia-Romagna | https://patrimonioculturale.regione.emilia-romagna.it/novita/notizie | https://xorgol.github.io/scrapeRSS-comune-parma/regione.rss |
 | Novità Comune di Reggio Emilia | https://www.comune.reggioemilia.it/novita/notizie | https://xorgol.github.io/scrapeRSS-comune-parma/reggio.rss |
+| Novità Comune di Solignano | https://www.comune.solignano.pr.it/EG0/EGSCHTST6.HBL?en=eg260&MESSA=PUBBLICA | https://xorgol.github.io/scrapeRSS-comune-parma/solignano.rss |
 
 ---
 

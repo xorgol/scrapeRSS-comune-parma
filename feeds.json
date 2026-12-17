@@ -863,6 +863,14 @@
       "feed_url": "https://www.comune.san-secondo-parmense.pr.it/feed/"
     },
     {
+      "slug": "solignano",
+      "title": "Novità Comune di Solignano",
+      "province": "PR",
+      "url": "https://www.comune.solignano.pr.it/EG0/EGSCHTST6.HBL?en=eg260&MESSA=PUBBLICA",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
       "slug": "tizzano-val-parma",
       "title": "Novità Comune di Tizzano Val Parma",
       "province": "PR",

@@ -26,6 +26,7 @@ from plone_rss import (
     OUTPUT_ENCODING,
     SEARCH_ENDPOINT,
     SourceMode,
+    decode_html_response,
     parse_bootstrap_html,
 )
 
@@ -75,6 +76,8 @@ BOOTSTRAP_NEWS_PATHS = (
     "/it/news",
     "/notizie",
 )
+BOOTSTRAP_LINK_HREF_HINT = "egschtst6.hbl"
+BOOTSTRAP_LINK_TEXT_HINT = "tutte le novità"
 PLONE_PREFIX_ORDER = (ApiPrefix.PLUS_API, ApiPrefix.API)
 
 SLUG_CLEAN_PATTERN = re.compile(r"[^a-z0-9]+")
@@ -181,7 +184,7 @@ def fetch_homepage(website: str, session: requests.Session) -> tuple[str, str] |
                 allow_redirects=True,
             )
             if resp.ok and resp.text:
-                return resp.url, resp.text
+                return resp.url, decode_html_response(resp)
         except requests.RequestException:
             continue
 
@@ -325,15 +328,38 @@ def detect_opencity_api(origin: str, session: requests.Session) -> bool:
         return False
 
 
-def detect_bootstrap_html(origin: str, session: requests.Session) -> str | None:
+def detect_bootstrap_html(
+    origin: str,
+    home_url: str,
+    home_soup: BeautifulSoup,
+    session: requests.Session,
+) -> str | None:
     """Return the first news URL yielding server-rendered Bootstrap Italia cards."""
+    candidate_urls: list[str] = []
+    seen_urls: set[str] = set()
+
+    # Check homepage links to eGov/HBL "Tutte le novità" pages first.
+    for anchor in home_soup.find_all("a", href=True):
+        href = (anchor.get("href") or EMPTY_STRING).strip()
+        text = anchor.get_text(" ", strip=True).lower()
+        if BOOTSTRAP_LINK_HREF_HINT in href.lower() or BOOTSTRAP_LINK_TEXT_HINT in text:
+            full_url = urljoin(home_url, href)
+            if full_url not in seen_urls:
+                seen_urls.add(full_url)
+                candidate_urls.append(full_url)
+
     for path in BOOTSTRAP_NEWS_PATHS:
         target = f"{origin}{path}"
+        if target not in seen_urls:
+            seen_urls.add(target)
+            candidate_urls.append(target)
+
+    for target in candidate_urls:
         try:
             resp = session.get(target, timeout=DISCOVERY_TIMEOUT_SECONDS, allow_redirects=True)
             if not resp.ok:
                 continue
-            items = parse_bootstrap_html(resp.text, resp.url, DEFAULT_MAX_ITEMS)
+            items = parse_bootstrap_html(decode_html_response(resp), resp.url, DEFAULT_MAX_ITEMS)
             if len(items) >= MIN_HTML_CARD_COUNT:
                 return resp.url
         except Exception:
@@ -420,7 +446,7 @@ def probe_municipality(
         )
 
     # 4. Check Bootstrap Italia server-rendered HTML news cards.
-    html_news_url = detect_bootstrap_html(origin, session)
+    html_news_url = detect_bootstrap_html(origin, home_url, home_soup, session)
     if html_news_url is not None:
         return DiscoveryOutcome(
             row,

@@ -93,6 +93,8 @@ KEY_ABSTRACT = "abstract"
 SELECTOR_CARD = ".card"
 SELECTOR_CARD_TITLE = ".card-title"
 SELECTOR_CARD_TEXT = ".card-text"
+SELECTOR_CARD_DATE = ".data"
+SELECTOR_CATEGORY_TOP = ".category-top"
 TAG_LINK = "a"
 TAG_TIME = "time"
 ATTR_HREF = "href"
@@ -101,6 +103,15 @@ SKELETON_PLACEHOLDER = "-"
 
 HTML_TAG_PATTERN = re.compile(r"<[^>]+>")
 WHITESPACE_PATTERN = re.compile(r"\s+")
+XML_CONTROL_CHAR_PATTERN = re.compile(r"[\x00-\x08\x0b\x0c\x0e-\x1f]")
+ITALIAN_DATE_PATTERN = re.compile(r"\b(\d{2})[-/](\d{2})[-/](\d{4})\b")
+META_CHARSET_UTF8_PATTERN = re.compile(rb'<meta[^>]+charset=["\']?\s*utf-8', re.IGNORECASE)
+
+BROKEN_APOSTROPHE_CHAR = "\x19"
+ASCII_APOSTROPHE = "'"
+UTF8_ENCODING = "utf-8"
+LATIN1_ENCODING = "iso-8859-1"
+HEADER_SNIFF_BYTES = 4096
 
 UTC_Z_SUFFIX = "Z"
 UTC_OFFSET_SUFFIX = "+00:00"
@@ -134,6 +145,43 @@ class FeedGenerationResult:
     source_mode: SourceMode
     matched_api_prefix: ApiPrefix | None
     sample_titles: tuple[str, ...]
+
+
+def sanitize_xml_text(raw_text: str) -> str:
+    """Normalize broken Windows/CP1252 apostrophes and strip illegal XML 1.0 chars."""
+    if not raw_text:
+        return EMPTY_STRING
+
+    cleaned = raw_text.replace(BROKEN_APOSTROPHE_CHAR, ASCII_APOSTROPHE)
+    return XML_CONTROL_CHAR_PATTERN.sub(EMPTY_STRING, cleaned)
+
+
+def decode_html_response(response: requests.Response) -> str:
+    """Decode HTML as UTF-8 when headers default to ISO-8859-1 on UTF-8 pages."""
+    reported = (response.encoding or EMPTY_STRING).lower()
+    if not reported or reported == LATIN1_ENCODING:
+        head_bytes = response.content[:HEADER_SNIFF_BYTES]
+        apparent = (response.apparent_encoding or EMPTY_STRING).lower()
+        if META_CHARSET_UTF8_PATTERN.search(head_bytes) or apparent == UTF8_ENCODING:
+            return response.content.decode(UTF8_ENCODING, errors="replace")
+
+    return response.text
+
+
+def parse_italian_date(raw_text: str | None) -> datetime | None:
+    """Parse DD-MM-YYYY or DD/MM/YYYY dates into UTC midnight datetimes."""
+    if not raw_text:
+        return None
+
+    match = ITALIAN_DATE_PATTERN.search(raw_text)
+    if match is None:
+        return None
+
+    day, month, year = (int(part) for part in match.groups())
+    try:
+        return datetime(year, month, day, tzinfo=timezone.utc)
+    except ValueError:
+        return None
 
 
 def parse_pub_date(raw_date: str | None) -> datetime | None:
@@ -293,12 +341,14 @@ def build_plone_rss_items(payload: dict, prefixes: tuple[ApiPrefix, ...]) -> lis
 
         public_link = strip_api_prefix(raw_link, prefixes)
         raw_date = entry.get(KEY_EFFECTIVE) or entry.get(KEY_DATE)
+        clean_title = sanitize_xml_text(str(title))
+        clean_desc = sanitize_xml_text(str(entry.get(KEY_DESCRIPTION) or EMPTY_STRING))
 
         items.append(
             rfeed.Item(
-                title=title,
+                title=clean_title,
                 link=public_link,
-                description=entry.get(KEY_DESCRIPTION) or EMPTY_STRING,
+                description=clean_desc,
                 guid=rfeed.Guid(public_link),
                 pubDate=parse_pub_date(raw_date),
             )
@@ -376,12 +426,13 @@ def build_opencity_rss_items(payload: dict, base_url: str) -> list[rfeed.Item]:
         else:
             continue
 
-        description = clean_html_fragment(lang_data.get(KEY_ABSTRACT))
+        description = sanitize_xml_text(clean_html_fragment(lang_data.get(KEY_ABSTRACT)))
+        clean_title = sanitize_xml_text(title)
         pub_date = parse_pub_date(metadata.get(KEY_PUBLISHED))
 
         items.append(
             rfeed.Item(
-                title=title,
+                title=clean_title,
                 link=link,
                 description=description,
                 guid=rfeed.Guid(link),
@@ -412,8 +463,9 @@ def build_card_item(
     text_node,
     time_node,
     page_url: str,
+    fallback_date_node=None,
 ) -> rfeed.Item | None:
-    """Extract one RSS item from Bootstrap Italia card title/text/time nodes."""
+    """Extract one RSS item from Bootstrap Italia card title/text/date nodes."""
     if title_node is None:
         return None
 
@@ -422,20 +474,27 @@ def build_card_item(
         return None
 
     href = anchor.get(ATTR_HREF)
-    title_text = anchor.get_text(" ", strip=True)
+    title_text = sanitize_xml_text(anchor.get_text(" ", strip=True))
     if not href or not title_text or title_text == SKELETON_PLACEHOLDER:
         return None
 
     full_link = urljoin(page_url, href)
-    description = text_node.get_text(" ", strip=True) if text_node is not None else EMPTY_STRING
+    description = (
+        sanitize_xml_text(text_node.get_text(" ", strip=True))
+        if text_node is not None
+        else EMPTY_STRING
+    )
     raw_date = time_node.get(ATTR_DATETIME) if time_node is not None else None
+    pub_date = parse_pub_date(raw_date)
+    if pub_date is None and fallback_date_node is not None:
+        pub_date = parse_italian_date(fallback_date_node.get_text(" ", strip=True))
 
     return rfeed.Item(
         title=title_text,
         link=full_link,
         description=description,
         guid=rfeed.Guid(full_link),
-        pubDate=parse_pub_date(raw_date),
+        pubDate=pub_date,
     )
 
 
@@ -450,11 +509,16 @@ def parse_bootstrap_html(html_text: str, page_url: str, max_items: int) -> list[
     cards = soup.select(SELECTOR_CARD)
     if cards:
         for card in cards:
+            fallback_date_node = (
+                card.select_one(SELECTOR_CARD_DATE)
+                or card.select_one(SELECTOR_CATEGORY_TOP)
+            )
             item = build_card_item(
                 card.select_one(SELECTOR_CARD_TITLE),
                 card.select_one(SELECTOR_CARD_TEXT),
                 card.find(TAG_TIME),
                 page_url,
+                fallback_date_node=fallback_date_node,
             )
             if item is None:
                 continue
@@ -488,7 +552,8 @@ def fetch_bootstrap_html_items(page_url: str, config: FeedConfig) -> list[rfeed.
         HEADER_USER_AGENT: USER_AGENT,
     }
     response = request_with_retries(page_url, headers=headers)
-    return parse_bootstrap_html(response.text, page_url, config.max_items)
+    html_text = decode_html_response(response)
+    return parse_bootstrap_html(html_text, page_url, config.max_items)
 
 
 def serialize_rss(config: FeedConfig, page_url: str, items: list[rfeed.Item]) -> str:
