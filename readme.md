@@ -1,35 +1,54 @@
 # Introduction
 
-Quick script for creating an RSS Feed for the [news section of the Comune di Parma](https://www.comune.parma.it/it/novita/notizie).
-Right now it completely omits images and the creation dates for each news item.
-Only the latest 12 items are read. I should scan the whole archive, or simply append to an existing file.
-The result is just printed, I simply use output redirection to get a file.
-I'm running this script once an hour on my server, you should be able to point your RSS feed reader there:
-https://angelofarina.it/adriano/pyRSS/comune.rss
+Quick scripts for generating RSS 2.0 feeds for:
 
-# Installation
+- [Comune di Parma news](https://www.comune.parma.it/it/novita/notizie) → https://xorgol.github.io/scrapeRSS-comune-parma/comune.rss
+- [Patrimonio Culturale Emilia-Romagna news](https://patrimonioculturale.regione.emilia-romagna.it/novita/notizie) → https://xorgol.github.io/scrapeRSS-comune-parma/regione.rss
 
-1. Clone this repository
-2. Install requirements with 'pip install selenium rfeed bs4'
-3. Install Chrome web driver using these steps: https://github.com/password123456/setup-selenium-with-chrome-driver-on-ubuntu_debian
-4. Test run with 'python3 selenium101.py > comune.rss'
+A landing page listing both feeds is available at https://xorgol.github.io/scrapeRSS-comune-parma/.
 
+Both feeds fetch the latest 30 items—including publication dates (`pubDate`) and stable `guid`s—directly from each site's public Plone/Volto REST API (`@search`), with no Selenium or headless Chrome required.
 
+# How it works (GitHub Actions + GitHub Pages)
 
+The repository is built and published automatically on GitHub:
 
-In order to run the script on a schedule I'm using good old cron. If you want to do the same, just open your crontab with `crontab -e`
-Then write in:
-```0 0 * * * * python path/to/python/script.py > path/to/output.rss```
+- `plone_rss.py` — shared Plone REST API client and RSS generator (`requests` + `rfeed`, with retries and UTC date normalization).
+- `selenium101.py` — entry point for Comune di Parma (filename kept for backwards compatibility).
+- `selenium-regione.py` — entry point for Patrimonio Culturale Emilia-Romagna.
+- `index.html` — static landing page with RSS auto-discovery `<link>` tags.
+- `.github/workflows/publish-feeds.yml` — GitHub Actions workflow that runs hourly (`15 * * * *`), on manual `workflow_dispatch`, and on pushes to `main` (ignoring `readme.md`). If one upstream site fails transiently, the workflow falls back to the previously published feed so an outage on one site does not overwrite the other.
+
+To host a fork on GitHub Pages, enable **Settings → Pages → Build and deployment → Source: GitHub Actions**.
+
+# Local installation and usage
+
+1. Clone this repository:
+   ```bash
+   git clone https://github.com/xorgol/scrapeRSS-comune-parma.git
+   cd scrapeRSS-comune-parma
+   ```
+2. Install Python dependencies (only `requests` and `rfeed` are needed):
+   ```bash
+   pip install -r requirements.txt
+   ```
+3. Generate either feed to stdout or directly to a UTF-8 file with `-o`/`--output`:
+   ```bash
+   python3 selenium101.py > comune.rss
+   python3 selenium101.py -o comune.rss
+
+   python3 selenium-regione.py > regione.rss
+   python3 selenium-regione.py -o regione.rss
+   ```
 
 # Different municipalities
-It turns out that the government has upgraded most local government websites to this standardized [Bootstrap Italia](https://italia.github.io/bootstrap-italia/) system. That means that they're mostly all the same, so we can scrape the data to get RSS feed from all of them with just a few changes. There are some implementation differences between websites that I should address properly. The whole thing needs a refactor, I need to include temporal information for each item and create proper archives. However, for now I've just added a command line parameter allowing users to specify an URL, of the form https://www.comune.parma.it/it/novita/notizie or https://www.comune.re.it/novita/notizie. Notice that the Reggio version does not have a language nesting level, similar discrepancies are to be expected in each implementation, but the overall scraping seems to work decently enough.
 
-Without command line parameters the script generates the feed for the Comune di Parma. In order to use it for another municipality use the URL of its news page as the first parameter. For example, in order to generate the feed for the Comune di Reggio Emilia use:
-```python3 selenium101.py https://www.comune.re.it/novita/notizie > reggio.rss```
+Many Italian local government websites have adopted the standardized [Bootstrap Italia](https://italia.github.io/bootstrap-italia/) / Plone-Volto stack, so the same REST API pattern often works across different municipalities with a custom URL argument:
 
-I've tested with a handful of sites and I've only had a complete failure with some small mountain municipality which had awful response times, and with Bologna, because they have their own web design. However I've also noticed that some municipalities, like [Piacenza](https://www.comune.piacenza.it/it/feeds) and [Modena](http://www.comune.modena.it/salastampa/comunicati/RSS), do the smart thing, and already have proper RSS feeds. Kudos to them!
+```bash
+python3 selenium101.py https://www.comune.re.it/novita/notizie > reggio.rss
+```
 
-# Regional news about Cultural Heritage
+`plone_rss.py` automatically tries both `/api/@search` and `/++api++/@search` endpoints and strips API prefixes from item links so `<link>` and `<guid>` point to the public web pages.
 
-On 2025-08-09 I've added a scraper for https://patrimonioculturale.regione.emilia-romagna.it/novita/notizie
-Its RSS feed is available at: https://angelofarina.it/adriano/pyRSS/scrapeRSS-cultura-regione/regione.rss
+Some municipalities, like [Piacenza](https://www.comune.piacenza.it/it/feeds) and [Modena](http://www.comune.modena.it/salastampa/comunicati/RSS), do the smart thing and already provide proper native RSS feeds. Kudos to them!
