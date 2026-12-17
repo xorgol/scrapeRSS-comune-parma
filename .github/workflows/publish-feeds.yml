@@ -1,0 +1,83 @@
+name: Publish RSS feeds to GitHub Pages
+
+on:
+  schedule:
+    - cron: "15 * * * *"
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths-ignore:
+      - "readme.md"
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install dependencies
+        run: python -m pip install --no-cache-dir -r requirements.txt
+
+      - name: Setup GitHub Pages
+        id: pages
+        uses: actions/configure-pages@v5
+
+      - name: Generate RSS feeds
+        env:
+          PAGES_BASE_URL: ${{ steps.pages.outputs.base_url }}
+        run: |
+          mkdir -p _site
+          cp index.html _site/index.html
+
+          generate_or_fallback() {
+            local script="$1"
+            local filename="$2"
+            local target="_site/${filename}"
+
+            if python3 "${script}" --output "${target}" && [ -s "${target}" ]; then
+              echo "Generated ${filename}"
+              return 0
+            fi
+
+            echo "::warning::Failed to regenerate ${filename}; attempting fallback to previously published feed"
+            if [ -n "${PAGES_BASE_URL}" ] && curl -fsSL --max-time 15 "${PAGES_BASE_URL}/${filename}" -o "${target}" && [ -s "${target}" ]; then
+              echo "Preserved existing ${filename}"
+              return 0
+            fi
+
+            echo "::error::Could not generate or preserve ${filename}"
+            return 1
+          }
+
+          generate_or_fallback selenium101.py comune.rss
+          generate_or_fallback selenium-regione.py regione.rss
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
