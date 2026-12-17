@@ -1,0 +1,38 @@
+{
+  "site_title": "Italian Local Government RSS Feeds",
+  "site_description": "RSS 2.0 feeds automatically generated from Italian municipal and regional portals via GitHub Actions and GitHub Pages.",
+  "feeds": [
+    {
+      "slug": "comune",
+      "title": "Novità Comune di Parma",
+      "url": "https://www.comune.parma.it/it/novita/notizie",
+      "portal_types": ["News Item"],
+      "api_prefixes": ["/api", "/++api++"],
+      "max_items": 30
+    },
+    {
+      "slug": "comune-eventi",
+      "title": "Eventi Comune di Parma",
+      "url": "https://www.comune.parma.it/it/vivere-parma/eventi",
+      "portal_types": ["Event"],
+      "api_prefixes": ["/api", "/++api++"],
+      "max_items": 30
+    },
+    {
+      "slug": "regione",
+      "title": "Novità Patrimonio Culturale Emilia-Romagna",
+      "url": "https://patrimonioculturale.regione.emilia-romagna.it/novita/notizie",
+      "portal_types": ["News Item", "ExternalNews"],
+      "api_prefixes": ["/++api++", "/api"],
+      "max_items": 30
+    },
+    {
+      "slug": "reggio",
+      "title": "Novità Comune di Reggio Emilia",
+      "url": "https://www.comune.reggioemilia.it/novita/notizie",
+      "portal_types": ["News Item"],
+      "api_prefixes": ["/++api++", "/api"],
+      "max_items": 30
+    }
+  ]
+}

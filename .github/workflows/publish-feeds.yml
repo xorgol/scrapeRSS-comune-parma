@@ -43,35 +43,11 @@ jobs:
         id: pages
         uses: actions/configure-pages@v5
 
-      - name: Generate RSS feeds
+      - name: Build RSS feeds, index page, and OPML bundle
         env:
           PAGES_BASE_URL: ${{ steps.pages.outputs.base_url }}
         run: |
-          mkdir -p _site
-          cp index.html _site/index.html
-
-          generate_or_fallback() {
-            local script="$1"
-            local filename="$2"
-            local target="_site/${filename}"
-
-            if python3 "${script}" --output "${target}" && [ -s "${target}" ]; then
-              echo "Generated ${filename}"
-              return 0
-            fi
-
-            echo "::warning::Failed to regenerate ${filename}; attempting fallback to previously published feed"
-            if [ -n "${PAGES_BASE_URL}" ] && curl -fsSL --max-time 15 "${PAGES_BASE_URL}/${filename}" -o "${target}" && [ -s "${target}" ]; then
-              echo "Preserved existing ${filename}"
-              return 0
-            fi
-
-            echo "::error::Could not generate or preserve ${filename}"
-            return 1
-          }
-
-          generate_or_fallback selenium101.py comune.rss
-          generate_or_fallback selenium-regione.py regione.rss
+          python3 build_feeds.py --config feeds.json --output-dir _site --fallback-base-url "${PAGES_BASE_URL}"
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
