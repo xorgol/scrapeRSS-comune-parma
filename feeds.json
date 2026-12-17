@@ -273,6 +273,14 @@
       "mode": "bootstrap_html"
     },
     {
+      "slug": "alto-reno-terme",
+      "title": "Novità Comune di Alto Reno Terme",
+      "province": "BO",
+      "url": "https://www.comune.altorenoterme.bo.it/novita/",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
       "slug": "anzola-dell-emilia",
       "title": "Novità Comune di Anzola dell'Emilia",
       "province": "BO",
@@ -291,6 +299,14 @@
       "url": "https://www.comune.argelato.bo.it",
       "mode": "native_rss",
       "feed_url": "https://www.comune.argelato.bo.it/rss.xml"
+    },
+    {
+      "slug": "baricella",
+      "title": "Novità Comune di Baricella",
+      "province": "BO",
+      "url": "https://www.comune.baricella.bo.it",
+      "mode": "native_rss",
+      "feed_url": "https://www.comune.baricella.bo.it/it-it/feed-rss/regolamenti"
     },
     {
       "slug": "bentivoglio",
@@ -424,12 +440,28 @@
       "feed_url": "https://www.comune.castel-maggiore.bo.it/rss.xml"
     },
     {
+      "slug": "castel-san-pietro-terme",
+      "title": "Novità Comune di Castel San Pietro Terme",
+      "province": "BO",
+      "url": "https://www.comune.castelsanpietroterme.bo.it",
+      "mode": "native_rss",
+      "feed_url": "https://www.comune.castelsanpietroterme.bo.it/files/rss/notizie.xml"
+    },
+    {
       "slug": "castello-d-argile",
       "title": "Novità Comune di Castello D'Argile",
       "province": "BO",
       "url": "https://www.comune.castello-d-argile.bo.it",
       "mode": "native_rss",
       "feed_url": "https://www.comune.castello-d-argile.bo.it/rss.xml"
+    },
+    {
+      "slug": "castenaso",
+      "title": "Novità Comune di Castenaso",
+      "province": "BO",
+      "url": "https://www.comune.castenaso.bo.it",
+      "mode": "native_rss",
+      "feed_url": "https://www.comune.castenaso.bo.it/it-it/feed-rss/regolamenti"
     },
     {
       "slug": "castiglione-dei-pepoli",
@@ -492,6 +524,14 @@
       "feed_url": "https://www.comune.galliera.bo.it/rss.xml"
     },
     {
+      "slug": "granarolo-dell-emilia",
+      "title": "Novità Comune di Granarolo dell'Emilia",
+      "province": "BO",
+      "url": "https://www.comune.granarolo-dellemilia.bo.it",
+      "mode": "native_rss",
+      "feed_url": "https://www.comune.granarolo-dellemilia.bo.it/it-it/feed-rss/regolamenti"
+    },
+    {
       "slug": "grizzana-morandi",
       "title": "Novità Comune di Grizzana Morandi",
       "province": "BO",
@@ -524,6 +564,22 @@
       "mode": "myportal_api"
     },
     {
+      "slug": "loiano",
+      "title": "Novità Comune di Loiano",
+      "province": "BO",
+      "url": "https://www.comune.loiano.bologna.it",
+      "mode": "native_rss",
+      "feed_url": "https://www.comune.loiano.bologna.it/it-it/feed-rss/regolamenti"
+    },
+    {
+      "slug": "malalbergo",
+      "title": "Novità Comune di Malalbergo",
+      "province": "BO",
+      "url": "https://www.comune.malalbergo.bo.it",
+      "mode": "native_rss",
+      "feed_url": "https://www.comune.malalbergo.bo.it/it-it/feed-rss/regolamenti"
+    },
+    {
       "slug": "marzabotto",
       "title": "Novità Comune di Marzabotto",
       "province": "BO",
@@ -536,12 +592,36 @@
       "mode": "myportal_api"
     },
     {
+      "slug": "medicina",
+      "title": "Novità Comune di Medicina",
+      "province": "BO",
+      "url": "https://www.comune.medicina.bo.it",
+      "mode": "native_rss",
+      "feed_url": "https://www.comune.medicina.bo.it/files/rss/notizie.xml"
+    },
+    {
+      "slug": "minerbio",
+      "title": "Novità Comune di Minerbio",
+      "province": "BO",
+      "url": "https://www.comune.minerbio.bo.it",
+      "mode": "native_rss",
+      "feed_url": "https://www.comune.minerbio.bo.it/it-it/feed-rss/regolamenti"
+    },
+    {
       "slug": "molinella",
       "title": "Novità Comune di Molinella",
       "province": "BO",
       "url": "https://www.comune.molinella.bo.it",
       "mode": "native_rss",
       "feed_url": "https://www.comune.molinella.bo.it/it/news/feed"
+    },
+    {
+      "slug": "monghidoro",
+      "title": "Novità Comune di Monghidoro",
+      "province": "BO",
+      "url": "https://www.comune.monghidoro.bo.it",
+      "mode": "native_rss",
+      "feed_url": "https://www.comune.monghidoro.bo.it/it-it/feed-rss/regolamenti"
     },
     {
       "slug": "monte-san-pietro",
@@ -554,6 +634,14 @@
       ],
       "max_items": 30,
       "mode": "myportal_api"
+    },
+    {
+      "slug": "monterenzio",
+      "title": "Novità Comune di Monterenzio",
+      "province": "BO",
+      "url": "https://comune.monterenzio.bologna.it/novita",
+      "max_items": 30,
+      "mode": "bootstrap_html"
     },
     {
       "slug": "monzuno",
@@ -574,6 +662,22 @@
       "url": "https://www.comune.mordano.bo.it",
       "mode": "native_rss",
       "feed_url": "https://www.comune.mordano.bo.it/rss.xml"
+    },
+    {
+      "slug": "ozzano-dell-emilia",
+      "title": "Novità Comune di Ozzano dell'Emilia",
+      "province": "BO",
+      "url": "https://www.comune.ozzano.bo.it",
+      "mode": "native_rss",
+      "feed_url": "https://www.comune.ozzano.bo.it/it-it/feed-rss/regolamenti"
+    },
+    {
+      "slug": "pianoro",
+      "title": "Novità Comune di Pianoro",
+      "province": "BO",
+      "url": "https://www.comune.pianoro.bo.it",
+      "mode": "native_rss",
+      "feed_url": "https://www.comune.pianoro.bo.it/it-it/feed-rss/regolamenti"
     },
     {
       "slug": "pieve-di-cento",
@@ -992,6 +1096,22 @@
       "feed_url": "https://www.comune.verghereto.fc.it/feed/"
     },
     {
+      "slug": "argenta",
+      "title": "Novità Comune di Argenta",
+      "province": "FE",
+      "url": "https://www.comune.argenta.fe.it",
+      "mode": "native_rss",
+      "feed_url": "https://www.comune.argenta.fe.it/files/rss/notizie.xml"
+    },
+    {
+      "slug": "bondeno",
+      "title": "Novità Comune di Bondeno",
+      "province": "FE",
+      "url": "https://www.comune.bondeno.fe.it/novita/",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
       "slug": "cento",
       "title": "Novità Comune di Cento",
       "province": "FE",
@@ -1000,12 +1120,140 @@
       "feed_url": "https://www.comune.cento.fe.it/it/news/feed"
     },
     {
+      "slug": "codigoro",
+      "title": "Novità Comune di Codigoro",
+      "province": "FE",
+      "url": "https://www.comune.codigoro.fe.it/portal/web/guest/novit%C3%A0",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
       "slug": "comacchio",
       "title": "Novità Comune di Comacchio",
       "province": "FE",
       "url": "https://www.comune.comacchio.fe.it",
       "mode": "native_rss",
       "feed_url": "https://www.comune.comacchio.fe.it/it/news/feed"
+    },
+    {
+      "slug": "copparo",
+      "title": "Novità Comune di Copparo",
+      "province": "FE",
+      "url": "https://www.comune.copparo.fe.it/novita/",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
+      "slug": "ferrara",
+      "title": "Novità Comune di Ferrara",
+      "province": "FE",
+      "url": "https://www.comune.ferrara.it/novit%C3%A0",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
+      "slug": "fiscaglia",
+      "title": "Novità Comune di Fiscaglia",
+      "province": "FE",
+      "url": "https://www.comune.fiscaglia.fe.it/home/novita.html",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
+      "slug": "goro",
+      "title": "Novità Comune di Goro",
+      "province": "FE",
+      "url": "https://www.comune.goro.fe.it/novita/",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
+      "slug": "jolanda-di-savoia",
+      "title": "Novità Comune di Jolanda di Savoia",
+      "province": "FE",
+      "url": "https://www.comune.jolandadisavoia.fe.it/novita/",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
+      "slug": "lagosanto",
+      "title": "Novità Comune di Lagosanto",
+      "province": "FE",
+      "url": "https://www.comune.lagosanto.fe.it/novita/",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
+      "slug": "masi-torello",
+      "title": "Novità Comune di Masi Torello",
+      "province": "FE",
+      "url": "https://www.comune.masitorello.fe.it/novita/",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
+      "slug": "mesola",
+      "title": "Novità Comune di Mesola",
+      "province": "FE",
+      "url": "https://www.comune.mesola.fe.it/novita/",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
+      "slug": "ostellato",
+      "title": "Novità Comune di Ostellato",
+      "province": "FE",
+      "url": "https://www.comune.ostellato.fe.it",
+      "mode": "native_rss",
+      "feed_url": "https://www.comune.ostellato.fe.it/files/rss/notizie.xml"
+    },
+    {
+      "slug": "poggio-renatico",
+      "title": "Novità Comune di Poggio Renatico",
+      "province": "FE",
+      "url": "https://www.comune.poggiorenatico.fe.it/novita/",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
+      "slug": "portomaggiore",
+      "title": "Novità Comune di Portomaggiore",
+      "province": "FE",
+      "url": "https://www.comune.portomaggiore.fe.it",
+      "mode": "native_rss",
+      "feed_url": "https://www.comune.portomaggiore.fe.it/files/rss/notizie.xml"
+    },
+    {
+      "slug": "riva-del-po",
+      "title": "Novità Comune di Riva del Po",
+      "province": "FE",
+      "url": "https://www.comune.rivadelpo.fe.it/novita/",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
+      "slug": "terre-del-reno",
+      "title": "Novità Comune di Terre del Reno",
+      "province": "FE",
+      "url": "https://www.comune.terredelreno.fe.it/novita/",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
+      "slug": "tresignana",
+      "title": "Novità Comune di Tresignana",
+      "province": "FE",
+      "url": "https://www.comune.tresignana.fe.it/novita/",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
+      "slug": "vigarano-mainarda",
+      "title": "Novità Comune di Vigarano Mainarda",
+      "province": "FE",
+      "url": "https://www.comune.vigarano.fe.it/novita/",
+      "max_items": 30,
+      "mode": "bootstrap_html"
     },
     {
       "slug": "voghiera",
@@ -1030,6 +1278,14 @@
       "url": "https://www.comune.bomporto.mo.it",
       "mode": "native_rss",
       "feed_url": "https://www.comune.bomporto.mo.it/rss.xml"
+    },
+    {
+      "slug": "campogalliano",
+      "title": "Novità Comune di Campogalliano",
+      "province": "MO",
+      "url": "https://www.comune.campogalliano.mo.it/novita/",
+      "max_items": 30,
+      "mode": "bootstrap_html"
     },
     {
       "slug": "camposanto",
@@ -1120,6 +1376,14 @@
       "feed_url": "https://www.comune.fiorano-modenese.mo.it/rss.xml"
     },
     {
+      "slug": "fiumalbo",
+      "title": "Novità Comune di Fiumalbo",
+      "province": "MO",
+      "url": "https://www.comune.fiumalbo.mo.it/home/novita.html",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
       "slug": "formigine",
       "title": "Novità Comune di Formigine",
       "province": "MO",
@@ -1200,6 +1464,14 @@
       "feed_url": "https://www.comune.modena.it/rss.xml"
     },
     {
+      "slug": "montecreto",
+      "title": "Novità Comune di Montecreto",
+      "province": "MO",
+      "url": "https://www.comune.montecreto.mo.it/home/novita.html",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
       "slug": "montefiorino",
       "title": "Novità Comune di Montefiorino",
       "province": "MO",
@@ -1252,6 +1524,14 @@
       "feed_url": "https://www.comune.pavullo-nel-frignano.mo.it/feed/"
     },
     {
+      "slug": "pievepelago",
+      "title": "Novità Comune di Pievepelago",
+      "province": "MO",
+      "url": "https://www.comune.pievepelago.mo.it/home/novita.html",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
       "slug": "prignano-sulla-secchia",
       "title": "Novità Comune di Prignano sulla Secchia",
       "province": "MO",
@@ -1266,6 +1546,14 @@
       "url": "https://www.comune.ravarino.mo.it",
       "mode": "native_rss",
       "feed_url": "https://www.comune.ravarino.mo.it/rss.xml"
+    },
+    {
+      "slug": "riolunato",
+      "title": "Novità Comune di Riolunato",
+      "province": "MO",
+      "url": "https://www.comune.riolunato.mo.it/home/novita.html",
+      "max_items": 30,
+      "mode": "bootstrap_html"
     },
     {
       "slug": "san-cesario-sul-panaro",
@@ -1320,6 +1608,14 @@
       "mode": "myportal_api"
     },
     {
+      "slug": "serramazzoni",
+      "title": "Novità Comune di Serramazzoni",
+      "province": "MO",
+      "url": "https://www.comune.serramazzoni.mo.it/novita/",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
       "slug": "sestola",
       "title": "Novità Comune di Sestola",
       "province": "MO",
@@ -1360,6 +1656,14 @@
       "mode": "myportal_api"
     },
     {
+      "slug": "alseno",
+      "title": "Novità Comune di Alseno",
+      "province": "PC",
+      "url": "https://www.comune.alseno.pc.it/home/novita.html",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
       "slug": "alta-val-tidone",
       "title": "Novità Comune di Alta Val Tidone",
       "province": "PC",
@@ -1372,6 +1676,14 @@
       "title": "Novità Comune di Besenzone",
       "province": "PC",
       "url": "https://www.comune.besenzone.pc.it/EG0/EGSCHTST6.HBL?en=e1839&MESSA=PUBBLICA",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
+      "slug": "bettola",
+      "title": "Novità Comune di Bettola",
+      "province": "PC",
+      "url": "https://www.comune.bettola.pc.it/home/novita.html",
       "max_items": 30,
       "mode": "bootstrap_html"
     },
@@ -1412,6 +1724,14 @@
       "title": "Novità Comune di Caorso",
       "province": "PC",
       "url": "https://www.comune.caorso.pc.it/EG0/EGSCHTST6.HBL?en=eg184&MESSA=PUBBLICA",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
+      "slug": "carpaneto-piacentino",
+      "title": "Novità Comune di Carpaneto Piacentino",
+      "province": "PC",
+      "url": "https://www.comune.carpaneto.pc.it/home/novita.html",
       "max_items": 30,
       "mode": "bootstrap_html"
     },
@@ -1464,6 +1784,22 @@
       "feed_url": "https://www.comune.cortemaggiore.pc.it/it/news/feed"
     },
     {
+      "slug": "farini",
+      "title": "Novità Comune di Farini",
+      "province": "PC",
+      "url": "https://www.comune.farini.pc.it/home/novita.html",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
+      "slug": "ferriere",
+      "title": "Novità Comune di Ferriere",
+      "province": "PC",
+      "url": "https://www.comune.ferriere.pc.it/home/novita.html",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
       "slug": "fiorenzuola-d-arda",
       "title": "Novità Comune di Fiorenzuola D'Arda",
       "province": "PC",
@@ -1494,6 +1830,14 @@
       "url": "https://www.comune.gragnanotrebbiense.pc.it",
       "mode": "native_rss",
       "feed_url": "https://www.comune.gragnanotrebbiense.pc.it/it/news/feed"
+    },
+    {
+      "slug": "gropparello",
+      "title": "Novità Comune di Gropparello",
+      "province": "PC",
+      "url": "https://www.comune.gropparello.pc.it/home/novita.html",
+      "max_items": 30,
+      "mode": "bootstrap_html"
     },
     {
       "slug": "lugagnano-val-d-arda",
@@ -1536,6 +1880,22 @@
       "feed_url": "https://www.comune.piozzano.pc.it/it/news/feed"
     },
     {
+      "slug": "podenzano",
+      "title": "Novità Comune di Podenzano",
+      "province": "PC",
+      "url": "https://www.comune.podenzano.pc.it/home/novita.html",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
+      "slug": "ponte-dell-olio",
+      "title": "Novità Comune di Ponte dell'Olio",
+      "province": "PC",
+      "url": "https://www.comune.pontedellolio.pc.it/home/novita.html",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
       "slug": "pontenure",
       "title": "Novità Comune di Pontenure",
       "province": "PC",
@@ -1558,6 +1918,14 @@
       "url": "https://www.comune.rottofreno.pc.it",
       "mode": "native_rss",
       "feed_url": "https://www.comune.rottofreno.pc.it/it/news/feed"
+    },
+    {
+      "slug": "san-giorgio-piacentino",
+      "title": "Novità Comune di San Giorgio Piacentino",
+      "province": "PC",
+      "url": "https://www.comune.sangiorgiopiacentino.pc.it/home/novita.html",
+      "max_items": 30,
+      "mode": "bootstrap_html"
     },
     {
       "slug": "san-pietro-in-cerro",
@@ -1588,6 +1956,14 @@
       "title": "Novità Comune di Vernasca",
       "province": "PC",
       "url": "https://www.comune.vernasca.pc.it/EG0/EGSCHTST6.HBL?en=eg785&MESSA=PUBBLICA",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
+      "slug": "vigolzone",
+      "title": "Novità Comune di Vigolzone",
+      "province": "PC",
+      "url": "https://www.comune.vigolzone.pc.it/home/novita.html",
       "max_items": 30,
       "mode": "bootstrap_html"
     },
@@ -1671,6 +2047,14 @@
       ],
       "max_items": 30,
       "mode": "myportal_api"
+    },
+    {
+      "slug": "busseto",
+      "title": "Novità Comune di Busseto",
+      "province": "PR",
+      "url": "https://comune.busseto.pr.it/novita",
+      "max_items": 30,
+      "mode": "bootstrap_html"
     },
     {
       "slug": "calestano",
@@ -1921,6 +2305,22 @@
       "mode": "myportal_api"
     },
     {
+      "slug": "soragna",
+      "title": "Novità Comune di Soragna",
+      "province": "PR",
+      "url": "https://www.comune.soragna.pr.it/novita",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
+      "slug": "sorbolo-mezzani",
+      "title": "Novità Comune di Sorbolo Mezzani",
+      "province": "PR",
+      "url": "https://www.comune.sorbolomezzani.pr.it/home/novita.html",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
       "slug": "terenzo",
       "title": "Novità Comune di Terenzo",
       "province": "PR",
@@ -2109,6 +2509,14 @@
       "mode": "opencity_api"
     },
     {
+      "slug": "ravenna",
+      "title": "Novità Comune di Ravenna",
+      "province": "RA",
+      "url": "https://comune.ravenna.it/novita/",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
       "slug": "riolo-terme",
       "title": "Novità Comune di Riolo Terme",
       "province": "RA",
@@ -2157,6 +2565,14 @@
       "feed_url": "https://www.comune.albinea.re.it/feed/"
     },
     {
+      "slug": "bagnolo-in-piano",
+      "title": "Novità Comune di Bagnolo In Piano",
+      "province": "RE",
+      "url": "https://comune.bagnolo.re.it/novita",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
       "slug": "baiso",
       "title": "Novità Comune di Baiso",
       "province": "RE",
@@ -2173,12 +2589,28 @@
       "feed_url": "https://www.comune.bibbiano.re.it/rss.xml"
     },
     {
+      "slug": "boretto",
+      "title": "Novità Comune di Boretto",
+      "province": "RE",
+      "url": "https://www.comune.boretto.re.it/home/novita.html",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
       "slug": "brescello",
       "title": "Novità Comune di Brescello",
       "province": "RE",
       "url": "https://www.comune.brescello.re.it",
       "max_items": 30,
       "mode": "opencity_api"
+    },
+    {
+      "slug": "cadelbosco-di-sopra",
+      "title": "Novità Comune di Cadelbosco di Sopra",
+      "province": "RE",
+      "url": "https://comune.cadelbosco-di-sopra.re.it/novita",
+      "max_items": 30,
+      "mode": "bootstrap_html"
     },
     {
       "slug": "campagnola-emilia",
@@ -2221,12 +2653,28 @@
       "feed_url": "https://www.comune.casalgrande.re.it/it/news/feed"
     },
     {
+      "slug": "casina",
+      "title": "Novità Comune di Casina",
+      "province": "RE",
+      "url": "https://www.comune.casina.re.it/novita/",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
       "slug": "castellarano",
       "title": "Novità Comune di Castellarano",
       "province": "RE",
       "url": "https://www.comune.castellarano.re.it",
       "mode": "native_rss",
       "feed_url": "https://www.comune.castellarano.re.it/it/news/feed"
+    },
+    {
+      "slug": "castelnovo-di-sotto",
+      "title": "Novità Comune di Castelnovo di Sotto",
+      "province": "RE",
+      "url": "https://comune.castelnovo-di-sotto.re.it/novita",
+      "max_items": 30,
+      "mode": "bootstrap_html"
     },
     {
       "slug": "castelnovo-ne-monti",
@@ -2291,6 +2739,14 @@
       "url": "https://www.comune.novellara.re.it",
       "mode": "native_rss",
       "feed_url": "https://www.comune.novellara.re.it/rss.xml"
+    },
+    {
+      "slug": "poviglio",
+      "title": "Novità Comune di Poviglio",
+      "province": "RE",
+      "url": "https://www.comune.poviglio.re.it/novita/",
+      "max_items": 30,
+      "mode": "bootstrap_html"
     },
     {
       "slug": "quattro-castella",
@@ -2405,6 +2861,14 @@
       "feed_url": "https://www.comune.viano.re.it/it/news/feed"
     },
     {
+      "slug": "villa-minozzo",
+      "title": "Novità Comune di Villa Minozzo",
+      "province": "RE",
+      "url": "https://www.comune.villa-minozzo.re.it/novita/",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
       "slug": "bellaria-igea-marina",
       "title": "Novità Comune di Bellaria Igea Marina",
       "province": "RN",
@@ -2451,6 +2915,14 @@
       "url": "https://www.comune.maiolo.rn.it/novita/",
       "max_items": 30,
       "mode": "bootstrap_html"
+    },
+    {
+      "slug": "misano-adriatico",
+      "title": "Novità Comune di Misano Adriatico",
+      "province": "RN",
+      "url": "https://www.comune.misano-adriatico.rn.it",
+      "mode": "native_rss",
+      "feed_url": "https://www.comune.misano-adriatico.rn.it/it-it/feed-rss/regolamenti"
     },
     {
       "slug": "mondaino",
@@ -2569,6 +3041,14 @@
       "title": "Novità Comune di San Leo",
       "province": "RN",
       "url": "https://www.comune.san-leo.rn.it/EG0/EGSCHTST6.HBL?en=e1207&MESSA=PUBBLICA",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
+      "slug": "sant-agata-feltria",
+      "title": "Novità Comune di Sant'Agata Feltria",
+      "province": "RN",
+      "url": "https://comune.santagatafeltria.rn.it/novita",
       "max_items": 30,
       "mode": "bootstrap_html"
     },

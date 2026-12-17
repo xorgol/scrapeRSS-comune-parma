@@ -5,18 +5,18 @@ Config-driven RSS 2.0 feed aggregator and generator for Italian municipal and re
 ## Coverage & live feeds
 
 - Interactive news viewer (browse items by entity, filter by keyword/group, copy RSS URLs, or deep-link via `?feed=<slug>`): https://xorgol.github.io/scrapeRSS-comune-parma/
-- One-click OPML subscription bundle (all 284 feeds): https://xorgol.github.io/scrapeRSS-comune-parma/feeds.opml
+- One-click OPML subscription bundle (all 344 feeds): https://xorgol.github.io/scrapeRSS-comune-parma/feeds.opml
 
-**284** feeds are currently configured across Regione Emilia-Romagna (**12**), Provinces & Città Metropolitana (**8**), Universities & ER.GO (**4**), and **260** municipal feeds across all 9 provinces (out of **330** Emilia-Romagna municipalities in IndicePA):
+**344** feeds are currently configured across Regione Emilia-Romagna (**12**), Provinces & Città Metropolitana (**8**), Universities & ER.GO (**4**), and **320** municipal feeds across all 9 provinces (out of **330** Emilia-Romagna municipalities in IndicePA, including all **21/21** in Provincia di Ferrara):
 
-- **152** official native RSS feeds linked directly in `index.html` and `feeds.opml` (`native_rss`)
+- **167** official native RSS feeds linked directly in `index.html` and `feeds.opml` (`native_rss`)
+- **85** server-rendered Bootstrap Italia / Design Comuni Italia HTML feeds (`bootstrap_html`)
 - **71** Lepida MyPortal REST API feeds (`myportal_api`)
-- **40** server-rendered Bootstrap Italia / Design Comuni Italia HTML feeds (`bootstrap_html`)
 - **12** OpenCity Italia / OpenPA API feeds (`opencity_api`)
 - **6** Plone / Volto REST API feeds (`plone_api`)
 - **3** WordPress REST API feeds (`wp_api`)
 
-> **Why are some municipalities still omitted?** `discover_region.py` found **66** unsupported portals (mostly closed legacy CMSs without public RSS, REST JSON, or standard Bootstrap Italia cards, e.g. e-Gov / Halley / custom PHP without feeds) and **5** unreachable hosts during discovery. Similarly, Provincia di Piacenza and UniMoRe do not currently expose compatible public news feeds and are excluded.
+> **Why are a few municipalities still omitted?** `discover_region.py` found only **6** unsupported portals (closed legacy CMSs without public RSS, REST JSON, or standard Bootstrap Italia cards) and **5** unreachable hosts during discovery. Similarly, Provincia di Piacenza and UniMoRe do not currently expose compatible public news feeds and are excluded.
 
 ### Curated regional, provincial, and university highlights
 
@@ -98,10 +98,10 @@ Required per feed: `slug` (filename stem, `a-zA-Z0-9_-`), `title`, and `url`. Op
 
 ## How it works & compatibility notes
 
-- **Official RSS first (`native_rss`)**: Portals that already publish an official RSS/Atom feed (including Regione thematic channels, UniBo, ER.GO, TYPO3 `/?type=100`, Municipium, and WordPress portals) are linked directly in `index.html` and `feeds.opml` without redundant scraping, while also generating `viewer-data/*.json` previews for the web viewer.
+- **Official RSS first (`native_rss`)**: Portals that already publish an official RSS/Atom feed (including Regione thematic channels, UniBo, ER.GO, TYPO3 `/?type=100`, ASP.NET `/files/rss/notizie.xml`, `/feed-rss` indexes, Municipium, and WordPress portals) are linked directly in `index.html` and `feeds.opml` without redundant scraping, while also generating `viewer-data/*.json` previews for the web viewer.
 - **Lepida MyPortal REST API (`myportal_api`)**: Many Emilia-Romagna municipalities (plus Bologna Città Metropolitana and Provincia di Parma) run Lepida MyPortal; news items are fetched from the public MyPortal content search JSON API by `tenant`.
 - **Plone / Volto REST API (`plone_api`)**: Portals exposing `@search` JSON at `/++api++/@search` or `/api/@search` return structured titles, descriptions, and UTC-normalized `pubDate`s, with API prefixes stripped from item links.
 - **OpenCity Italia / OpenPA (`opencity_api`)**: Portals built on OpenCity expose recent articles via `/api/opendata/v2/content/search/...`.
 - **WordPress REST API (`wp_api`)**: WordPress sites (such as Provincia di Modena and Provincia di Reggio Emilia) expose JSON posts/custom post types under `/wp-json/wp/v2/<endpoint>`.
-- **Bootstrap Italia HTML fallback (`bootstrap_html`)**: Server-rendered `.card` pages (both standard `.card-title` / `.card-text` and Design Comuni Italia WordPress `h3/h4.title-small-semi-bold-big` cards with Italian dates) are parsed via BeautifulSoup (no Selenium or Chrome needed).
+- **Bootstrap Italia HTML fallback (`bootstrap_html`)**: Server-rendered `.card` pages (standard `.card-title` / `<a><h3 class="card-title">` wrappers, `<a class="card-title">`, Design Comuni Italia WordPress `h3/h4.title-small-semi-bold-big`, Kibernetes `.cmp-list-card-img__body-title`, and `.card-calendar` / Italian month dates) are parsed via BeautifulSoup with `?tipo=` taxonomy filters excluded and dated cards sorted newest-first (no Selenium or Chrome needed).
 - **Resilient parallel builds**: `.github/workflows/publish-feeds.yml` runs hourly (`15 * * * *`) using `--workers 20` and `--fallback-base-url`, preserving previously published feeds on transient upstream errors and tolerating single-site outages.

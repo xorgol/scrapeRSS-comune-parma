@@ -10,7 +10,7 @@ from pathlib import Path
 import re
 import sys
 import time
-from urllib.parse import quote, urljoin, urlparse, urlunparse
+from urllib.parse import parse_qs, quote, urljoin, urlparse, urlunparse
 import xml.etree.ElementTree as ET
 
 import requests
@@ -118,10 +118,17 @@ KEY_ABSTRACT = "abstract"
 
 SELECTOR_CARD = ".card"
 SELECTOR_CARD_TITLE = ".card-title"
-SELECTOR_DESIGN_COMUNI_TITLE = "h3.title-small-semi-bold-big, h4.title-small-semi-bold-big"
+SELECTOR_DESIGN_COMUNI_TITLE = (
+    "h3.title-small-semi-bold-big, h4.title-small-semi-bold-big, "
+    ".cmp-list-card-img__body-title"
+)
 SELECTOR_CARD_TEXT = ".card-text"
+SELECTOR_CARD_DESCRIPTION = ".card-description"
 SELECTOR_CARD_DATE = ".data"
+SELECTOR_CARD_CALENDAR = ".card-calendar"
 SELECTOR_CATEGORY_TOP = ".category-top"
+CATEGORY_FILTER_QUERY_KEY = "tipo"
+MIN_DATED_ITEMS_FOR_SORT = 2
 TAG_LINK = "a"
 TAG_TIME = "time"
 ATTR_HREF = "href"
@@ -565,6 +572,52 @@ def fetch_opencity_items(page_url: str, config: FeedConfig) -> list[rfeed.Item]:
     return build_opencity_rss_items(payload, base_url)
 
 
+def is_category_filter_link(full_link: str, page_url: str) -> bool:
+    """Return True if link merely filters the current page by ?tipo= category."""
+    parsed_link = urlparse(full_link)
+    parsed_page = urlparse(page_url)
+
+    same_host = parsed_link.netloc.lower() == parsed_page.netloc.lower()
+    same_path = parsed_link.path.rstrip("/") == parsed_page.path.rstrip("/")
+    if not (same_host and same_path):
+        return False
+
+    return CATEGORY_FILTER_QUERY_KEY in parse_qs(parsed_link.query)
+
+
+def extract_card_anchor_and_title(title_node) -> tuple[object | None, str]:
+    """Resolve the link element and title text across Bootstrap card variants."""
+    if title_node is None:
+        return None, EMPTY_STRING
+
+    # Variant 1: <a class="card-title">Title</a> (e.g., Comune di Ferrara).
+    if title_node.name == TAG_LINK:
+        return title_node, sanitize_xml_text(title_node.get_text(" ", strip=True))
+
+    # Variant 2: <h3 class="card-title"><a href="...">Title</a></h3>.
+    child_anchor = title_node.find(TAG_LINK)
+    if child_anchor is not None:
+        return child_anchor, sanitize_xml_text(child_anchor.get_text(" ", strip=True))
+
+    # Variant 3: <a href="..."><h3 class="card-title">Title</h3></a>.
+    parent_anchor = title_node.find_parent(TAG_LINK)
+    if parent_anchor is not None:
+        return parent_anchor, sanitize_xml_text(title_node.get_text(" ", strip=True))
+
+    return None, EMPTY_STRING
+
+
+def sort_items_newest_first(items: list[rfeed.Item]) -> list[rfeed.Item]:
+    """Sort card items newest-first when dated, pushing pinned older cards down."""
+    dated_items = [item for item in items if item.pubDate is not None]
+    if len(dated_items) < MIN_DATED_ITEMS_FOR_SORT:
+        return items
+
+    undated_items = [item for item in items if item.pubDate is None]
+    dated_items.sort(key=lambda item: item.pubDate.timestamp(), reverse=True)
+    return dated_items + undated_items
+
+
 def build_card_item(
     title_node,
     text_node,
@@ -573,19 +626,18 @@ def build_card_item(
     fallback_date_node=None,
 ) -> rfeed.Item | None:
     """Extract one RSS item from Bootstrap Italia card title/text/date nodes."""
-    if title_node is None:
-        return None
-
-    anchor = title_node.find(TAG_LINK)
+    anchor, title_text = extract_card_anchor_and_title(title_node)
     if anchor is None:
         return None
 
     href = anchor.get(ATTR_HREF)
-    title_text = sanitize_xml_text(anchor.get_text(" ", strip=True))
     if not href or not title_text or title_text == SKELETON_PLACEHOLDER:
         return None
 
     full_link = urljoin(page_url, href)
+    if is_category_filter_link(full_link, page_url):
+        return None
+
     description = (
         sanitize_xml_text(text_node.get_text(" ", strip=True))
         if text_node is not None
@@ -612,33 +664,38 @@ def parse_bootstrap_html(html_text: str, page_url: str, max_items: int) -> list[
 
     soup = BeautifulSoup(html_text, HTML_PARSER)
     items: list[rfeed.Item] = []
+    seen_links: set[str] = set()
 
     cards = soup.select(SELECTOR_CARD)
     if cards:
         for card in cards:
             fallback_date_node = (
                 card.select_one(SELECTOR_CARD_DATE)
+                or card.select_one(SELECTOR_CARD_CALENDAR)
                 or card.select_one(SELECTOR_CATEGORY_TOP)
             )
             title_node = (
                 card.select_one(SELECTOR_CARD_TITLE)
                 or card.select_one(SELECTOR_DESIGN_COMUNI_TITLE)
             )
+            text_node = (
+                card.select_one(SELECTOR_CARD_TEXT)
+                or card.select_one(SELECTOR_CARD_DESCRIPTION)
+            )
             item = build_card_item(
                 title_node,
-                card.select_one(SELECTOR_CARD_TEXT),
+                text_node,
                 card.find(TAG_TIME),
                 page_url,
                 fallback_date_node=fallback_date_node,
             )
-            if item is None:
+            if item is None or item.link in seen_links:
                 continue
 
+            seen_links.add(item.link)
             items.append(item)
-            if len(items) >= max_items:
-                return items
 
-        return items
+        return sort_items_newest_first(items)[:max_items]
 
     # Fall back to pairing flat .card-title / .card-text lists if no .card wrappers exist.
     titles = soup.select(SELECTOR_CARD_TITLE)
@@ -646,9 +703,10 @@ def parse_bootstrap_html(html_text: str, page_url: str, max_items: int) -> list[
     for index, title_node in enumerate(titles):
         text_node = descriptions[index] if index < len(descriptions) else None
         item = build_card_item(title_node, text_node, None, page_url)
-        if item is None:
+        if item is None or item.link in seen_links:
             continue
 
+        seen_links.add(item.link)
         items.append(item)
         if len(items) >= max_items:
             return items

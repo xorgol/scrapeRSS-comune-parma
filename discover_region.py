@@ -81,9 +81,11 @@ COMMON_NATIVE_RSS_PATHS = (
     "/salastampa/comunicati/RSS",
     "/novita/notizie/RSS",
     "/notizie/RSS",
+    "/files/rss/notizie.xml",
     "/rss.xml",
     "/?type=100",
 )
+RSS_INDEX_PATH_SUFFIXES = ("/feeds", "/feeds/", "/feed-rss", "/feed-rss/")
 BOOTSTRAP_NEWS_PATHS = (
     "/novita/notizie",
     "/Novita/Notizie",
@@ -95,6 +97,21 @@ BOOTSTRAP_NEWS_PATHS = (
 )
 BOOTSTRAP_LINK_HREF_HINT = "egschtst6.hbl"
 BOOTSTRAP_LINK_TEXT_HINT = "tutte le novità"
+BOOTSTRAP_EXACT_LINK_TEXTS = frozenset(
+    {"novità", "novita", "notizie", "tutte le novità", "tutte le notizie", "news"}
+)
+BOOTSTRAP_LINK_PATH_SUFFIXES = (
+    "/novita",
+    "/novita/",
+    "/novità",
+    "/novità/",
+    "/novit%c3%a0",
+    "/novit%c3%a0/",
+    "/notizie",
+    "/notizie/",
+    "/novita.html",
+    "/notizie.html",
+)
 PLONE_PREFIX_ORDER = (ApiPrefix.PLUS_API, ApiPrefix.API)
 
 SLUG_CLEAN_PATTERN = re.compile(r"[^a-z0-9]+")
@@ -275,7 +292,7 @@ def detect_native_rss(
         href = anchor.get("href") or EMPTY_STRING
         if "/feeds" in href.lower() or "rss" in href.lower():
             feeds_url = urljoin(home_url, href)
-            if feeds_url.endswith(("/feeds", "/feeds/")):
+            if feeds_url.endswith(RSS_INDEX_PATH_SUFFIXES):
                 try:
                     sub_resp = session.get(feeds_url, timeout=DISCOVERY_TIMEOUT_SECONDS)
                     if sub_resp.ok:
@@ -414,17 +431,35 @@ def detect_bootstrap_html(
 ) -> str | None:
     """Return the first news URL yielding server-rendered Bootstrap Italia cards."""
     candidate_urls: list[str] = []
+    discovered_news_urls: list[str] = []
     seen_urls: set[str] = set()
+    home_host = urlparse(home_url).netloc.lower()
 
-    # Check homepage links to eGov/HBL "Tutte le novità" pages first.
+    # Check homepage links to eGov/HBL pages and direct Novità/Notizie sections.
     for anchor in home_soup.find_all("a", href=True):
         href = (anchor.get("href") or EMPTY_STRING).strip()
+        if not href:
+            continue
+
         text = anchor.get_text(" ", strip=True).lower()
+        full_url = urljoin(home_url, href).split("#")[0]
         if BOOTSTRAP_LINK_HREF_HINT in href.lower() or BOOTSTRAP_LINK_TEXT_HINT in text:
-            full_url = urljoin(home_url, href)
             if full_url not in seen_urls:
                 seen_urls.add(full_url)
                 candidate_urls.append(full_url)
+            continue
+
+        parsed = urlparse(full_url)
+        if parsed.netloc.lower() != home_host:
+            continue
+
+        path_lower = parsed.path.lower()
+        if text in BOOTSTRAP_EXACT_LINK_TEXTS or path_lower.endswith(BOOTSTRAP_LINK_PATH_SUFFIXES):
+            if full_url not in seen_urls:
+                seen_urls.add(full_url)
+                discovered_news_urls.append(full_url)
+
+    candidate_urls.extend(discovered_news_urls)
 
     for path in BOOTSTRAP_NEWS_PATHS:
         target = f"{origin}{path}"
