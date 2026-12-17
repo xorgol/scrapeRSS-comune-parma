@@ -3,12 +3,15 @@
 import argparse
 from dataclasses import dataclass
 from datetime import datetime, timezone
+from email.utils import parsedate_to_datetime
 from enum import Enum
+import html
 from pathlib import Path
 import re
 import sys
 import time
 from urllib.parse import quote, urljoin, urlparse, urlunparse
+import xml.etree.ElementTree as ET
 
 import requests
 import rfeed
@@ -112,6 +115,23 @@ ASCII_APOSTROPHE = "'"
 UTF8_ENCODING = "utf-8"
 LATIN1_ENCODING = "iso-8859-1"
 HEADER_SNIFF_BYTES = 4096
+MAX_PREVIEW_DESCRIPTION_CHARS = 420
+ELLIPSIS_SUFFIX = "..."
+
+XML_TAG_ITEM = "item"
+XML_TAG_ENTRY = "entry"
+XML_TAG_TITLE = "title"
+XML_TAG_LINK = "link"
+XML_TAG_GUID = "guid"
+XML_TAG_DESCRIPTION = "description"
+XML_TAG_SUMMARY = "summary"
+XML_TAG_CONTENT = "content"
+XML_TAG_PUB_DATE = "pubdate"
+XML_TAG_PUBLISHED = "published"
+XML_TAG_UPDATED = "updated"
+XML_TAG_DATE = "date"
+ATOM_REL_ATTR = "rel"
+ATOM_REL_ALTERNATE = "alternate"
 
 UTC_Z_SUFFIX = "Z"
 UTC_OFFSET_SUFFIX = "+00:00"
@@ -137,6 +157,16 @@ class FeedConfig:
 
 
 @dataclass(frozen=True)
+class NormalizedItem:
+    """Normalized news entry used for both RSS generation and the static JSON viewer."""
+
+    title: str
+    link: str
+    description: str
+    pub_date: datetime | None = None
+
+
+@dataclass(frozen=True)
 class FeedGenerationResult:
     """Result returned after fetching and serializing a feed."""
 
@@ -145,6 +175,7 @@ class FeedGenerationResult:
     source_mode: SourceMode
     matched_api_prefix: ApiPrefix | None
     sample_titles: tuple[str, ...]
+    items: tuple[NormalizedItem, ...] = ()
 
 
 def sanitize_xml_text(raw_text: str) -> str:
@@ -617,11 +648,172 @@ def fetch_items_for_mode(
     raise RuntimeError(f"Failed to extract items from {page_url} ({joined_errors})")
 
 
+def truncate_text(text: str, max_chars: int = MAX_PREVIEW_DESCRIPTION_CHARS) -> str:
+    """Truncate long descriptions on a word boundary with an ellipsis."""
+    normalized = WHITESPACE_PATTERN.sub(" ", text).strip()
+    if len(normalized) <= max_chars:
+        return normalized
+
+    cutoff = normalized.rfind(" ", 0, max_chars)
+    if cutoff <= 0:
+        cutoff = max_chars
+
+    return normalized[:cutoff].rstrip(" ,;:-") + ELLIPSIS_SUFFIX
+
+
+def parse_rss_date(raw_date: str | None) -> datetime | None:
+    """Parse RFC 2822 RSS or ISO-8601 Atom timestamps into UTC datetimes."""
+    if not raw_date or not raw_date.strip():
+        return None
+
+    candidate = raw_date.strip()
+    try:
+        parsed = parsedate_to_datetime(candidate)
+        if parsed.tzinfo is None:
+            return parsed.replace(tzinfo=timezone.utc)
+        return parsed.astimezone(timezone.utc)
+    except (TypeError, ValueError):
+        pass
+
+    parsed_iso = parse_pub_date(candidate)
+    if parsed_iso is None:
+        return None
+
+    if parsed_iso.tzinfo is None:
+        return parsed_iso.replace(tzinfo=timezone.utc)
+
+    return parsed_iso
+
+
+def xml_local_tag(tag: str) -> str:
+    """Return the lowercase XML tag name without its namespace URI."""
+    return tag.split("}")[-1].lower()
+
+
+def extract_xml_entry_link(node: ET.Element) -> str:
+    """Extract the target URL from an RSS <item> or Atom <entry> element."""
+    fallback_href = EMPTY_STRING
+    guid_url = EMPTY_STRING
+
+    for child in node:
+        tag_name = xml_local_tag(child.tag)
+        if tag_name == XML_TAG_GUID:
+            candidate_guid = (child.text or EMPTY_STRING).strip()
+            if candidate_guid.startswith(("http://", "https://")) and not guid_url:
+                guid_url = candidate_guid
+            continue
+
+        if tag_name != XML_TAG_LINK:
+            continue
+
+        text_link = (child.text or EMPTY_STRING).strip()
+        if text_link:
+            return text_link
+
+        href = (child.attrib.get(ATTR_HREF) or EMPTY_STRING).strip()
+        if not href:
+            continue
+
+        rel = (child.attrib.get(ATOM_REL_ATTR) or EMPTY_STRING).strip().lower()
+        if not rel or rel == ATOM_REL_ALTERNATE:
+            return href
+
+        if not fallback_href:
+            fallback_href = href
+
+    return fallback_href or guid_url
+
+
+def parse_xml_feed_items(xml_bytes: bytes, max_items: int) -> list[NormalizedItem]:
+    """Parse RSS 2.0, RDF, or Atom XML bytes into NormalizedItem records."""
+    if not xml_bytes or not xml_bytes.strip():
+        return []
+
+    root = ET.fromstring(xml_bytes)
+    items: list[NormalizedItem] = []
+
+    for element in root.iter():
+        tag_name = xml_local_tag(element.tag)
+        if tag_name not in (XML_TAG_ITEM, XML_TAG_ENTRY):
+            continue
+
+        fields: dict[str, str] = {}
+        for child in element:
+            child_tag = xml_local_tag(child.tag)
+            if child_tag not in fields and child.text and child.text.strip():
+                fields[child_tag] = child.text.strip()
+
+        raw_title = html.unescape(fields.get(XML_TAG_TITLE, EMPTY_STRING))
+        title = sanitize_xml_text(clean_html_fragment(raw_title))
+        link = extract_xml_entry_link(element)
+        if not title or not link:
+            continue
+
+        raw_desc = (
+            fields.get(XML_TAG_DESCRIPTION)
+            or fields.get(XML_TAG_SUMMARY)
+            or fields.get(XML_TAG_CONTENT)
+            or EMPTY_STRING
+        )
+        clean_desc = truncate_text(
+            sanitize_xml_text(clean_html_fragment(html.unescape(raw_desc)))
+        )
+
+        raw_date = (
+            fields.get(XML_TAG_PUB_DATE)
+            or fields.get(XML_TAG_PUBLISHED)
+            or fields.get(XML_TAG_UPDATED)
+            or fields.get(XML_TAG_DATE)
+        )
+        pub_date = parse_rss_date(raw_date)
+
+        items.append(
+            NormalizedItem(
+                title=title,
+                link=link,
+                description=clean_desc,
+                pub_date=pub_date,
+            )
+        )
+        if len(items) >= max_items:
+            return items
+
+    return items
+
+
+def to_normalized_items(items: list[rfeed.Item]) -> tuple[NormalizedItem, ...]:
+    """Convert serialized rfeed Item objects into viewer-ready NormalizedItem records."""
+    normalized: list[NormalizedItem] = []
+
+    for item in items:
+        title = (item.title or EMPTY_STRING).strip()
+        link = (item.link or EMPTY_STRING).strip()
+        if not title or not link:
+            continue
+
+        desc = truncate_text(clean_html_fragment(item.description or EMPTY_STRING))
+        pub_date = item.pubDate
+        if pub_date is not None and pub_date.tzinfo is None:
+            pub_date = pub_date.replace(tzinfo=timezone.utc)
+
+        normalized.append(
+            NormalizedItem(
+                title=title,
+                link=link,
+                description=desc,
+                pub_date=pub_date,
+            )
+        )
+
+    return tuple(normalized)
+
+
 def generate_feed_result(config: FeedConfig, page_url: str) -> FeedGenerationResult:
     """Fetch items and build a complete FeedGenerationResult."""
     items, detected_mode, matched_prefix = fetch_items_for_mode(config, page_url)
     rss_xml = serialize_rss(config, page_url, items)
-    sample_titles = tuple(item.title for item in items[:SAMPLE_TITLE_COUNT] if item.title)
+    normalized_items = to_normalized_items(items)
+    sample_titles = tuple(item.title for item in normalized_items[:SAMPLE_TITLE_COUNT])
 
     return FeedGenerationResult(
         rss_xml=rss_xml,
@@ -629,6 +821,7 @@ def generate_feed_result(config: FeedConfig, page_url: str) -> FeedGenerationRes
         source_mode=detected_mode,
         matched_api_prefix=matched_prefix,
         sample_titles=sample_titles,
+        items=normalized_items,
     )
 
 

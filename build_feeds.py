@@ -10,9 +10,12 @@ import html
 import json
 from pathlib import Path
 import re
+import shutil
 import sys
 from urllib.parse import urlparse
 import xml.etree.ElementTree as ET
+
+import requests
 
 from plone_rss import (
     ApiPrefix,
@@ -21,9 +24,11 @@ from plone_rss import (
     DEFAULT_PORTAL_TYPES,
     FEED_LANGUAGE,
     FeedConfig,
+    NormalizedItem,
     OUTPUT_ENCODING,
     SourceMode,
     generate_feed_result,
+    parse_xml_feed_items,
     request_with_retries,
 )
 
@@ -57,12 +62,23 @@ KEY_MAX_ITEMS = "max_items"
 KEY_PATH_QUERY = "path_query"
 KEY_MODE = "mode"
 KEY_FEED_URL = "feed_url"
+KEY_ITEMS_JSON = "items"
 
 SLUG_PATTERN = re.compile(r"^[a-zA-Z0-9_-]+$")
 NON_ALNUM_PATTERN = re.compile(r"[^a-z0-9]+")
 RSS_EXTENSION = ".rss"
+JSON_EXTENSION = ".json"
 INDEX_FILENAME = "index.html"
 OPML_FILENAME = "feeds.opml"
+VIEWER_DATA_DIR = "viewer-data"
+CATALOG_FILENAME = "catalog.json"
+LATEST_FILENAME = "latest.json"
+VIEWER_CSS_FILENAME = "viewer.css"
+VIEWER_JS_FILENAME = "viewer.js"
+WEB_ASSETS_DIR = Path(__file__).resolve().parent / "web"
+
+LATEST_ITEM_LIMIT = 80
+NATIVE_PREVIEW_TIMEOUT_SECONDS = 8
 OPML_VERSION = "2.0"
 OPML_TYPE_RSS = "rss"
 XML_DECLARATION = '<?xml version="1.0" encoding="UTF-8"?>\n'
@@ -113,6 +129,8 @@ class FeedBuildOutcome:
     feed: FeedConfig
     included: bool
     summary: str
+    items: tuple[NormalizedItem, ...] = ()
+    has_preview: bool = False
 
 
 def parse_api_prefixes(raw_prefixes: object, slug: str) -> tuple[ApiPrefix, ...]:
@@ -267,17 +285,109 @@ def download_fallback_feed(
     return fallback_url
 
 
+def serialize_item_dict(item: NormalizedItem) -> dict[str, object]:
+    """Serialize a NormalizedItem for JSON output."""
+    return {
+        "title": item.title,
+        "link": item.link,
+        "description": item.description,
+        "pub_date": item.pub_date.isoformat() if item.pub_date is not None else None,
+    }
+
+
+def write_feed_preview_json(
+    viewer_data_dir: Path,
+    feed: FeedConfig,
+    items: tuple[NormalizedItem, ...],
+) -> None:
+    """Write per-feed viewer JSON to viewer-data/<slug>.json."""
+    payload = {
+        KEY_SLUG: feed.slug,
+        KEY_TITLE: feed.default_feed_title,
+        KEY_ITEMS_JSON: [serialize_item_dict(item) for item in items],
+    }
+    (viewer_data_dir / f"{feed.slug}{JSON_EXTENSION}").write_text(
+        json.dumps(payload, ensure_ascii=False),
+        encoding=OUTPUT_ENCODING,
+    )
+
+
+def fetch_native_preview_items(
+    feed: FeedConfig,
+    fallback_base_url: str | None,
+) -> tuple[NormalizedItem, ...]:
+    """Perform a single fast preview fetch for a native_rss feed, with optional CI fallback."""
+    if not feed.feed_url:
+        return ()
+
+    headers = {
+        HEADER_ACCEPT: FALLBACK_HEADER_ACCEPT,
+        HEADER_USER_AGENT: FALLBACK_USER_AGENT,
+    }
+
+    try:
+        resp = requests.get(
+            feed.feed_url,
+            headers=headers,
+            timeout=NATIVE_PREVIEW_TIMEOUT_SECONDS,
+        )
+        if resp.ok and resp.content.strip():
+            parsed = parse_xml_feed_items(resp.content, feed.max_items)
+            if parsed:
+                return tuple(parsed)
+    except Exception:
+        pass
+
+    if not fallback_base_url:
+        return ()
+
+    clean_base = fallback_base_url.rstrip(SLASH)
+    fallback_json_url = f"{clean_base}{SLASH}{VIEWER_DATA_DIR}{SLASH}{feed.slug}{JSON_EXTENSION}"
+    try:
+        resp = requests.get(
+            fallback_json_url,
+            headers={HEADER_USER_AGENT: FALLBACK_USER_AGENT},
+            timeout=NATIVE_PREVIEW_TIMEOUT_SECONDS,
+        )
+        if not resp.ok:
+            return ()
+        data = resp.json()
+        restored: list[NormalizedItem] = []
+        for entry in data.get(KEY_ITEMS_JSON, []):
+            raw_date = entry.get("pub_date")
+            parsed_date = datetime.fromisoformat(raw_date) if raw_date else None
+            restored.append(
+                NormalizedItem(
+                    title=str(entry.get("title", EMPTY_STRING)),
+                    link=str(entry.get("link", EMPTY_STRING)),
+                    description=str(entry.get("description", EMPTY_STRING)),
+                    pub_date=parsed_date,
+                )
+            )
+        return tuple(restored)
+    except Exception:
+        return ()
+
+
 def build_single_feed(
     feed: FeedConfig,
     output_dir: Path,
+    viewer_data_dir: Path,
     fallback_base_url: str | None,
 ) -> FeedBuildOutcome:
-    """Generate one RSS file (skipping native_rss) or restore from fallback on failure."""
+    """Generate one RSS file (or fetch native preview) and write viewer JSON."""
     if feed.mode == SourceMode.NATIVE_RSS:
+        preview_items = fetch_native_preview_items(feed, fallback_base_url)
+        has_preview = len(preview_items) > 0
+        if has_preview:
+            write_feed_preview_json(viewer_data_dir, feed, preview_items)
+        preview_note = f"{len(preview_items)} preview items" if has_preview else "no preview"
         return FeedBuildOutcome(
             feed=feed,
             included=True,
-            summary=f"LINK {feed.slug}: native_rss -> {feed.feed_url}",
+            summary=f"LINK {feed.slug}: native_rss ({preview_note}) -> {feed.feed_url}",
+            items=preview_items,
+            has_preview=has_preview,
         )
 
     target_path = output_dir / f"{feed.slug}{RSS_EXTENSION}"
@@ -285,6 +395,7 @@ def build_single_feed(
     try:
         result = generate_feed_result(feed, feed.default_url)
         target_path.write_text(result.rss_xml, encoding=OUTPUT_ENCODING)
+        write_feed_preview_json(viewer_data_dir, feed, result.items)
         prefix_note = (
             f" ({result.matched_api_prefix.value})"
             if result.matched_api_prefix is not None
@@ -297,6 +408,8 @@ def build_single_feed(
                 f"OK {feed.slug}{RSS_EXTENSION}: {result.item_count} items via "
                 f"{result.source_mode.value}{prefix_note}"
             ),
+            items=result.items,
+            has_preview=len(result.items) > 0,
         )
     except Exception as exc:
         err_msg = str(exc)
@@ -304,10 +417,21 @@ def build_single_feed(
     if fallback_base_url:
         restored_url = download_fallback_feed(fallback_base_url, feed, target_path)
         if restored_url is not None:
+            restored_items: tuple[NormalizedItem, ...] = ()
+            try:
+                restored_items = tuple(
+                    parse_xml_feed_items(target_path.read_bytes(), feed.max_items)
+                )
+            except Exception:
+                restored_items = ()
+            if restored_items:
+                write_feed_preview_json(viewer_data_dir, feed, restored_items)
             return FeedBuildOutcome(
                 feed=feed,
                 included=True,
                 summary=f"FALLBACK {feed.slug}{RSS_EXTENSION}: restored from {restored_url}",
+                items=restored_items,
+                has_preview=len(restored_items) > 0,
             )
 
     return FeedBuildOutcome(
@@ -369,60 +493,29 @@ def render_index_html(
     included_feeds: tuple[FeedConfig, ...],
     generated_at_utc: str,
 ) -> str:
-    """Render a searchable, province-grouped landing page for all feeds."""
+    """Render the interactive viewer shell with auto-discovery links and <noscript> fallback."""
     escaped_title = html.escape(spec.site_title)
     escaped_desc = html.escape(spec.site_description)
 
-    native_count = sum(1 for f in included_feeds if f.mode == SourceMode.NATIVE_RSS)
-    generated_count = len(included_feeds) - native_count
-
     discovery_links: list[str] = []
-    for feed in included_feeds:
-        href = resolve_feed_href(feed, base_url=None)
-        discovery_links.append(
-            f'  <link rel="alternate" type="application/rss+xml" '
-            f'title="{html.escape(feed.default_feed_title)}" href="{html.escape(href)}">'
-        )
+    noscript_items: list[str] = []
 
-    sections_html: list[str] = []
     for group_label, group_items in group_feeds_by_province(included_feeds):
-        escaped_group = html.escape(group_label)
-        list_items: list[str] = []
-
         for feed in group_items:
-            rss_href = resolve_feed_href(feed, base_url=None)
-            is_native = feed.mode == SourceMode.NATIVE_RSS
-            badge_class = "badge-native" if is_native else "badge-generated"
-            badge_text = "Official RSS" if is_native else "Generated RSS"
+            href = resolve_feed_href(feed, base_url=None)
             escaped_feed_title = html.escape(feed.default_feed_title)
-            escaped_source_url = html.escape(feed.default_url)
-            escaped_rss_href = html.escape(rss_href)
-            search_blob = html.escape(
-                f"{feed.default_feed_title} {group_label} {feed.default_url}".lower()
+            escaped_href = html.escape(href)
+            discovery_links.append(
+                f'  <link rel="alternate" type="application/rss+xml" '
+                f'title="{escaped_feed_title}" href="{escaped_href}">'
             )
-
-            list_items.append(
-                f'        <li class="feed-item" data-search="{search_blob}">\n'
-                f'          <div class="feed-row">\n'
-                f'            <a href="{escaped_rss_href}"><strong>{escaped_feed_title}</strong></a>\n'
-                f'            <span class="badge {badge_class}">{badge_text}</span>\n'
-                f"          </div>\n"
-                f'          <div class="meta">Portal: '
-                f'<a href="{escaped_source_url}">{escaped_source_url}</a></div>\n'
-                f"        </li>"
+            noscript_items.append(
+                f'      <li>[{html.escape(group_label)}] '
+                f'<a href="{escaped_href}">{escaped_feed_title}</a></li>'
             )
-
-        sections_html.append(
-            f'    <section class="group" data-group="{escaped_group}">\n'
-            f'      <h2>{escaped_group} <span class="count">({len(group_items)})</span></h2>\n'
-            f"      <ul>\n"
-            + "\n".join(list_items)
-            + "\n      </ul>\n"
-            f"    </section>"
-        )
 
     discovery_block = "\n".join(discovery_links)
-    sections_block = "\n".join(sections_html)
+    noscript_block = "\n".join(noscript_items)
 
     return f"""<!doctype html>
 <html lang="it">
@@ -431,135 +524,42 @@ def render_index_html(
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{escaped_title}</title>
 {discovery_block}
-  <style>
-    body {{
-      font-family: system-ui, -apple-system, sans-serif;
-      max-width: 54rem;
-      margin: 2.5rem auto;
-      padding: 0 1.25rem;
-      line-height: 1.55;
-      color: #1f2937;
-    }}
-    h1 {{
-      margin-bottom: 0.4rem;
-    }}
-    h2 {{
-      font-size: 1.15rem;
-      margin: 1.75rem 0 0.6rem;
-      padding-bottom: 0.25rem;
-      border-bottom: 1px solid #e5e7eb;
-    }}
-    .count {{
-      color: #6b7280;
-      font-weight: 400;
-      font-size: 0.95rem;
-    }}
-    .summary {{
-      color: #374151;
-      margin-bottom: 1rem;
-    }}
-    .toolbar {{
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.75rem;
-      align-items: center;
-      margin: 1.25rem 0;
-    }}
-    #filter {{
-      flex: 1 1 16rem;
-      padding: 0.55rem 0.75rem;
-      font-size: 1rem;
-      border: 1px solid #d1d5db;
-      border-radius: 6px;
-    }}
-    .opml-btn {{
-      display: inline-block;
-      padding: 0.55rem 0.9rem;
-      background: #0f4c81;
-      color: #ffffff;
-      text-decoration: none;
-      border-radius: 6px;
-      font-size: 0.95rem;
-    }}
-    ul {{
-      list-style: none;
-      padding-left: 0;
-      margin: 0;
-    }}
-    .feed-item {{
-      padding: 0.55rem 0;
-      border-bottom: 1px solid #f3f4f6;
-    }}
-    .feed-row {{
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.5rem;
-      align-items: center;
-    }}
-    a {{
-      color: #0f4c81;
-    }}
-    .badge {{
-      font-size: 0.75rem;
-      padding: 0.1rem 0.45rem;
-      border-radius: 999px;
-      font-weight: 600;
-    }}
-    .badge-generated {{
-      background: #e0f2fe;
-      color: #075985;
-    }}
-    .badge-native {{
-      background: #dcfce7;
-      color: #166534;
-    }}
-    .meta {{
-      font-size: 0.85rem;
-      color: #4b5563;
-      word-break: break-all;
-    }}
-    .footer {{
-      margin-top: 2.5rem;
-      padding-top: 1rem;
-      border-top: 1px solid #e5e7eb;
-      font-size: 0.9rem;
-      color: #4b5563;
-    }}
-  </style>
+  <link rel="stylesheet" href="./{VIEWER_CSS_FILENAME}">
+  <script defer src="./{VIEWER_JS_FILENAME}"></script>
 </head>
 <body>
-  <h1>{escaped_title}</h1>
-  <p>{escaped_desc}</p>
-  <p class="summary">
-    <strong>{len(included_feeds)}</strong> feeds active
-    ({generated_count} generated, {native_count} official native RSS) &middot;
-    Last updated {html.escape(generated_at_utc)}.
-  </p>
-  <div class="toolbar">
-    <input id="filter" type="search" placeholder="Filter by municipality or province..." aria-label="Filter feeds">
-    <a class="opml-btn" href="./{OPML_FILENAME}">Download all ({OPML_FILENAME})</a>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div>
+        <h1>{escaped_title}</h1>
+        <p class="topbar-sub">{escaped_desc}</p>
+        <p id="catalog-summary" class="topbar-sub">Loading catalog...</p>
+      </div>
+      <div class="topbar-actions">
+        <a class="btn btn-primary" href="./{OPML_FILENAME}">Download all ({OPML_FILENAME})</a>
+      </div>
+    </div>
+  </header>
+
+  <div class="app-layout">
+    <aside class="sidebar" aria-label="Municipalities and feeds">
+      <input id="feed-filter" class="search-input" type="search" placeholder="Filter by municipality or province..." aria-label="Filter feeds">
+      <div id="sidebar-feeds" class="sidebar-scroll"></div>
+    </aside>
+
+    <main id="reader" class="reader">
+      <p class="empty-state">Loading news viewer...</p>
+    </main>
   </div>
-  <main id="groups">
-{sections_block}
-  </main>
-  <p class="footer">
-    Generated automatically by GitHub Actions and hosted on GitHub Pages.
-  </p>
-  <script>
-    const input = document.getElementById("filter");
-    input.addEventListener("input", () => {{
-      const q = input.value.trim().toLowerCase();
-      for (const section of document.querySelectorAll(".group")) {{
-        let visibleCount = 0;
-        for (const item of section.querySelectorAll(".feed-item")) {{
-          const match = !q || item.dataset.search.includes(q);
-          item.style.display = match ? "" : "none";
-          if (match) visibleCount += 1;
-        }}
-        section.style.display = visibleCount > 0 ? "" : "none";
-      }}
-    }});
-  </script>
+
+  <noscript>
+    <div style="max-width: 54rem; margin: 1.5rem auto; padding: 0 1.25rem;">
+      <p>JavaScript is disabled. Direct RSS links (updated {html.escape(generated_at_utc)}):</p>
+      <ul>
+{noscript_block}
+      </ul>
+    </div>
+  </noscript>
 </body>
 </html>
 """
@@ -660,6 +660,72 @@ def run_test_url(
     print(json.dumps(snippet, indent=JSON_INDENT, ensure_ascii=False))
 
 
+def write_viewer_bundle(
+    spec: SiteSpec,
+    included_outcomes: list[FeedBuildOutcome],
+    output_dir: Path,
+    viewer_data_dir: Path,
+    generated_at_utc: str,
+) -> None:
+    """Write catalog.json, latest.json, and copy static viewer CSS/JS into output_dir."""
+    outcome_by_slug = {outcome.feed.slug: outcome for outcome in included_outcomes}
+    included_feeds = tuple(outcome.feed for outcome in included_outcomes)
+
+    catalog_feeds: list[dict[str, object]] = []
+    for group_label, group_items in group_feeds_by_province(included_feeds):
+        for feed in group_items:
+            outcome = outcome_by_slug[feed.slug]
+            catalog_feeds.append(
+                {
+                    KEY_SLUG: feed.slug,
+                    KEY_TITLE: feed.default_feed_title,
+                    KEY_PROVINCE: feed.province,
+                    "province_label": group_label,
+                    KEY_URL: feed.default_url,
+                    "rss_url": resolve_feed_href(feed, base_url=None),
+                    KEY_MODE: feed.mode.value,
+                    "item_count": len(outcome.items),
+                    "has_preview": outcome.has_preview,
+                }
+            )
+
+    catalog_payload = {
+        KEY_SITE_TITLE: spec.site_title,
+        KEY_SITE_DESCRIPTION: spec.site_description,
+        "generated_at_utc": generated_at_utc,
+        KEY_FEEDS: catalog_feeds,
+    }
+    (viewer_data_dir / CATALOG_FILENAME).write_text(
+        json.dumps(catalog_payload, ensure_ascii=False),
+        encoding=OUTPUT_ENCODING,
+    )
+
+    dated_entries: list[tuple[datetime, dict[str, object]]] = []
+    for outcome in included_outcomes:
+        feed = outcome.feed
+        for item in outcome.items:
+            if item.pub_date is None:
+                continue
+            entry = serialize_item_dict(item)
+            entry["feed_slug"] = feed.slug
+            entry["feed_title"] = feed.default_feed_title
+            entry[KEY_PROVINCE] = feed.province
+            dated_entries.append((item.pub_date, entry))
+
+    dated_entries.sort(key=lambda pair: pair[0], reverse=True)
+    latest_payload = {
+        "generated_at_utc": generated_at_utc,
+        KEY_ITEMS_JSON: [entry for _, entry in dated_entries[:LATEST_ITEM_LIMIT]],
+    }
+    (viewer_data_dir / LATEST_FILENAME).write_text(
+        json.dumps(latest_payload, ensure_ascii=False),
+        encoding=OUTPUT_ENCODING,
+    )
+
+    for asset_name in (VIEWER_CSS_FILENAME, VIEWER_JS_FILENAME):
+        shutil.copy2(WEB_ASSETS_DIR / asset_name, output_dir / asset_name)
+
+
 def build_site(
     config_path: Path,
     output_dir: Path,
@@ -667,25 +733,32 @@ def build_site(
     workers: int,
     failure_policy: FailurePolicy,
 ) -> None:
-    """Generate all RSS feeds in parallel, then emit index.html and feeds.opml."""
+    """Generate all RSS feeds in parallel, then emit viewer assets, index.html, and feeds.opml."""
     spec = load_site_spec(config_path)
     output_dir.mkdir(parents=True, exist_ok=True)
+    viewer_data_dir = output_dir / VIEWER_DATA_DIR
+    viewer_data_dir.mkdir(parents=True, exist_ok=True)
 
     with ThreadPoolExecutor(max_workers=workers) as executor:
         outcomes = list(
             executor.map(
-                lambda feed: build_single_feed(feed, output_dir, fallback_base_url),
+                lambda feed: build_single_feed(
+                    feed,
+                    output_dir,
+                    viewer_data_dir,
+                    fallback_base_url,
+                ),
                 spec.feeds,
             )
         )
 
-    included_feeds: list[FeedConfig] = []
+    included_outcomes: list[FeedBuildOutcome] = []
     failed_feeds: list[FeedBuildOutcome] = []
 
     for outcome in outcomes:
         if outcome.included:
             print(outcome.summary)
-            included_feeds.append(outcome.feed)
+            included_outcomes.append(outcome)
             continue
 
         print(outcome.summary, file=sys.stderr)
@@ -696,6 +769,7 @@ def build_site(
             f"{len(failed_feeds)} feed(s) failed under strict failure policy"
         )
 
+    included_feeds = tuple(outcome.feed for outcome in included_outcomes)
     generated_included = sum(
         1 for feed in included_feeds if feed.mode != SourceMode.NATIVE_RSS
     )
@@ -705,19 +779,27 @@ def build_site(
     ):
         raise RuntimeError("No generated RSS feeds succeeded; aborting build")
 
-    included_tuple = tuple(included_feeds)
     timestamp_utc = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
+    write_viewer_bundle(
+        spec,
+        included_outcomes,
+        output_dir,
+        viewer_data_dir,
+        timestamp_utc,
+    )
     (output_dir / INDEX_FILENAME).write_text(
-        render_index_html(spec, included_tuple, timestamp_utc),
+        render_index_html(spec, included_feeds, timestamp_utc),
         encoding=OUTPUT_ENCODING,
     )
     (output_dir / OPML_FILENAME).write_text(
-        render_opml(spec, included_tuple, fallback_base_url),
+        render_opml(spec, included_feeds, fallback_base_url),
         encoding=OUTPUT_ENCODING,
     )
+    preview_count = sum(1 for outcome in included_outcomes if outcome.has_preview)
     print(
-        f"Built {len(included_tuple)}/{len(spec.feeds)} feeds "
-        f"({len(failed_feeds)} omitted), {INDEX_FILENAME}, and {OPML_FILENAME} in {output_dir}"
+        f"Built {len(included_feeds)}/{len(spec.feeds)} feeds "
+        f"({preview_count} with inline previews, {len(failed_feeds)} omitted), "
+        f"{INDEX_FILENAME}, and {OPML_FILENAME} in {output_dir}"
     )
 
 

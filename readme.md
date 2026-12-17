@@ -4,7 +4,7 @@ Config-driven RSS 2.0 feed aggregator and generator for Italian municipal and re
 
 ## Coverage & live feeds
 
-- Landing page (searchable, grouped by province): https://xorgol.github.io/scrapeRSS-comune-parma/
+- Interactive news viewer (browse items by municipality, filter by keyword/province, copy RSS URLs, or deep-link via `?feed=<slug>`): https://xorgol.github.io/scrapeRSS-comune-parma/
 - One-click OPML subscription bundle (all 155 feeds): https://xorgol.github.io/scrapeRSS-comune-parma/feeds.opml
 
 Across **330** Emilia-Romagna municipalities in IndicePA, **155** compatible feeds are currently configured (covering all 9 provinces plus Regione Emilia-Romagna):
