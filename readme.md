@@ -4,15 +4,25 @@ Config-driven RSS 2.0 feed aggregator and generator for Italian municipal and re
 
 ## Coverage & live feeds
 
-- Interactive news viewer (browse items by municipality, filter by keyword/province, copy RSS URLs, or deep-link via `?feed=<slug>`): https://xorgol.github.io/scrapeRSS-comune-parma/
-- One-click OPML subscription bundle (all 155 feeds): https://xorgol.github.io/scrapeRSS-comune-parma/feeds.opml
+- Interactive news viewer (browse items by entity, filter by keyword/group, copy RSS URLs, or deep-link via `?feed=<slug>`): https://xorgol.github.io/scrapeRSS-comune-parma/
+- One-click OPML subscription bundle (all 284 feeds): https://xorgol.github.io/scrapeRSS-comune-parma/feeds.opml
 
-Across **330** Emilia-Romagna municipalities in IndicePA, **155** compatible feeds are currently configured (covering all 9 provinces plus Regione Emilia-Romagna):
+**284** feeds are currently configured across Regione Emilia-Romagna (**12**), Provinces & Città Metropolitana (**8**), Universities & ER.GO (**4**), and **260** municipal feeds across all 9 provinces (out of **330** Emilia-Romagna municipalities in IndicePA):
 
-- **135** official native RSS feeds linked directly in `index.html` and `feeds.opml` (no redundant scraping)
-- **10** OpenCity Italia / OpenPA API feeds (`opencity_api`)
-- **5** Plone / Volto REST API feeds (`plone_api`)
-- **5** server-rendered Bootstrap Italia HTML feeds (`bootstrap_html`)
+- **152** official native RSS feeds linked directly in `index.html` and `feeds.opml` (`native_rss`)
+- **71** Lepida MyPortal REST API feeds (`myportal_api`)
+- **40** server-rendered Bootstrap Italia / Design Comuni Italia HTML feeds (`bootstrap_html`)
+- **12** OpenCity Italia / OpenPA API feeds (`opencity_api`)
+- **6** Plone / Volto REST API feeds (`plone_api`)
+- **3** WordPress REST API feeds (`wp_api`)
+
+> **Why are some municipalities still omitted?** `discover_region.py` found **66** unsupported portals (mostly closed legacy CMSs without public RSS, REST JSON, or standard Bootstrap Italia cards, e.g. e-Gov / Halley / custom PHP without feeds) and **5** unreachable hosts during discovery. Similarly, Provincia di Piacenza and UniMoRe do not currently expose compatible public news feeds and are excluded.
+
+### Curated regional, provincial, and university highlights
+
+- **Regione Emilia-Romagna (`Regione`, 12 feeds)**: Patrimonio Culturale (`regione.rss`) plus 11 official thematic feeds (`regione-notizie`, `regione-portale`, `regione-ambiente`, `regione-salute`, `regione-mobilita`, `regione-agricoltura`, `regione-scuola`, `regione-lavoro`, `regione-imprese`, `regione-sociale`, `regione-protezione-civile`).
+- **Province & Città Metropolitana (`Province`, 8 feeds)**: Città Metropolitana di Bologna and the provinces of Ferrara, Forlì-Cesena, Modena, Parma, Ravenna, Reggio Emilia, and Rimini.
+- **Università & ER.GO (`Università`, 4 feeds)**: Università di Bologna (`unibo`), Università di Ferrara (`unife.rss`), Università di Parma (`unipr.rss`), and ER.GO (`ergo`).
 
 ### Featured feeds
 
@@ -53,13 +63,13 @@ You can discover and publish feeds for any Italian region (or a single province)
    ```bash
    python3 build_feeds.py --test-url https://www.comune.reggioemilia.it/novita/notizie
    ```
-   It prints the detected backend (`plone_api`, `opencity_api`, or `bootstrap_html`), sample titles, and a ready-to-paste `feeds.json` entry. For Plone events pages, pass `--portal-type Event`:
+   It prints the detected backend (`native_rss`, `plone_api`, `opencity_api`, `myportal_api`, `wp_api`, or `bootstrap_html`), sample titles, and a ready-to-paste `feeds.json` entry. For Plone events pages, pass `--portal-type Event`:
    ```bash
    python3 build_feeds.py --test-url https://www.comune.parma.it/it/vivere-parma/eventi --portal-type Event
    ```
-2. Build a full local preview (`_site/*.rss`, `_site/index.html`, `_site/feeds.opml`):
+2. Build a full local preview (`_site/*.rss`, `_site/index.html`, `_site/feeds.opml`, `_site/viewer-data/*.json`):
    ```bash
-   python3 build_feeds.py --output-dir _site --workers 16
+   python3 build_feeds.py --output-dir _site --workers 20
    ```
 3. The original single-feed CLI entry points still work too:
    ```bash
@@ -73,12 +83,14 @@ Required per feed: `slug` (filename stem, `a-zA-Z0-9_-`), `title`, and `url`. Op
 
 | Field | Default | Description |
 | --- | --- | --- |
-| `mode` | `"auto"` | `"native_rss"`, `"plone_api"`, `"opencity_api"`, `"bootstrap_html"`, or `"auto"`. |
+| `mode` | `"auto"` | `"native_rss"`, `"plone_api"`, `"opencity_api"`, `"myportal_api"`, `"wp_api"`, `"bootstrap_html"`, or `"auto"`. |
 | `feed_url` | `null` | Required when `mode` is `"native_rss"`; linked directly without scraping. |
-| `province` | `""` | Two-letter province code (e.g. `"PR"`, `"RE"`) or `"Regione"` for grouping in HTML/OPML. |
+| `province` | `""` | Two-letter province code (e.g. `"PR"`, `"RE"`) or curated group (`"Regione"`, `"Province"`, `"Università"`) in HTML/OPML. |
 | `portal_types` | `["News Item"]` | Plone content types to query (e.g. `["Event"]`, `["News Item", "ExternalNews"]`). |
 | `api_prefixes` | `["/++api++", "/api"]` | Order of Plone REST API prefixes to probe. |
 | `path_query` | `null` | Optional Plone path filter (e.g. `"/it/novita"`). |
+| `tenant` | `null` | Lepida MyPortal tenant slug for `myportal_api` (optional; inferred from HTML when omitted). |
+| `wp_endpoint` | `null` | WordPress REST endpoint name for `wp_api` (e.g. `"posts"`, `"avvisi"`, `"news"`). |
 | `max_items` | `30` | Maximum number of items per generated feed. |
 | `language` | `"it"` | RSS `<language>` tag. |
 
@@ -86,8 +98,10 @@ Required per feed: `slug` (filename stem, `a-zA-Z0-9_-`), `title`, and `url`. Op
 
 ## How it works & compatibility notes
 
-- **Official RSS first (`native_rss`)**: Municipalities that already publish an official RSS/Atom feed (such as Piacenza, Modena, Cesena, Forlì, and many Municipium/WordPress portals) are linked directly in `index.html` and `feeds.opml` without redundant scraping. Kudos to them!
+- **Official RSS first (`native_rss`)**: Portals that already publish an official RSS/Atom feed (including Regione thematic channels, UniBo, ER.GO, TYPO3 `/?type=100`, Municipium, and WordPress portals) are linked directly in `index.html` and `feeds.opml` without redundant scraping, while also generating `viewer-data/*.json` previews for the web viewer.
+- **Lepida MyPortal REST API (`myportal_api`)**: Many Emilia-Romagna municipalities (plus Bologna Città Metropolitana and Provincia di Parma) run Lepida MyPortal; news items are fetched from the public MyPortal content search JSON API by `tenant`.
 - **Plone / Volto REST API (`plone_api`)**: Portals exposing `@search` JSON at `/++api++/@search` or `/api/@search` return structured titles, descriptions, and UTC-normalized `pubDate`s, with API prefixes stripped from item links.
 - **OpenCity Italia / OpenPA (`opencity_api`)**: Portals built on OpenCity expose recent articles via `/api/opendata/v2/content/search/...`.
-- **Bootstrap Italia HTML fallback (`bootstrap_html`)**: Server-rendered `.card-title` / `.card-text` pages are parsed via BeautifulSoup (no Selenium or Chrome needed).
-- **Resilient parallel builds**: `.github/workflows/publish-feeds.yml` runs hourly (`15 * * * *`) using `--workers 16` and `--fallback-base-url`, preserving previously published feeds on transient upstream errors and tolerating single-site outages.
+- **WordPress REST API (`wp_api`)**: WordPress sites (such as Provincia di Modena and Provincia di Reggio Emilia) expose JSON posts/custom post types under `/wp-json/wp/v2/<endpoint>`.
+- **Bootstrap Italia HTML fallback (`bootstrap_html`)**: Server-rendered `.card` pages (both standard `.card-title` / `.card-text` and Design Comuni Italia WordPress `h3/h4.title-small-semi-bold-big` cards with Italian dates) are parsed via BeautifulSoup (no Selenium or Chrome needed).
+- **Resilient parallel builds**: `.github/workflows/publish-feeds.yml` runs hourly (`15 * * * *`) using `--workers 20` and `--fallback-base-url`, preserving previously published feeds on transient upstream errors and tolerating single-site outages.

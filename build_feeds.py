@@ -42,7 +42,7 @@ class FailurePolicy(str, Enum):
 
 DEFAULT_CONFIG_PATH = Path("feeds.json")
 DEFAULT_OUTPUT_DIR = Path("_site")
-DEFAULT_WORKERS = 16
+DEFAULT_WORKERS = 20
 DEFAULT_SITE_TITLE = "Italian Local Government RSS Feeds"
 DEFAULT_SITE_DESCRIPTION = (
     "RSS 2.0 feeds automatically generated from municipal and regional portals."
@@ -62,6 +62,8 @@ KEY_MAX_ITEMS = "max_items"
 KEY_PATH_QUERY = "path_query"
 KEY_MODE = "mode"
 KEY_FEED_URL = "feed_url"
+KEY_TENANT = "tenant"
+KEY_WP_ENDPOINT = "wp_endpoint"
 KEY_ITEMS_JSON = "items"
 
 SLUG_PATTERN = re.compile(r"^[a-zA-Z0-9_-]+$")
@@ -101,6 +103,8 @@ PROVINCE_PREFIX = "Provincia di "
 
 PROVINCE_LABELS = {
     "Regione": "Regione Emilia-Romagna",
+    "Province": "Province e Città Metropolitana",
+    "Università": "Università e Diritto allo Studio",
     "BO": "Provincia di Bologna (BO)",
     "FC": "Provincia di Forlì-Cesena (FC)",
     "FE": "Provincia di Ferrara (FE)",
@@ -216,6 +220,10 @@ def parse_feed_entry(raw_entry: object, seen_slugs: set[str]) -> FeedConfig:
 
     raw_path_query = raw_entry.get(KEY_PATH_QUERY)
     path_query = str(raw_path_query).strip() if raw_path_query else None
+    raw_tenant = raw_entry.get(KEY_TENANT)
+    tenant = str(raw_tenant).strip() if raw_tenant else None
+    raw_wp_endpoint = raw_entry.get(KEY_WP_ENDPOINT)
+    wp_endpoint = str(raw_wp_endpoint).strip() if raw_wp_endpoint else None
     language = str(raw_entry.get(KEY_LANGUAGE, FEED_LANGUAGE)).strip() or FEED_LANGUAGE
     province = str(raw_entry.get(KEY_PROVINCE, EMPTY_STRING)).strip()
 
@@ -231,6 +239,8 @@ def parse_feed_entry(raw_entry: object, seen_slugs: set[str]) -> FeedConfig:
         path_query=path_query,
         mode=mode,
         feed_url=feed_url,
+        tenant=tenant,
+        wp_endpoint=wp_endpoint,
     )
 
 
@@ -464,9 +474,13 @@ def group_feeds_by_province(feeds: tuple[FeedConfig, ...]) -> list[tuple[str, li
     def sort_key(code: str) -> tuple[int, str]:
         if code == "Regione":
             return (0, code)
-        if code == DEFAULT_GROUP_KEY:
+        if code == "Province":
+            return (1, code)
+        if code == "Università":
             return (2, code)
-        return (1, format_group_label(code))
+        if code == DEFAULT_GROUP_KEY:
+            return (4, code)
+        return (3, format_group_label(code))
 
     ordered_groups: list[tuple[str, list[FeedConfig]]] = []
     for code in sorted(grouped.keys(), key=sort_key):
@@ -655,6 +669,11 @@ def run_test_url(
         ]
         snippet[KEY_PORTAL_TYPES] = list(portal_types)
         snippet[KEY_API_PREFIXES] = [result.matched_api_prefix.value, *other_prefixes]
+    elif result.source_mode == SourceMode.MYPORTAL_API and result.matched_tenant:
+        snippet[KEY_TENANT] = result.matched_tenant
+        snippet[KEY_PORTAL_TYPES] = ["rer_news"]
+    elif result.source_mode == SourceMode.WP_API and result.matched_wp_endpoint:
+        snippet[KEY_WP_ENDPOINT] = result.matched_wp_endpoint
 
     print("\nSuggested feeds.json entry:")
     print(json.dumps(snippet, indent=JSON_INDENT, ensure_ascii=False))

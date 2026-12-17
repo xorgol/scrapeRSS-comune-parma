@@ -21,11 +21,25 @@ from plone_rss import (
     DEFAULT_MAX_ITEMS,
     DEFAULT_PORTAL_TYPES,
     HTML_PARSER,
+    MYPORTAL_CONTENT_SUFFIX,
+    MYPORTAL_DEFAULT_TYPES,
+    MYPORTAL_PARAM_DESC,
+    MYPORTAL_PARAM_NOT_HIDDEN,
+    MYPORTAL_PARAM_PAGE,
+    MYPORTAL_PARAM_SORT_BY,
+    MYPORTAL_PARAM_TYPE,
+    MYPORTAL_PREFIX,
+    MYPORTAL_SORT_FIELD,
+    MYPORTAL_TENANT_PATTERN,
+    MYPORTAL_TRUE,
     OPENCITY_QUERY_TEMPLATE,
     OPENCITY_SEARCH_PREFIX,
     OUTPUT_ENCODING,
     SEARCH_ENDPOINT,
     SourceMode,
+    WP_API_PREFIX,
+    WP_DEFAULT_ENDPOINTS,
+    WP_PARAM_PER_PAGE,
     decode_html_response,
     parse_bootstrap_html,
 )
@@ -68,6 +82,7 @@ COMMON_NATIVE_RSS_PATHS = (
     "/novita/notizie/RSS",
     "/notizie/RSS",
     "/rss.xml",
+    "/?type=100",
 )
 BOOTSTRAP_NEWS_PATHS = (
     "/novita/notizie",
@@ -75,6 +90,8 @@ BOOTSTRAP_NEWS_PATHS = (
     "/it/novita/notizie",
     "/it/news",
     "/notizie",
+    "/novita",
+    "/novita/",
 )
 BOOTSTRAP_LINK_HREF_HINT = "egschtst6.hbl"
 BOOTSTRAP_LINK_TEXT_HINT = "tutte le novità"
@@ -328,6 +345,67 @@ def detect_opencity_api(origin: str, session: requests.Session) -> bool:
         return False
 
 
+def detect_myportal_api(
+    origin: str,
+    home_html: str,
+    session: requests.Session,
+) -> tuple[str, str] | None:
+    """Return (tenant, content_type) if the portal runs Lepida MyPortal with news."""
+    match = MYPORTAL_TENANT_PATTERN.search(home_html)
+    if match is None:
+        return None
+
+    tenant = match.group(1)
+    api_url = f"{origin}{MYPORTAL_PREFIX}{tenant}{MYPORTAL_CONTENT_SUFFIX}"
+
+    for content_type in MYPORTAL_DEFAULT_TYPES:
+        try:
+            resp = session.get(
+                api_url,
+                params={
+                    MYPORTAL_PARAM_TYPE: content_type,
+                    MYPORTAL_PARAM_PAGE: 1,
+                    MYPORTAL_PARAM_NOT_HIDDEN: MYPORTAL_TRUE,
+                    MYPORTAL_PARAM_SORT_BY: MYPORTAL_SORT_FIELD,
+                    MYPORTAL_PARAM_DESC: MYPORTAL_TRUE,
+                },
+                headers={HEADER_ACCEPT: ACCEPT_JSON},
+                timeout=DISCOVERY_TIMEOUT_SECONDS,
+            )
+            if not resp.ok:
+                continue
+            payload = resp.json()
+            entities = (payload.get("page") or {}).get("entities") or []
+            if entities:
+                return tenant, content_type
+        except Exception:
+            continue
+
+    return None
+
+
+def detect_wp_api(origin: str, session: requests.Session) -> str | None:
+    """Return the matching WordPress REST endpoint if the portal exposes public posts."""
+    for endpoint in WP_DEFAULT_ENDPOINTS:
+        api_url = f"{origin}{WP_API_PREFIX}{endpoint}"
+        try:
+            resp = session.get(
+                api_url,
+                params={WP_PARAM_PER_PAGE: SAMPLE_BATCH_SIZE},
+                headers={HEADER_ACCEPT: ACCEPT_JSON},
+                timeout=DISCOVERY_TIMEOUT_SECONDS,
+            )
+            if not resp.ok:
+                continue
+            payload = resp.json()
+            if isinstance(payload, list) and payload:
+                return endpoint
+        except Exception:
+            continue
+
+    return None
+
+
 def detect_bootstrap_html(
     origin: str,
     home_url: str,
@@ -445,7 +523,43 @@ def probe_municipality(
             },
         )
 
-    # 4. Check Bootstrap Italia server-rendered HTML news cards.
+    # 4. Check Lepida MyPortal API.
+    myportal_match = detect_myportal_api(origin, home_html, session)
+    if myportal_match is not None:
+        tenant, content_type = myportal_match
+        return DiscoveryOutcome(
+            row,
+            SourceMode.MYPORTAL_API.value,
+            {
+                "slug": base_slug,
+                "title": title,
+                "province": row.province,
+                "url": origin,
+                "tenant": tenant,
+                "portal_types": [content_type],
+                "max_items": DEFAULT_MAX_ITEMS,
+                "mode": SourceMode.MYPORTAL_API.value,
+            },
+        )
+
+    # 5. Check WordPress REST API.
+    wp_endpoint = detect_wp_api(origin, session)
+    if wp_endpoint is not None:
+        return DiscoveryOutcome(
+            row,
+            SourceMode.WP_API.value,
+            {
+                "slug": base_slug,
+                "title": title,
+                "province": row.province,
+                "url": origin,
+                "wp_endpoint": wp_endpoint,
+                "max_items": DEFAULT_MAX_ITEMS,
+                "mode": SourceMode.WP_API.value,
+            },
+        )
+
+    # 6. Check Bootstrap Italia server-rendered HTML news cards.
     html_news_url = detect_bootstrap_html(origin, home_url, home_soup, session)
     if html_news_url is not None:
         return DiscoveryOutcome(
@@ -464,15 +578,24 @@ def probe_municipality(
     return DiscoveryOutcome(row, "unsupported", None, origin)
 
 
+CURATED_SLUGS = frozenset({"comune", "comune-eventi", "regione", "reggio", "solignano"})
+CURATED_GROUPS = frozenset({"Regione", "Province", "Università"})
+
+
 def load_pinned_entries(preserve_path: Path | None) -> tuple[list[dict], set[str], set[str]]:
-    """Load manually pinned entries (e.g. Parma, Regione, Reggio) to preserve verbatim."""
+    """Load curated Regione, Province, University, and pinned municipal entries verbatim."""
     if preserve_path is None or not preserve_path.exists():
         return [], set(), set()
 
     data = json.loads(preserve_path.read_text(encoding=OUTPUT_ENCODING))
     entries = [
-        entry for entry in data.get("feeds", [])
-        if isinstance(entry, dict) and entry.get("slug") in {"comune", "comune-eventi", "regione", "reggio"}
+        entry
+        for entry in data.get("feeds", [])
+        if isinstance(entry, dict)
+        and (
+            entry.get("slug") in CURATED_SLUGS
+            or entry.get("province") in CURATED_GROUPS
+        )
     ]
     pinned_slugs = {str(entry["slug"]) for entry in entries}
     pinned_hosts = {normalize_host(str(entry["url"])) for entry in entries if entry.get("url")}

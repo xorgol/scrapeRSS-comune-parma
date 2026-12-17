@@ -30,6 +30,8 @@ class SourceMode(str, Enum):
     AUTO = "auto"
     PLONE_API = "plone_api"
     OPENCITY_API = "opencity_api"
+    MYPORTAL_API = "myportal_api"
+    WP_API = "wp_api"
     BOOTSTRAP_HTML = "bootstrap_html"
     NATIVE_RSS = "native_rss"
 
@@ -64,6 +66,27 @@ OPENCITY_NODE_PREFIX = "/content/view/full/"
 OPENCITY_DEFAULT_LANG = "ita-IT"
 OPENCITY_QUERY_TEMPLATE = "classes [article] sort [published=>desc] limit {limit}"
 
+MYPORTAL_TENANT_PATTERN = re.compile(r"/tenants/([A-Za-z0-9_-]+)/")
+MYPORTAL_PREFIX = "/myportal/"
+MYPORTAL_CONTENT_SUFFIX = "/api/content"
+MYPORTAL_DEFAULT_TYPES = ("rer_news", "rve_news")
+MYPORTAL_PARAM_TYPE = "type"
+MYPORTAL_PARAM_PAGE = "pageIndex"
+MYPORTAL_PARAM_NOT_HIDDEN = "onlyNotHidden"
+MYPORTAL_PARAM_SORT_BY = "sortBy"
+MYPORTAL_PARAM_DESC = "desc"
+MYPORTAL_SORT_FIELD = "firstPublishedAt"
+MYPORTAL_TRUE = "true"
+MYPORTAL_PAGE_FIRST = 1
+
+WP_API_PREFIX = "/wp-json/wp/v2/"
+WP_DEFAULT_ENDPOINTS = ("posts", "news", "comunicato_stampa")
+WP_PARAM_PER_PAGE = "per_page"
+WP_KEY_RENDERED = "rendered"
+WP_KEY_EXCERPT = "excerpt"
+WP_KEY_DATE_GMT = "date_gmt"
+WP_KEY_DATE = "date"
+
 JSON_ACCEPT_HEADER = "application/json"
 HTML_ACCEPT_HEADER = "text/html,application/xhtml+xml"
 USER_AGENT = "pyRSS-FeedGenerator/2.0"
@@ -95,6 +118,7 @@ KEY_ABSTRACT = "abstract"
 
 SELECTOR_CARD = ".card"
 SELECTOR_CARD_TITLE = ".card-title"
+SELECTOR_DESIGN_COMUNI_TITLE = "h3.title-small-semi-bold-big, h4.title-small-semi-bold-big"
 SELECTOR_CARD_TEXT = ".card-text"
 SELECTOR_CARD_DATE = ".data"
 SELECTOR_CATEGORY_TOP = ".category-top"
@@ -104,10 +128,40 @@ ATTR_HREF = "href"
 ATTR_DATETIME = "datetime"
 SKELETON_PLACEHOLDER = "-"
 
+TWO_DIGIT_YEAR_THRESHOLD = 100
+CENTURY_BASE_YEAR = 2000
+ITALIAN_MONTHS = {
+    "gen": 1,
+    "gennaio": 1,
+    "feb": 2,
+    "febbraio": 2,
+    "mar": 3,
+    "marzo": 3,
+    "apr": 4,
+    "aprile": 4,
+    "mag": 5,
+    "maggio": 5,
+    "giu": 6,
+    "giugno": 6,
+    "lug": 7,
+    "luglio": 7,
+    "ago": 8,
+    "agosto": 8,
+    "set": 9,
+    "settembre": 9,
+    "ott": 10,
+    "ottobre": 10,
+    "nov": 11,
+    "novembre": 11,
+    "dic": 12,
+    "dicembre": 12,
+}
+
 HTML_TAG_PATTERN = re.compile(r"<[^>]+>")
 WHITESPACE_PATTERN = re.compile(r"\s+")
 XML_CONTROL_CHAR_PATTERN = re.compile(r"[\x00-\x08\x0b\x0c\x0e-\x1f]")
 ITALIAN_DATE_PATTERN = re.compile(r"\b(\d{2})[-/](\d{2})[-/](\d{4})\b")
+ITALIAN_TEXT_DATE_PATTERN = re.compile(r"\b(\d{1,2})\s+([a-z]{3,9})\s+(\d{2,4})\b", re.IGNORECASE)
 META_CHARSET_UTF8_PATTERN = re.compile(rb'<meta[^>]+charset=["\']?\s*utf-8', re.IGNORECASE)
 
 BROKEN_APOSTROPHE_CHAR = "\x19"
@@ -154,6 +208,8 @@ class FeedConfig:
     path_query: str | None = None
     mode: SourceMode = SourceMode.AUTO
     feed_url: str | None = None
+    tenant: str | None = None
+    wp_endpoint: str | None = None
 
 
 @dataclass(frozen=True)
@@ -176,6 +232,8 @@ class FeedGenerationResult:
     matched_api_prefix: ApiPrefix | None
     sample_titles: tuple[str, ...]
     items: tuple[NormalizedItem, ...] = ()
+    matched_tenant: str | None = None
+    matched_wp_endpoint: str | None = None
 
 
 def sanitize_xml_text(raw_text: str) -> str:
@@ -200,17 +258,35 @@ def decode_html_response(response: requests.Response) -> str:
 
 
 def parse_italian_date(raw_text: str | None) -> datetime | None:
-    """Parse DD-MM-YYYY or DD/MM/YYYY dates into UTC midnight datetimes."""
+    """Parse numeric or Italian-month dates into UTC midnight datetimes."""
     if not raw_text:
         return None
 
+    # Prefer DD-MM-YYYY / DD/MM/YYYY before falling back to short month names.
     match = ITALIAN_DATE_PATTERN.search(raw_text)
-    if match is None:
+    if match is not None:
+        day, month, year = (int(part) for part in match.groups())
+        try:
+            return datetime(year, month, day, tzinfo=timezone.utc)
+        except ValueError:
+            return None
+
+    # Design Comuni Italia WordPress themes format dates as "17 DIC 26".
+    text_match = ITALIAN_TEXT_DATE_PATTERN.search(raw_text)
+    if text_match is None:
         return None
 
-    day, month, year = (int(part) for part in match.groups())
+    day_str, month_name, year_str = text_match.groups()
+    month = ITALIAN_MONTHS.get(month_name.lower())
+    if month is None:
+        return None
+
+    year = int(year_str)
+    if year < TWO_DIGIT_YEAR_THRESHOLD:
+        year += CENTURY_BASE_YEAR
+
     try:
-        return datetime(year, month, day, tzinfo=timezone.utc)
+        return datetime(year, month, int(day_str), tzinfo=timezone.utc)
     except ValueError:
         return None
 
@@ -544,8 +620,12 @@ def parse_bootstrap_html(html_text: str, page_url: str, max_items: int) -> list[
                 card.select_one(SELECTOR_CARD_DATE)
                 or card.select_one(SELECTOR_CATEGORY_TOP)
             )
+            title_node = (
+                card.select_one(SELECTOR_CARD_TITLE)
+                or card.select_one(SELECTOR_DESIGN_COMUNI_TITLE)
+            )
             item = build_card_item(
-                card.select_one(SELECTOR_CARD_TITLE),
+                title_node,
                 card.select_one(SELECTOR_CARD_TEXT),
                 card.find(TAG_TIME),
                 page_url,
@@ -600,47 +680,248 @@ def serialize_rss(config: FeedConfig, page_url: str, items: list[rfeed.Item]) ->
     return feed.rss()
 
 
+def resolve_myportal_tenant(page_url: str, config: FeedConfig) -> str:
+    """Return configured MyPortal tenant or extract it from the portal homepage."""
+    if config.tenant:
+        return config.tenant
+
+    headers = {
+        HEADER_ACCEPT: HTML_ACCEPT_HEADER,
+        HEADER_USER_AGENT: USER_AGENT,
+    }
+    response = request_with_retries(page_url, headers=headers)
+    html_text = decode_html_response(response)
+    match = MYPORTAL_TENANT_PATTERN.search(html_text)
+    if match is None:
+        raise NonRetryableHttpError(f"Could not locate Lepida MyPortal tenant on {page_url}")
+
+    return match.group(1)
+
+
+def build_myportal_rss_items(
+    entities: list[dict],
+    origin: str,
+    max_items: int,
+) -> list[rfeed.Item]:
+    """Convert Lepida MyPortal entity dictionaries into rfeed Item objects."""
+    items: list[rfeed.Item] = []
+
+    for entity in entities:
+        if not isinstance(entity, dict):
+            continue
+
+        attrs = entity.get("attributes") or {}
+        raw_title = attrs.get("sys_title") or entity.get(KEY_NAME) or EMPTY_STRING
+        title = sanitize_xml_text(clean_html_fragment(html.unescape(str(raw_title))))
+        if not title:
+            continue
+
+        canonical_path = attrs.get("sys_canonical_url")
+        slug = entity.get("slug") or EMPTY_STRING
+        if not canonical_path and not slug:
+            continue
+
+        full_link = urljoin(origin, canonical_path or f"/novita/notizie/{slug}")
+        raw_desc = attrs.get("sys_summary") or attrs.get("sys_description") or EMPTY_STRING
+        description = truncate_text(
+            sanitize_xml_text(clean_html_fragment(html.unescape(str(raw_desc))))
+        )
+        raw_date = (
+            entity.get("firstPublishedAt")
+            or entity.get("modifiedAt")
+            or entity.get("createdAt")
+        )
+
+        items.append(
+            rfeed.Item(
+                title=title,
+                link=full_link,
+                description=description,
+                guid=rfeed.Guid(full_link),
+                pubDate=parse_pub_date(raw_date),
+            )
+        )
+        if len(items) >= max_items:
+            return items
+
+    return items
+
+
+def fetch_myportal_items(page_url: str, config: FeedConfig) -> tuple[list[rfeed.Item], str]:
+    """Query a Lepida MyPortal /api/content endpoint for recent news."""
+    parsed = urlparse(page_url)
+    origin = f"{parsed.scheme}://{parsed.netloc}"
+    tenant = resolve_myportal_tenant(page_url, config)
+    api_url = f"{origin}{MYPORTAL_PREFIX}{tenant}{MYPORTAL_CONTENT_SUFFIX}"
+    headers = {
+        HEADER_ACCEPT: JSON_ACCEPT_HEADER,
+        HEADER_USER_AGENT: USER_AGENT,
+    }
+
+    candidate_types = (
+        config.portal_types
+        if config.portal_types != DEFAULT_PORTAL_TYPES
+        else MYPORTAL_DEFAULT_TYPES
+    )
+
+    last_error: Exception | None = None
+    for content_type in candidate_types:
+        params: dict[str, str | int | list[str]] = {
+            MYPORTAL_PARAM_TYPE: content_type,
+            MYPORTAL_PARAM_PAGE: MYPORTAL_PAGE_FIRST,
+            MYPORTAL_PARAM_NOT_HIDDEN: MYPORTAL_TRUE,
+            MYPORTAL_PARAM_SORT_BY: MYPORTAL_SORT_FIELD,
+            MYPORTAL_PARAM_DESC: MYPORTAL_TRUE,
+        }
+        try:
+            payload = fetch_json_endpoint(api_url, headers=headers, params=params)
+        except (NonRetryableHttpError, RuntimeError) as exc:
+            last_error = exc
+            continue
+
+        entities = (payload.get("page") or {}).get("entities") or []
+        items = build_myportal_rss_items(entities, origin, config.max_items)
+        if items:
+            return items, tenant
+
+    raise RuntimeError(f"Failed to fetch Lepida MyPortal items for {page_url}") from last_error
+
+
+def build_wp_rss_items(entries: list[dict], max_items: int) -> list[rfeed.Item]:
+    """Convert WordPress REST API v2 post entries into rfeed Item objects."""
+    items: list[rfeed.Item] = []
+
+    for entry in entries:
+        if not isinstance(entry, dict):
+            continue
+
+        raw_title = (entry.get(KEY_TITLE) or {}).get(WP_KEY_RENDERED) or EMPTY_STRING
+        title = sanitize_xml_text(clean_html_fragment(html.unescape(str(raw_title))))
+        link = (entry.get(XML_TAG_LINK) or EMPTY_STRING).strip()
+        if not title or not link:
+            continue
+
+        raw_excerpt = (entry.get(WP_KEY_EXCERPT) or {}).get(WP_KEY_RENDERED) or EMPTY_STRING
+        description = truncate_text(
+            sanitize_xml_text(clean_html_fragment(html.unescape(str(raw_excerpt))))
+        )
+        date_gmt = (entry.get(WP_KEY_DATE_GMT) or EMPTY_STRING).strip()
+        pub_date = (
+            parse_pub_date(f"{date_gmt}{UTC_Z_SUFFIX}")
+            if date_gmt
+            else parse_pub_date(entry.get(WP_KEY_DATE))
+        )
+
+        items.append(
+            rfeed.Item(
+                title=title,
+                link=link,
+                description=description,
+                guid=rfeed.Guid(link),
+                pubDate=pub_date,
+            )
+        )
+        if len(items) >= max_items:
+            return items
+
+    return items
+
+
+def fetch_wp_items(page_url: str, config: FeedConfig) -> tuple[list[rfeed.Item], str]:
+    """Query a WordPress REST API v2 endpoint for recent news/posts."""
+    parsed = urlparse(page_url)
+    origin = f"{parsed.scheme}://{parsed.netloc}"
+    endpoints = (config.wp_endpoint,) if config.wp_endpoint else WP_DEFAULT_ENDPOINTS
+    headers = {
+        HEADER_ACCEPT: JSON_ACCEPT_HEADER,
+        HEADER_USER_AGENT: USER_AGENT,
+    }
+
+    last_error: Exception | None = None
+    for endpoint in endpoints:
+        api_url = f"{origin}{WP_API_PREFIX}{endpoint}"
+        try:
+            response = request_with_retries(
+                api_url,
+                headers=headers,
+                params={WP_PARAM_PER_PAGE: config.max_items},
+            )
+            payload = response.json()
+            if not isinstance(payload, list):
+                raise NonRetryableHttpError(f"Expected JSON list from {api_url}")
+            items = build_wp_rss_items(payload, config.max_items)
+            if items:
+                return items, endpoint
+        except (NonRetryableHttpError, RuntimeError, ValueError) as exc:
+            last_error = exc
+            continue
+
+    raise RuntimeError(f"Failed to fetch WordPress REST API for {page_url}") from last_error
+
+
 def fetch_items_for_mode(
     config: FeedConfig,
     page_url: str,
-) -> tuple[list[rfeed.Item], SourceMode, ApiPrefix | None]:
+) -> tuple[list[rfeed.Item], SourceMode, ApiPrefix | None, str | None, str | None]:
     """Fetch feed items using the configured extraction mode."""
     if config.mode == SourceMode.NATIVE_RSS:
         raise ValueError("native_rss entries link directly to feed_url and are not scraped")
 
     if config.mode == SourceMode.PLONE_API:
         items, prefix = fetch_plone_items(page_url, config)
-        return items, SourceMode.PLONE_API, prefix
+        return items, SourceMode.PLONE_API, prefix, None, None
 
     if config.mode == SourceMode.OPENCITY_API:
         items = fetch_opencity_items(page_url, config)
-        return items, SourceMode.OPENCITY_API, None
+        return items, SourceMode.OPENCITY_API, None, None, None
+
+    if config.mode == SourceMode.MYPORTAL_API:
+        items, tenant = fetch_myportal_items(page_url, config)
+        return items, SourceMode.MYPORTAL_API, None, tenant, None
+
+    if config.mode == SourceMode.WP_API:
+        items, endpoint = fetch_wp_items(page_url, config)
+        return items, SourceMode.WP_API, None, None, endpoint
 
     if config.mode == SourceMode.BOOTSTRAP_HTML:
         items = fetch_bootstrap_html_items(page_url, config)
-        return items, SourceMode.BOOTSTRAP_HTML, None
+        return items, SourceMode.BOOTSTRAP_HTML, None, None, None
 
-    # Auto mode tries Plone API, then OpenCity API, then Bootstrap Italia HTML.
+    # Auto mode tries Plone, OpenCity, MyPortal, WordPress, then Bootstrap Italia HTML.
     errors: list[str] = []
 
     try:
         items, prefix = fetch_plone_items(page_url, config)
         if items:
-            return items, SourceMode.PLONE_API, prefix
+            return items, SourceMode.PLONE_API, prefix, None, None
     except Exception as exc:
         errors.append(f"plone_api: {exc}")
 
     try:
         opencity_items = fetch_opencity_items(page_url, config)
         if opencity_items:
-            return opencity_items, SourceMode.OPENCITY_API, None
+            return opencity_items, SourceMode.OPENCITY_API, None, None, None
     except Exception as exc:
         errors.append(f"opencity_api: {exc}")
 
     try:
+        myportal_items, tenant = fetch_myportal_items(page_url, config)
+        if myportal_items:
+            return myportal_items, SourceMode.MYPORTAL_API, None, tenant, None
+    except Exception as exc:
+        errors.append(f"myportal_api: {exc}")
+
+    try:
+        wp_items, endpoint = fetch_wp_items(page_url, config)
+        if wp_items:
+            return wp_items, SourceMode.WP_API, None, None, endpoint
+    except Exception as exc:
+        errors.append(f"wp_api: {exc}")
+
+    try:
         html_items = fetch_bootstrap_html_items(page_url, config)
         if html_items:
-            return html_items, SourceMode.BOOTSTRAP_HTML, None
+            return html_items, SourceMode.BOOTSTRAP_HTML, None, None, None
     except Exception as exc:
         errors.append(f"bootstrap_html: {exc}")
 
@@ -810,7 +1091,10 @@ def to_normalized_items(items: list[rfeed.Item]) -> tuple[NormalizedItem, ...]:
 
 def generate_feed_result(config: FeedConfig, page_url: str) -> FeedGenerationResult:
     """Fetch items and build a complete FeedGenerationResult."""
-    items, detected_mode, matched_prefix = fetch_items_for_mode(config, page_url)
+    items, detected_mode, matched_prefix, matched_tenant, matched_wp = fetch_items_for_mode(
+        config,
+        page_url,
+    )
     rss_xml = serialize_rss(config, page_url, items)
     normalized_items = to_normalized_items(items)
     sample_titles = tuple(item.title for item in normalized_items[:SAMPLE_TITLE_COUNT])
@@ -822,6 +1106,8 @@ def generate_feed_result(config: FeedConfig, page_url: str) -> FeedGenerationRes
         matched_api_prefix=matched_prefix,
         sample_titles=sample_titles,
         items=normalized_items,
+        matched_tenant=matched_tenant,
+        matched_wp_endpoint=matched_wp,
     )
 
 
