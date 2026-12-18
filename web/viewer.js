@@ -2,7 +2,9 @@
   "use strict";
 
   const LATEST_VIEW_ID = "__latest__";
+  const LATEST_GROUP_VIEW_PREFIX = "__group__:";
   const ALL_REGIONS_ID = "";
+  const ALL_PROVINCES_ID = "";
   const CATALOG_URL = "./viewer-data/catalog.json";
   const LATEST_URL = "./viewer-data/latest.json";
   const LATEST_REGION_PREFIX = "./viewer-data/latest-";
@@ -10,6 +12,7 @@
   const JSON_SUFFIX = ".json";
   const QUERY_PARAM_FEED = "feed";
   const QUERY_PARAM_REGION = "region";
+  const QUERY_PARAM_PROVINCE = "province";
   const MODE_NATIVE_RSS = "native_rss";
   const SAFE_HREF_PREFIXES = ["http://", "https://", "./"];
   const MAX_SEARCH_RESULTS = 250;
@@ -31,6 +34,7 @@
 
   const summaryEl = document.getElementById("catalog-summary");
   const regionFilterEl = document.getElementById("region-filter");
+  const provinceFilterEl = document.getElementById("province-filter");
   const opmlRegionLinkEl = document.getElementById("opml-region-link");
   const sidebarFilterEl = document.getElementById("feed-filter");
   const sidebarListEl = document.getElementById("sidebar-feeds");
@@ -39,6 +43,7 @@
   const payloadCache = new Map();
   let catalogData = null;
   let activeRegionSlug = ALL_REGIONS_ID;
+  let activeProvinceSlug = ALL_PROVINCES_ID;
   let activeViewId = LATEST_VIEW_ID;
   let activeItemQuery = "";
 
@@ -123,14 +128,48 @@
     regionFilterEl.value = activeRegionSlug;
   }
 
+  function findGroupMeta(regionMeta, groupSlug) {
+    if (!regionMeta || !Array.isArray(regionMeta.groups) || !groupSlug) {
+      return null;
+    }
+    return regionMeta.groups.find((group) => group.slug === groupSlug) || null;
+  }
+
+  function populateProvinceSelect(regionMeta) {
+    if (!provinceFilterEl) {
+      return;
+    }
+    const groups = regionMeta && Array.isArray(regionMeta.groups) ? regionMeta.groups : [];
+    provinceFilterEl.textContent = "";
+    if (!regionMeta || groups.length === 0) {
+      provinceFilterEl.hidden = true;
+      return;
+    }
+
+    const allOption = createEl("option", "", `All provinces (${regionMeta.feed_count})`);
+    allOption.value = ALL_PROVINCES_ID;
+    provinceFilterEl.appendChild(allOption);
+
+    for (const group of groups) {
+      const opt = createEl("option", "", `${group.label} (${group.feed_count})`);
+      opt.value = group.slug;
+      provinceFilterEl.appendChild(opt);
+    }
+
+    provinceFilterEl.hidden = false;
+    provinceFilterEl.value = activeProvinceSlug;
+  }
+
   function syncRegionControls() {
     if (regionFilterEl) {
       regionFilterEl.value = activeRegionSlug;
     }
+    const regionMeta = findRegionMeta(activeRegionSlug);
+    populateProvinceSelect(regionMeta);
+
     if (!opmlRegionLinkEl) {
       return;
     }
-    const regionMeta = findRegionMeta(activeRegionSlug);
     if (!regionMeta) {
       opmlRegionLinkEl.hidden = true;
       return;
@@ -144,8 +183,13 @@
     const params = new URLSearchParams(window.location.search);
     const slug = params.get(QUERY_PARAM_FEED);
     const regionParam = params.get(QUERY_PARAM_REGION) || ALL_REGIONS_ID;
+    const provinceParam = params.get(QUERY_PARAM_PROVINCE) || ALL_PROVINCES_ID;
     if (!catalogData) {
-      return { regionSlug: ALL_REGIONS_ID, viewId: LATEST_VIEW_ID };
+      return {
+        regionSlug: ALL_REGIONS_ID,
+        provinceSlug: ALL_PROVINCES_ID,
+        viewId: LATEST_VIEW_ID,
+      };
     }
 
     if (slug) {
@@ -153,19 +197,30 @@
       if (feedMeta) {
         return {
           regionSlug: feedMeta.region_slug || ALL_REGIONS_ID,
+          provinceSlug: feedMeta.province_slug || ALL_PROVINCES_ID,
           viewId: feedMeta.slug,
         };
       }
     }
 
     const regionMeta = findRegionMeta(regionParam);
+    const groupMeta = findGroupMeta(regionMeta, provinceParam);
+    if (regionMeta && groupMeta) {
+      return {
+        regionSlug: regionMeta.slug,
+        provinceSlug: groupMeta.slug,
+        viewId: `${LATEST_GROUP_VIEW_PREFIX}${groupMeta.slug}`,
+      };
+    }
+
     return {
       regionSlug: regionMeta ? regionMeta.slug : ALL_REGIONS_ID,
+      provinceSlug: ALL_PROVINCES_ID,
       viewId: LATEST_VIEW_ID,
     };
   }
 
-  function updateBrowserUrl(viewId, regionSlug, historyMode) {
+  function updateBrowserUrl(viewId, regionSlug, provinceSlug, historyMode) {
     const nextUrl = new URL(window.location.href);
     if (regionSlug) {
       nextUrl.searchParams.set(QUERY_PARAM_REGION, regionSlug);
@@ -173,13 +228,19 @@
       nextUrl.searchParams.delete(QUERY_PARAM_REGION);
     }
 
-    if (viewId === LATEST_VIEW_ID) {
+    if (regionSlug && provinceSlug && viewId.startsWith(LATEST_GROUP_VIEW_PREFIX)) {
+      nextUrl.searchParams.set(QUERY_PARAM_PROVINCE, provinceSlug);
+    } else {
+      nextUrl.searchParams.delete(QUERY_PARAM_PROVINCE);
+    }
+
+    if (viewId === LATEST_VIEW_ID || viewId.startsWith(LATEST_GROUP_VIEW_PREFIX)) {
       nextUrl.searchParams.delete(QUERY_PARAM_FEED);
     } else {
       nextUrl.searchParams.set(QUERY_PARAM_FEED, viewId);
     }
 
-    const state = { viewId, regionSlug };
+    const state = { viewId, regionSlug, provinceSlug };
     if (historyMode === HistoryMode.REPLACE) {
       window.history.replaceState(state, "", nextUrl);
     } else {
@@ -207,6 +268,7 @@
 
     const query = sidebarFilterEl.value.trim().toLowerCase();
     const regionMeta = findRegionMeta(activeRegionSlug);
+    const groupMeta = findGroupMeta(regionMeta, activeProvinceSlug);
     const latestLabel = regionMeta ? `Latest in ${regionMeta.name}` : "Latest across Italy";
 
     sidebarListEl.textContent = "";
@@ -217,7 +279,11 @@
     );
     latestBtn.type = "button";
     latestBtn.appendChild(createEl("span", "feed-btn-label", latestLabel));
-    latestBtn.addEventListener("click", () => selectView(LATEST_VIEW_ID, HistoryMode.PUSH));
+    latestBtn.addEventListener("click", () => {
+      activeProvinceSlug = ALL_PROVINCES_ID;
+      syncRegionControls();
+      selectView(LATEST_VIEW_ID, HistoryMode.PUSH);
+    });
     sidebarListEl.appendChild(latestBtn);
 
     const regions = Array.isArray(catalogData.regions) ? catalogData.regions : [];
@@ -230,6 +296,7 @@
         regBtn.appendChild(createEl("span", "feed-btn-count", `${reg.feed_count}`));
         regBtn.addEventListener("click", () => {
           activeRegionSlug = reg.slug;
+          activeProvinceSlug = ALL_PROVINCES_ID;
           syncRegionControls();
           selectView(LATEST_VIEW_ID, HistoryMode.PUSH);
         });
@@ -238,9 +305,12 @@
       return;
     }
 
-    const scopedFeeds = activeRegionSlug
+    let scopedFeeds = activeRegionSlug
       ? catalogData.feeds.filter((feed) => feed.region_slug === activeRegionSlug)
       : catalogData.feeds;
+    if (regionMeta && groupMeta && !query) {
+      scopedFeeds = scopedFeeds.filter((feed) => feed.province_slug === groupMeta.slug);
+    }
 
     const matching = scopedFeeds.filter((feed) => {
       if (!query) {
@@ -262,14 +332,17 @@
         ? feed.province_label || "Altri"
         : `${feed.region || ""} · ${feed.province_label || "Altri"}`;
       if (!groups.has(label)) {
-        groups.set(label, []);
+        groups.set(label, { provinceSlug: feed.province_slug || "", feeds: [] });
       }
-      groups.get(label).push(feed);
+      groups.get(label).feeds.push(feed);
     }
 
-    for (const [groupLabel, feeds] of groups.entries()) {
+    for (const [groupLabel, groupObj] of groups.entries()) {
+      const feeds = groupObj.feeds;
+      const groupViewId = `${LATEST_GROUP_VIEW_PREFIX}${groupObj.provinceSlug}`;
       const details = createEl("details", "province-group");
-      const containsActive = feeds.some((feed) => feed.slug === activeViewId);
+      const containsActive =
+        activeViewId === groupViewId || feeds.some((feed) => feed.slug === activeViewId);
       if (query || containsActive || groups.size <= AUTO_OPEN_GROUP_LIMIT) {
         details.open = true;
       }
@@ -280,6 +353,21 @@
       details.appendChild(summary);
 
       const listDiv = createEl("div", "province-list");
+      if (activeRegionSlug && groupObj.provinceSlug) {
+        const groupLatestBtn = createEl(
+          "button",
+          `feed-btn${activeViewId === groupViewId ? " is-active" : ""}`
+        );
+        groupLatestBtn.type = "button";
+        groupLatestBtn.appendChild(createEl("span", "feed-btn-label", `Latest in ${groupLabel}`));
+        groupLatestBtn.addEventListener("click", () => {
+          activeProvinceSlug = groupObj.provinceSlug;
+          syncRegionControls();
+          selectView(groupViewId, HistoryMode.PUSH);
+        });
+        listDiv.appendChild(groupLatestBtn);
+      }
+
       for (const feed of feeds) {
         const btn = createEl(
           "button",
@@ -292,8 +380,11 @@
         btn.addEventListener("click", () => {
           if (!activeRegionSlug && feed.region_slug) {
             activeRegionSlug = feed.region_slug;
-            syncRegionControls();
           }
+          if (feed.province_slug) {
+            activeProvinceSlug = feed.province_slug;
+          }
+          syncRegionControls();
           selectView(feed.slug, HistoryMode.PUSH);
         });
         listDiv.appendChild(btn);
@@ -375,10 +466,16 @@
     container.appendChild(listEl);
   }
 
-  function renderLatestView(latestData, regionMeta) {
+  function renderLatestView(latestData, regionMeta, groupMeta) {
     readerEl.textContent = "";
 
-    const headingText = regionMeta ? `Latest in ${regionMeta.name}` : "Latest across Italy";
+    let headingText = "Latest across Italy";
+    if (groupMeta) {
+      headingText = `Latest in ${groupMeta.label}`;
+    } else if (regionMeta) {
+      headingText = `Latest in ${regionMeta.name}`;
+    }
+
     const header = createEl("div", "reader-header");
     const titleWrap = createEl("div", "reader-title-wrap");
     titleWrap.appendChild(createEl("h2", "", headingText));
@@ -498,7 +595,7 @@
   async function selectView(viewId, historyMode) {
     activeViewId = viewId;
     activeItemQuery = "";
-    updateBrowserUrl(viewId, activeRegionSlug, historyMode);
+    updateBrowserUrl(viewId, activeRegionSlug, activeProvinceSlug, historyMode);
     renderSidebar();
 
     readerEl.textContent = "";
@@ -511,14 +608,25 @@
           ? `${LATEST_REGION_PREFIX}${encodeURIComponent(regionMeta.slug)}${JSON_SUFFIX}`
           : LATEST_URL;
         const latestData = await fetchJsonCached(latestUrl);
-        renderLatestView(latestData, regionMeta);
+        renderLatestView(latestData, regionMeta, null);
         return;
+      }
+
+      if (viewId.startsWith(LATEST_GROUP_VIEW_PREFIX)) {
+        const groupSlug = viewId.slice(LATEST_GROUP_VIEW_PREFIX.length);
+        const regionMeta = findRegionMeta(activeRegionSlug);
+        const groupMeta = findGroupMeta(regionMeta, groupSlug);
+        if (groupMeta && groupMeta.latest_url) {
+          const groupData = await fetchJsonCached(groupMeta.latest_url);
+          renderLatestView(groupData, regionMeta, groupMeta);
+          return;
+        }
       }
 
       const feedMeta = catalogData.feeds.find((feed) => feed.slug === viewId);
       if (!feedMeta) {
         const latestData = await fetchJsonCached(LATEST_URL);
-        renderLatestView(latestData, null);
+        renderLatestView(latestData, null, null);
         return;
       }
 
@@ -550,15 +658,29 @@
 
       const initialState = getInitialStateFromUrl();
       activeRegionSlug = initialState.regionSlug;
+      activeProvinceSlug = initialState.provinceSlug;
       populateRegionSelect();
       syncRegionControls();
 
       if (regionFilterEl) {
         regionFilterEl.addEventListener("change", () => {
           activeRegionSlug = regionFilterEl.value;
+          activeProvinceSlug = ALL_PROVINCES_ID;
           sidebarFilterEl.value = "";
           syncRegionControls();
           selectView(LATEST_VIEW_ID, HistoryMode.PUSH);
+        });
+      }
+
+      if (provinceFilterEl) {
+        provinceFilterEl.addEventListener("change", () => {
+          activeProvinceSlug = provinceFilterEl.value;
+          sidebarFilterEl.value = "";
+          syncRegionControls();
+          const targetView = activeProvinceSlug
+            ? `${LATEST_GROUP_VIEW_PREFIX}${activeProvinceSlug}`
+            : LATEST_VIEW_ID;
+          selectView(targetView, HistoryMode.PUSH);
         });
       }
 
@@ -566,6 +688,7 @@
       window.addEventListener("popstate", () => {
         const popped = getInitialStateFromUrl();
         activeRegionSlug = popped.regionSlug;
+        activeProvinceSlug = popped.provinceSlug;
         syncRegionControls();
         selectView(popped.viewId, HistoryMode.REPLACE);
       });

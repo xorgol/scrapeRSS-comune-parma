@@ -15,6 +15,7 @@ import sys
 import unicodedata
 from urllib.parse import urlparse
 import xml.etree.ElementTree as ET
+import zlib
 
 import requests
 
@@ -82,12 +83,14 @@ VIEWER_DATA_DIR = "viewer-data"
 CATALOG_FILENAME = "catalog.json"
 LATEST_FILENAME = "latest.json"
 LATEST_REGION_PREFIX = "latest-"
+LATEST_GROUP_PREFIX = "latest-group-"
 VIEWER_CSS_FILENAME = "viewer.css"
 VIEWER_JS_FILENAME = "viewer.js"
 WEB_ASSETS_DIR = Path(__file__).resolve().parent / "web"
 
 LATEST_ITEM_LIMIT = 120
 REGION_LATEST_ITEM_LIMIT = 60
+GROUP_LATEST_ITEM_LIMIT = 60
 MAX_HEAD_DISCOVERY_LINKS = 40
 NATIVE_PREVIEW_TIMEOUT_SECONDS = 8
 OPML_VERSION = "2.0"
@@ -727,6 +730,7 @@ def render_index_html(
   <div class="app-layout">
     <aside class="sidebar" aria-label="Municipalities and feeds">
       <select id="region-filter" class="region-select" aria-label="Filter by region"></select>
+      <select id="province-filter" class="region-select" aria-label="Filter by province" hidden></select>
       <input id="feed-filter" class="search-input" type="search" placeholder="Filter by municipality, province, or region..." aria-label="Filter feeds">
       <div id="sidebar-feeds" class="sidebar-scroll"></div>
     </aside>
@@ -893,10 +897,34 @@ def write_viewer_bundle(
     viewer_data_dir: Path,
     generated_at_utc: str,
 ) -> None:
-    """Write catalog.json, national/regional latest.json, and static viewer assets."""
+    """Write catalog.json, national/regional/provincial latest JSON, and viewer assets."""
     outcome_by_slug = {outcome.feed.slug: outcome for outcome in included_outcomes}
     included_feeds = tuple(outcome.feed for outcome in included_outcomes)
     region_groups = group_feeds_by_region(included_feeds)
+
+    dated_entries: list[tuple[datetime, dict[str, object]]] = []
+    entries_by_region: dict[str, list[tuple[datetime, dict[str, object]]]] = defaultdict(list)
+    entries_by_group: dict[tuple[str, str], list[tuple[datetime, dict[str, object]]]] = defaultdict(list)
+
+    for outcome in included_outcomes:
+        feed = outcome.feed
+        region_name = feed.region or DEFAULT_REGION
+        region_slug = to_region_slug(region_name)
+        province_slug = to_region_slug(feed.province or DEFAULT_GROUP_KEY)
+        for item in outcome.items:
+            if item.pub_date is None:
+                continue
+            entry = serialize_item_dict(item)
+            entry["feed_slug"] = feed.slug
+            entry["feed_title"] = feed.default_feed_title
+            entry[KEY_REGION] = region_name
+            entry[KEY_REGION_SLUG] = region_slug
+            entry[KEY_PROVINCE] = feed.province
+            entry["province_slug"] = province_slug
+            pair = (item.pub_date, entry)
+            dated_entries.append(pair)
+            entries_by_region[region_slug].append(pair)
+            entries_by_group[(region_slug, province_slug)].append(pair)
 
     catalog_regions: list[dict[str, object]] = []
     catalog_feeds: list[dict[str, object]] = []
@@ -904,7 +932,34 @@ def write_viewer_bundle(
     for region_name, region_slug, province_groups in region_groups:
         reg_feed_count = 0
         reg_preview_count = 0
+        reg_groups_meta: list[dict[str, object]] = []
+
         for group_label, group_items in province_groups:
+            group_code = group_items[0].province or DEFAULT_GROUP_KEY
+            group_slug = to_region_slug(group_code)
+            group_latest_filename = f"{LATEST_GROUP_PREFIX}{region_slug}-{group_slug}{JSON_EXTENSION}"
+
+            group_entries = entries_by_group.get((region_slug, group_slug), [])
+            group_entries.sort(key=lambda pair: pair[0], reverse=True)
+            group_payload = {
+                "generated_at_utc": generated_at_utc,
+                KEY_ITEMS_JSON: [entry for _, entry in group_entries[:GROUP_LATEST_ITEM_LIMIT]],
+            }
+            (viewer_data_dir / group_latest_filename).write_text(
+                json.dumps(group_payload, ensure_ascii=False),
+                encoding=OUTPUT_ENCODING,
+            )
+
+            reg_groups_meta.append(
+                {
+                    "slug": group_slug,
+                    "label": group_label,
+                    "feed_count": len(group_items),
+                    "latest_count": min(len(group_entries), GROUP_LATEST_ITEM_LIMIT),
+                    "latest_url": f"./{VIEWER_DATA_DIR}/{group_latest_filename}",
+                }
+            )
+
             for feed in group_items:
                 outcome = outcome_by_slug[feed.slug]
                 reg_feed_count += 1
@@ -917,6 +972,7 @@ def write_viewer_bundle(
                         KEY_REGION: region_name,
                         KEY_REGION_SLUG: region_slug,
                         KEY_PROVINCE: feed.province,
+                        "province_slug": group_slug,
                         "province_label": group_label,
                         KEY_URL: feed.default_url,
                         "rss_url": resolve_feed_href(feed, base_url=None),
@@ -933,6 +989,7 @@ def write_viewer_bundle(
                 "feed_count": reg_feed_count,
                 "preview_count": reg_preview_count,
                 "opml_url": f"./{OPML_DIR}/{region_slug}{OPML_EXTENSION}",
+                "groups": reg_groups_meta,
             }
         )
 
@@ -947,26 +1004,6 @@ def write_viewer_bundle(
         json.dumps(catalog_payload, ensure_ascii=False),
         encoding=OUTPUT_ENCODING,
     )
-
-    dated_entries: list[tuple[datetime, dict[str, object]]] = []
-    entries_by_region: dict[str, list[tuple[datetime, dict[str, object]]]] = defaultdict(list)
-
-    for outcome in included_outcomes:
-        feed = outcome.feed
-        region_name = feed.region or DEFAULT_REGION
-        region_slug = to_region_slug(region_name)
-        for item in outcome.items:
-            if item.pub_date is None:
-                continue
-            entry = serialize_item_dict(item)
-            entry["feed_slug"] = feed.slug
-            entry["feed_title"] = feed.default_feed_title
-            entry[KEY_REGION] = region_name
-            entry[KEY_REGION_SLUG] = region_slug
-            entry[KEY_PROVINCE] = feed.province
-            pair = (item.pub_date, entry)
-            dated_entries.append(pair)
-            entries_by_region[region_slug].append(pair)
 
     dated_entries.sort(key=lambda pair: pair[0], reverse=True)
     latest_payload = {
@@ -1007,6 +1044,8 @@ def build_site(
     viewer_data_dir = output_dir / VIEWER_DATA_DIR
     viewer_data_dir.mkdir(parents=True, exist_ok=True)
 
+    # Spread requests across consortium hosts instead of hitting one region in a burst.
+    fetch_order = sorted(spec.feeds, key=lambda feed: zlib.crc32(feed.slug.encode(OUTPUT_ENCODING)))
     with ThreadPoolExecutor(max_workers=workers) as executor:
         outcomes = list(
             executor.map(
@@ -1016,7 +1055,7 @@ def build_site(
                     viewer_data_dir,
                     fallback_base_url,
                 ),
-                spec.feeds,
+                fetch_order,
             )
         )
 
