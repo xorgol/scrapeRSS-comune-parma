@@ -121,7 +121,7 @@ SELECTOR_CARD = ".card"
 SELECTOR_CARD_TITLE = ".card-title"
 SELECTOR_DESIGN_COMUNI_TITLE = (
     "h3.title-small-semi-bold-big, h4.title-small-semi-bold-big, "
-    ".cmp-list-card-img__body-title"
+    ".cmp-list-card-img__body-title, .card__title"
 )
 SELECTOR_CARD_TEXT = ".card-text"
 SELECTOR_CARD_DESCRIPTION = ".card-description"

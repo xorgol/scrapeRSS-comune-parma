@@ -14877,9 +14877,9 @@
       "title": "Novità Comune di Venezia",
       "region": "Veneto",
       "province": "VE",
-      "url": "https://www.comune.venezia.it",
-      "mode": "native_rss",
-      "feed_url": "https://www.comune.venezia.it/rss.xml"
+      "url": "https://live.comune.venezia.it/",
+      "max_items": 30,
+      "mode": "bootstrap_html"
     },
     {
       "slug": "agugliaro",

@@ -35,8 +35,8 @@ Config-driven RSS 2.0 feed aggregator and generator for Italian regional, provin
 
 Breakdown across all **4,145** configured feeds by extraction mode:
 
-- **2,148** server-rendered Bootstrap Italia / Design Comuni Italia HTML feeds (`bootstrap_html`)
-- **1,611** official native RSS feeds linked directly in the viewer and OPML bundles (`native_rss`)
+- **2,149** server-rendered Bootstrap Italia / Design Comuni Italia HTML feeds (`bootstrap_html`)
+- **1,610** official native RSS feeds linked directly in the viewer and OPML bundles (`native_rss`)
 - **271** OpenCity Italia / OpenPA API feeds (`opencity_api`)
 - **71** Lepida MyPortal REST API feeds (`myportal_api`)
 - **36** WordPress REST API feeds (`wp_api`)
