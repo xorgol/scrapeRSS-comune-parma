@@ -1,35 +1,39 @@
-# Italian Local Government RSS Feeds (Phase 1: 5 Regions)
+# Italian Local Government RSS Feeds (Phase 2: 9 Regions)
 
 Config-driven RSS 2.0 feed aggregator and generator for Italian regional, provincial, university, and municipal portals, built and published automatically with **GitHub Actions + GitHub Pages** (free, no VPS or headless Chrome needed).
 
 ## Coverage & live feeds
 
 - Interactive multi-region news viewer (filter by region/entity/keyword, copy RSS URLs, or deep-link via `?region=<slug>` / `?feed=<slug>`): https://xorgol.github.io/scrapeRSS-comune-parma/
-- One-click nationwide OPML subscription bundle (all **918** configured feeds): https://xorgol.github.io/scrapeRSS-comune-parma/feeds.opml
+- One-click nationwide OPML subscription bundle (all **1,825** configured feeds): https://xorgol.github.io/scrapeRSS-comune-parma/feeds.opml
 
-**918** feeds are currently configured across **5** regions (covering **Regioni**, **Province & Città Metropolitane**, **Università & DSU**, and **Comuni** from IndicePA):
+**1,825** feeds are currently configured across **9** regions (covering **Regioni**, **Province & Città Metropolitane**, **Università & DSU**, and **Comuni** from IndicePA):
 
 | Region | Feeds | Regione | Province / CM | Università / DSU | Comuni | Per-region OPML |
 | --- | ---: | ---: | ---: | ---: | ---: | --- |
+| Veneto | 428 | 0 | 3 | 3 | 422 | [veneto.opml](https://xorgol.github.io/scrapeRSS-comune-parma/opml/veneto.opml) |
 | Emilia-Romagna | 344 | 12 | 8 | 4 | 320 | [emilia-romagna.opml](https://xorgol.github.io/scrapeRSS-comune-parma/opml/emilia-romagna.opml) |
+| Trentino-Alto Adige/Südtirol | 281 | 2 | 0 | 1 | 278 | [trentino-alto-adige-sudtirol.opml](https://xorgol.github.io/scrapeRSS-comune-parma/opml/trentino-alto-adige-sudtirol.opml) |
 | Toscana | 241 | 0 | 7 | 6 | 228 | [toscana.opml](https://xorgol.github.io/scrapeRSS-comune-parma/opml/toscana.opml) |
 | Marche | 188 | 0 | 1 | 4 | 183 | [marche.opml](https://xorgol.github.io/scrapeRSS-comune-parma/opml/marche.opml) |
+| Liguria | 155 | 1 | 1 | 2 | 151 | [liguria.opml](https://xorgol.github.io/scrapeRSS-comune-parma/opml/liguria.opml) |
 | Umbria | 75 | 1 | 1 | 0 | 73 | [umbria.opml](https://xorgol.github.io/scrapeRSS-comune-parma/opml/umbria.opml) |
 | Valle d'Aosta/Vallée d'Aoste | 70 | 0 | 0 | 0 | 70 | [valle-d-aosta-vallee-d-aoste.opml](https://xorgol.github.io/scrapeRSS-comune-parma/opml/valle-d-aosta-vallee-d-aoste.opml) |
-| **Total configured** | **918** | **13** | **17** | **14** | **874** | [feeds.opml](https://xorgol.github.io/scrapeRSS-comune-parma/feeds.opml) |
+| Friuli-Venezia Giulia | 43 | 1 | 0 | 2 | 40 | [friuli-venezia-giulia.opml](https://xorgol.github.io/scrapeRSS-comune-parma/opml/friuli-venezia-giulia.opml) |
+| **Total configured** | **1,825** | **17** | **21** | **20** | **1,767** | [feeds.opml](https://xorgol.github.io/scrapeRSS-comune-parma/feeds.opml) |
 
-*(Note: During the latest full test build, `917/918` feeds succeeded; `provincia-di-lucca` timed out transiently and is tolerated automatically by the build.)*
+*(Note: During the Phase 2 full local build, `1,716/1,825` feeds succeeded in `3m24s`; `102` of the `109` omitted feeds were `.tn.it` OpenCity portals hitting shared Trentino cluster rate-limiting under 40 concurrent workers, which CI preserves automatically via `--fallback-base-url`.)*
 
-Breakdown across all **918** configured feeds by extraction mode:
+Breakdown across all **1,825** configured feeds by extraction mode:
 
-- **412** server-rendered Bootstrap Italia / Design Comuni Italia HTML feeds (`bootstrap_html`)
-- **399** official native RSS feeds linked directly in the viewer and OPML bundles (`native_rss`)
+- **868** server-rendered Bootstrap Italia / Design Comuni Italia HTML feeds (`bootstrap_html`)
+- **700** official native RSS feeds linked directly in the viewer and OPML bundles (`native_rss`)
+- **170** OpenCity Italia / OpenPA API feeds (`opencity_api`)
 - **71** Lepida MyPortal REST API feeds (`myportal_api`)
-- **23** OpenCity Italia / OpenPA API feeds (`opencity_api`)
-- **7** WordPress REST API feeds (`wp_api`)
-- **6** Plone / Volto REST API feeds (`plone_api`)
+- **8** Plone / Volto REST API feeds (`plone_api`)
+- **8** WordPress REST API feeds (`wp_api`)
 
-> **Why are some entities still omitted?** Closed legacy CMS portals without public RSS, REST JSON, or standard Bootstrap Italia cards (`6` in Emilia-Romagna, `64` across the 4 newly added regions) and unreachable hosts (`5` in Emilia-Romagna, `65` across the 4 newly added regions) are skipped during discovery.
+> **Why are some entities still omitted?** Closed legacy CMS portals without public RSS, REST JSON, or standard Bootstrap Italia cards (notably `174` in Friuli-Venezia Giulia where most municipalities share a custom regional portal, `101` in Veneto, `64` in Phase 1, `30` in Liguria, `6` in Emilia-Romagna, and `5` in Trentino-Alto Adige/Südtirol) and unreachable hosts during discovery (`108` in Phase 2, `65` in Phase 1, `5` in Emilia-Romagna) are skipped.
 
 ### Curated Emilia-Romagna highlights
 
