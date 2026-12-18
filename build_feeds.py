@@ -4,7 +4,7 @@ import argparse
 from collections import defaultdict
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from enum import Enum
 import html
 import json
@@ -91,6 +91,7 @@ WEB_ASSETS_DIR = Path(__file__).resolve().parent / "web"
 LATEST_ITEM_LIMIT = 120
 REGION_LATEST_ITEM_LIMIT = 60
 GROUP_LATEST_ITEM_LIMIT = 60
+FUTURE_DATE_GRACE_DAYS = 1
 MAX_HEAD_DISCOVERY_LINKS = 40
 NATIVE_PREVIEW_TIMEOUT_SECONDS = 8
 OPML_VERSION = "2.0"
@@ -905,6 +906,7 @@ def write_viewer_bundle(
     dated_entries: list[tuple[datetime, dict[str, object]]] = []
     entries_by_region: dict[str, list[tuple[datetime, dict[str, object]]]] = defaultdict(list)
     entries_by_group: dict[tuple[str, str], list[tuple[datetime, dict[str, object]]]] = defaultdict(list)
+    max_latest_date = datetime.now(timezone.utc) + timedelta(days=FUTURE_DATE_GRACE_DAYS)
 
     for outcome in included_outcomes:
         feed = outcome.feed
@@ -912,7 +914,8 @@ def write_viewer_bundle(
         region_slug = to_region_slug(region_name)
         province_slug = to_region_slug(feed.province or DEFAULT_GROUP_KEY)
         for item in outcome.items:
-            if item.pub_date is None:
+            # Skip far-future typos or "never-expire" CMS dates (e.g. 2037, 2070) in Latest views.
+            if item.pub_date is None or item.pub_date > max_latest_date:
                 continue
             entry = serialize_item_dict(item)
             entry["feed_slug"] = feed.slug

@@ -2,7 +2,7 @@
 
 import argparse
 from dataclasses import dataclass
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from email.utils import parsedate_to_datetime
 from enum import Enum
 import html
@@ -130,6 +130,7 @@ SELECTOR_CARD_CALENDAR = ".card-calendar"
 SELECTOR_CATEGORY_TOP = ".category-top"
 CATEGORY_FILTER_QUERY_KEY = "tipo"
 MIN_DATED_ITEMS_FOR_SORT = 2
+FUTURE_DATE_GRACE_DAYS = 1
 TAG_LINK = "a"
 TAG_TIME = "time"
 ATTR_HREF = "href"
@@ -610,14 +611,19 @@ def extract_card_anchor_and_title(title_node) -> tuple[object | None, str]:
 
 
 def sort_items_newest_first(items: list[rfeed.Item]) -> list[rfeed.Item]:
-    """Sort card items newest-first when dated, pushing pinned older cards down."""
+    """Sort card items newest-first when dated, keeping future typos after current news."""
     dated_items = [item for item in items if item.pubDate is not None]
     if len(dated_items) < MIN_DATED_ITEMS_FOR_SORT:
         return items
 
+    max_date = datetime.now(timezone.utc) + timedelta(days=FUTURE_DATE_GRACE_DAYS)
+    current_items = [item for item in dated_items if item.pubDate <= max_date]
+    future_items = [item for item in dated_items if item.pubDate > max_date]
     undated_items = [item for item in items if item.pubDate is None]
-    dated_items.sort(key=lambda item: item.pubDate.timestamp(), reverse=True)
-    return dated_items + undated_items
+
+    current_items.sort(key=lambda item: item.pubDate.timestamp(), reverse=True)
+    future_items.sort(key=lambda item: item.pubDate.timestamp())
+    return current_items + future_items + undated_items
 
 
 def build_card_item(
