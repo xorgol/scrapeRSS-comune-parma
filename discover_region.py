@@ -123,6 +123,10 @@ COMMON_NATIVE_RSS_PATHS = (
     "/?type=100",
 )
 RSS_INDEX_PATH_SUFFIXES = ("/feeds", "/feeds/", "/feed-rss", "/feed-rss/")
+FVG_ENTITY_API_PATH = "/core/entity/it/"
+FVG_LANG_PLACEHOLDER = "__lang__"
+FVG_LANG_IT = "it"
+FVG_FEED_KEY = "feed"
 BOOTSTRAP_NEWS_PATHS = (
     "/novita/notizie",
     "/Novita/Notizie",
@@ -352,6 +356,27 @@ def is_valid_xml_feed(url: str, session: requests.Session) -> bool:
         return False
 
 
+def detect_fvg_backoffice_rss(origin: str, session: requests.Session) -> str | None:
+    """Return the official backoffice RSS URL from FVG Insiel Angular portals."""
+    try:
+        resp = session.get(
+            f"{origin}{FVG_ENTITY_API_PATH}",
+            headers={HEADER_ACCEPT: ACCEPT_JSON},
+            timeout=DISCOVERY_TIMEOUT_SECONDS,
+        )
+        if not resp.ok:
+            return None
+
+        payload = resp.json()
+        raw_feed = payload.get(FVG_FEED_KEY) if isinstance(payload, dict) else None
+        if isinstance(raw_feed, str) and raw_feed.strip():
+            return raw_feed.strip().replace(FVG_LANG_PLACEHOLDER, FVG_LANG_IT)
+    except Exception:
+        return None
+
+    return None
+
+
 def detect_native_rss(
     origin: str,
     home_url: str,
@@ -369,6 +394,10 @@ def detect_native_rss(
         seen_urls.add(full_url)
         score, _ = score_rss_candidate(full_url, label)
         candidates.append((base_priority + score, full_url))
+
+    fvg_rss = detect_fvg_backoffice_rss(origin, session)
+    if fvg_rss is not None:
+        add_candidate(fvg_rss, EMPTY_STRING, base_priority=0)
 
     for link in home_soup.find_all("link", rel=True):
         rel_tokens = [token.lower() for token in link.get("rel", [])]

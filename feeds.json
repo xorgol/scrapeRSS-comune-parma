@@ -8599,407 +8599,6 @@
       "feed_url": "https://www.comune.villeneuve.ao.it/feed/"
     },
     {
-      "slug": "regione-autonoma-friuli-venezia-giulia",
-      "title": "Novità Regione Autonoma Friuli-Venezia Giulia",
-      "region": "Friuli-Venezia Giulia",
-      "province": "Regione",
-      "url": "https://www.regione.fvg.it",
-      "mode": "native_rss",
-      "feed_url": "http://www.regione.fvg.it/rafvg/cms/RAFVG/rss/notizie-in-evidenza"
-    },
-    {
-      "slug": "universita-degli-studi-di-trieste",
-      "title": "Novità Universita' degli Studi di Trieste",
-      "region": "Friuli-Venezia Giulia",
-      "province": "Università",
-      "url": "https://portale.units.it",
-      "mode": "native_rss",
-      "feed_url": "https://portale.units.it/rss.xml"
-    },
-    {
-      "slug": "universita-degli-studi-di-udine",
-      "title": "Novità Universita' degli Studi di Udine",
-      "region": "Friuli-Venezia Giulia",
-      "province": "Università",
-      "url": "https://www.uniud.it",
-      "portal_types": [
-        "News Item"
-      ],
-      "api_prefixes": [
-        "/++api++",
-        "/api"
-      ],
-      "max_items": 30,
-      "mode": "plone_api"
-    },
-    {
-      "slug": "fogliano-redipuglia",
-      "title": "Novità Comune di Fogliano Redipuglia",
-      "region": "Friuli-Venezia Giulia",
-      "province": "GO",
-      "url": "https://www.comune.foglianoredipuglia.go.it",
-      "mode": "native_rss",
-      "feed_url": "https://www.comune.foglianoredipuglia.go.it/it/news/feed"
-    },
-    {
-      "slug": "cavasso-nuovo",
-      "title": "Novità Comune di Cavasso Nuovo",
-      "region": "Friuli-Venezia Giulia",
-      "province": "PN",
-      "url": "https://comune.cavassonuovo.pn.it/novita",
-      "max_items": 30,
-      "mode": "bootstrap_html"
-    },
-    {
-      "slug": "fontanafredda",
-      "title": "Novità Comune di Fontanafredda",
-      "region": "Friuli-Venezia Giulia",
-      "province": "PN",
-      "url": "https://www.comune.fontanafredda.pn.it/novita/",
-      "max_items": 30,
-      "mode": "bootstrap_html"
-    },
-    {
-      "slug": "san-giorgio-della-richinvelda",
-      "title": "Novità Comune di San Giorgio della Richinvelda",
-      "region": "Friuli-Venezia Giulia",
-      "province": "PN",
-      "url": "https://comune.sangiorgiodellarichinvelda.pn.it/novita",
-      "max_items": 30,
-      "mode": "bootstrap_html"
-    },
-    {
-      "slug": "san-quirino",
-      "title": "Novità Comune di San Quirino",
-      "region": "Friuli-Venezia Giulia",
-      "province": "PN",
-      "url": "https://comune.sanquirino.pn.it/novita",
-      "max_items": 30,
-      "mode": "bootstrap_html"
-    },
-    {
-      "slug": "sesto-al-reghena",
-      "title": "Novità Comune di Sesto al Reghena",
-      "region": "Friuli-Venezia Giulia",
-      "province": "PN",
-      "url": "https://www.comune.sesto-al-reghena.pn.it/novita/",
-      "max_items": 30,
-      "mode": "bootstrap_html"
-    },
-    {
-      "slug": "amaro",
-      "title": "Novità Comune di Amaro",
-      "region": "Friuli-Venezia Giulia",
-      "province": "UD",
-      "url": "https://www.comune.amaro.ud.it/novita/",
-      "max_items": 30,
-      "mode": "bootstrap_html"
-    },
-    {
-      "slug": "bagnaria-arsa",
-      "title": "Novità Comune di Bagnaria Arsa",
-      "region": "Friuli-Venezia Giulia",
-      "province": "UD",
-      "url": "https://www.comune.bagnariaarsa.ud.it/novita/",
-      "max_items": 30,
-      "mode": "bootstrap_html"
-    },
-    {
-      "slug": "bertiolo",
-      "title": "Novità Comune di Bertiolo",
-      "region": "Friuli-Venezia Giulia",
-      "province": "UD",
-      "url": "https://www.comune.bertiolo.ud.it/novita/",
-      "max_items": 30,
-      "mode": "bootstrap_html"
-    },
-    {
-      "slug": "bordano",
-      "title": "Novità Comune di Bordano",
-      "region": "Friuli-Venezia Giulia",
-      "province": "UD",
-      "url": "https://www.comune.bordano.ud.it",
-      "mode": "native_rss",
-      "feed_url": "https://www.comune.bordano.ud.it/it/news/feed"
-    },
-    {
-      "slug": "castions-di-strada",
-      "title": "Novità Comune di Castions di Strada",
-      "region": "Friuli-Venezia Giulia",
-      "province": "UD",
-      "url": "https://www.comune.castionsdistrada.ud.it/novita/",
-      "max_items": 30,
-      "mode": "bootstrap_html"
-    },
-    {
-      "slug": "cavazzo-carnico",
-      "title": "Novità Comune di Cavazzo Carnico",
-      "region": "Friuli-Venezia Giulia",
-      "province": "UD",
-      "url": "https://www.comune.cavazzocarnico.ud.it/novita/",
-      "max_items": 30,
-      "mode": "bootstrap_html"
-    },
-    {
-      "slug": "coseano",
-      "title": "Novità Comune di Coseano",
-      "region": "Friuli-Venezia Giulia",
-      "province": "UD",
-      "url": "https://www.comune.coseano.ud.it/novita/",
-      "max_items": 30,
-      "mode": "bootstrap_html"
-    },
-    {
-      "slug": "fiumicello-villa-vicentina",
-      "title": "Novità Comune di Fiumicello Villa Vicentina",
-      "region": "Friuli-Venezia Giulia",
-      "province": "UD",
-      "url": "https://www.comune.fiumicellovillavicentina.ud.it",
-      "mode": "native_rss",
-      "feed_url": "https://www.comune.fiumicellovillavicentina.ud.it/it/news/feed"
-    },
-    {
-      "slug": "flaibano",
-      "title": "Novità Comune di Flaibano",
-      "region": "Friuli-Venezia Giulia",
-      "province": "UD",
-      "url": "https://www.comune.flaibano.ud.it/novita/",
-      "max_items": 30,
-      "mode": "bootstrap_html"
-    },
-    {
-      "slug": "lignano-sabbiadoro",
-      "title": "Novità Comune di Lignano Sabbiadoro",
-      "region": "Friuli-Venezia Giulia",
-      "province": "UD",
-      "url": "https://comune.lignano-sabbiadoro.ud.it",
-      "portal_types": [
-        "News Item"
-      ],
-      "api_prefixes": [
-        "/++api++",
-        "/api"
-      ],
-      "max_items": 30,
-      "mode": "plone_api"
-    },
-    {
-      "slug": "lusevera",
-      "title": "Novità Comune di Lusevera",
-      "region": "Friuli-Venezia Giulia",
-      "province": "UD",
-      "url": "https://www.comune.lusevera.ud.it/novita/",
-      "max_items": 30,
-      "mode": "bootstrap_html"
-    },
-    {
-      "slug": "magnano-in-riviera",
-      "title": "Novità Comune di Magnano In Riviera",
-      "region": "Friuli-Venezia Giulia",
-      "province": "UD",
-      "url": "https://www.comune.magnanoinriviera.ud.it/novita/",
-      "max_items": 30,
-      "mode": "bootstrap_html"
-    },
-    {
-      "slug": "moruzzo",
-      "title": "Novità Comune di Moruzzo",
-      "region": "Friuli-Venezia Giulia",
-      "province": "UD",
-      "url": "https://www.comune.moruzzo.ud.it/novita/",
-      "max_items": 30,
-      "mode": "bootstrap_html"
-    },
-    {
-      "slug": "nimis",
-      "title": "Novità Comune di Nimis",
-      "region": "Friuli-Venezia Giulia",
-      "province": "UD",
-      "url": "https://www.comune.nimis.ud.it/novita/",
-      "max_items": 30,
-      "mode": "bootstrap_html"
-    },
-    {
-      "slug": "pagnacco",
-      "title": "Novità Comune di Pagnacco",
-      "region": "Friuli-Venezia Giulia",
-      "province": "UD",
-      "url": "https://www.comune.pagnacco.ud.it",
-      "mode": "native_rss",
-      "feed_url": "https://www.comune.pagnacco.ud.it/it/news/feed"
-    },
-    {
-      "slug": "porpetto",
-      "title": "Novità Comune di Porpetto",
-      "region": "Friuli-Venezia Giulia",
-      "province": "UD",
-      "url": "https://www.comune.porpetto.ud.it/novita/",
-      "max_items": 30,
-      "mode": "bootstrap_html"
-    },
-    {
-      "slug": "povoletto",
-      "title": "Novità Comune di Povoletto",
-      "region": "Friuli-Venezia Giulia",
-      "province": "UD",
-      "url": "https://www.comune.povoletto.ud.it/novita/",
-      "max_items": 30,
-      "mode": "bootstrap_html"
-    },
-    {
-      "slug": "pulfero",
-      "title": "Novità Comune di Pulfero",
-      "region": "Friuli-Venezia Giulia",
-      "province": "UD",
-      "url": "https://www.comune.pulfero.ud.it/novita/",
-      "max_items": 30,
-      "mode": "bootstrap_html"
-    },
-    {
-      "slug": "ragogna",
-      "title": "Novità Comune di Ragogna",
-      "region": "Friuli-Venezia Giulia",
-      "province": "UD",
-      "url": "https://www.comune.ragogna.ud.it",
-      "mode": "native_rss",
-      "feed_url": "https://www.comune.ragogna.ud.it/it/news/feed"
-    },
-    {
-      "slug": "reana-del-rojale",
-      "title": "Novità Comune di Reana del Rojale",
-      "region": "Friuli-Venezia Giulia",
-      "province": "UD",
-      "url": "https://www.comune.reanadelrojale.ud.it/novita/",
-      "max_items": 30,
-      "mode": "bootstrap_html"
-    },
-    {
-      "slug": "remanzacco",
-      "title": "Novità Comune di Remanzacco",
-      "region": "Friuli-Venezia Giulia",
-      "province": "UD",
-      "url": "https://www.comune.remanzacco.ud.it/novita/?tipo=news",
-      "max_items": 30,
-      "mode": "bootstrap_html"
-    },
-    {
-      "slug": "rive-d-arcano",
-      "title": "Novità Comune di Rive D'Arcano",
-      "region": "Friuli-Venezia Giulia",
-      "province": "UD",
-      "url": "https://www.comune.rivedarcano.ud.it/novita/",
-      "max_items": 30,
-      "mode": "bootstrap_html"
-    },
-    {
-      "slug": "san-giorgio-di-nogaro",
-      "title": "Novità Comune di San Giorgio di Nogaro",
-      "region": "Friuli-Venezia Giulia",
-      "province": "UD",
-      "url": "https://www.comune.sangiorgiodinogaro.ud.it/novita",
-      "max_items": 30,
-      "mode": "bootstrap_html"
-    },
-    {
-      "slug": "san-leonardo",
-      "title": "Novità Comune di San Leonardo",
-      "region": "Friuli-Venezia Giulia",
-      "province": "UD",
-      "url": "https://www.comune.sanleonardo.ud.it",
-      "mode": "native_rss",
-      "feed_url": "https://www.comune.sanleonardo.ud.it/feed/"
-    },
-    {
-      "slug": "san-vito-di-fagagna",
-      "title": "Novità Comune di San Vito di Fagagna",
-      "region": "Friuli-Venezia Giulia",
-      "province": "UD",
-      "url": "https://www.comune.sanvitodifagagna.ud.it",
-      "mode": "native_rss",
-      "feed_url": "https://www.comune.sanvitodifagagna.ud.it/it/news/feed"
-    },
-    {
-      "slug": "taipana",
-      "title": "Novità Comune di Taipana",
-      "region": "Friuli-Venezia Giulia",
-      "province": "UD",
-      "url": "https://www.comune.taipana.ud.it/novita/",
-      "max_items": 30,
-      "mode": "bootstrap_html"
-    },
-    {
-      "slug": "talmassons",
-      "title": "Novità Comune di Talmassons",
-      "region": "Friuli-Venezia Giulia",
-      "province": "UD",
-      "url": "https://www.comune.talmassons.ud.it/novita/",
-      "max_items": 30,
-      "mode": "bootstrap_html"
-    },
-    {
-      "slug": "tarcento",
-      "title": "Novità Comune di Tarcento",
-      "region": "Friuli-Venezia Giulia",
-      "province": "UD",
-      "url": "https://www.comune.tarcento.ud.it",
-      "mode": "native_rss",
-      "feed_url": "https://www.comune.tarcento.ud.it/it/news/feed"
-    },
-    {
-      "slug": "tavagnacco",
-      "title": "Novità Comune di Tavagnacco",
-      "region": "Friuli-Venezia Giulia",
-      "province": "UD",
-      "url": "https://www.comune.tavagnacco.ud.it",
-      "max_items": 30,
-      "mode": "opencity_api"
-    },
-    {
-      "slug": "tolmezzo",
-      "title": "Novità Comune di Tolmezzo",
-      "region": "Friuli-Venezia Giulia",
-      "province": "UD",
-      "url": "https://www.comune.tolmezzo.ud.it/novita/?tipo=comunicato-stampa",
-      "max_items": 30,
-      "mode": "bootstrap_html"
-    },
-    {
-      "slug": "tricesimo",
-      "title": "Novità Comune di Tricesimo",
-      "region": "Friuli-Venezia Giulia",
-      "province": "UD",
-      "url": "https://www.comune.tricesimo.ud.it",
-      "mode": "native_rss",
-      "feed_url": "https://www.comune.tricesimo.ud.it/it/news/feed"
-    },
-    {
-      "slug": "udine",
-      "title": "Novità Comune di Udine",
-      "region": "Friuli-Venezia Giulia",
-      "province": "UD",
-      "url": "https://www.comune.udine.it/Novita",
-      "max_items": 30,
-      "mode": "bootstrap_html"
-    },
-    {
-      "slug": "venzone",
-      "title": "Novità Comune di Venzone",
-      "region": "Friuli-Venezia Giulia",
-      "province": "UD",
-      "url": "https://www.comune.venzone.ud.it",
-      "mode": "native_rss",
-      "feed_url": "https://www.comune.venzone.ud.it/it/news/feed"
-    },
-    {
-      "slug": "visco",
-      "title": "Novità Comune di Visco",
-      "region": "Friuli-Venezia Giulia",
-      "province": "UD",
-      "url": "https://www.comune.visco.ud.it",
-      "mode": "native_rss",
-      "feed_url": "https://www.comune.visco.ud.it/it/news/feed"
-    },
-    {
       "slug": "consiglio-regionale-della-liguria",
       "title": "Novità Consiglio Regionale della Liguria",
       "region": "Liguria",
@@ -24784,6 +24383,1838 @@
       "url": "https://www.comune.torricella.ta.it",
       "mode": "native_rss",
       "feed_url": "https://www.comune.torricella.ta.it/feed/"
+    },
+    {
+      "slug": "regione-autonoma-friuli-venezia-giulia",
+      "title": "Novità Regione Autonoma Friuli-Venezia Giulia",
+      "region": "Friuli-Venezia Giulia",
+      "province": "Regione",
+      "url": "https://www.regione.fvg.it",
+      "mode": "native_rss",
+      "feed_url": "http://www.regione.fvg.it/rafvg/cms/RAFVG/rss/notizie-in-evidenza"
+    },
+    {
+      "slug": "scuola-internazionale-superiore-di-studi-avanzati",
+      "title": "Novità Scuola Internazionale Superiore di Studi Avanzati",
+      "region": "Friuli-Venezia Giulia",
+      "province": "Università",
+      "url": "https://www.sissa.it",
+      "mode": "native_rss",
+      "feed_url": "https://www.sissa.it/rss.xml"
+    },
+    {
+      "slug": "universita-degli-studi-di-trieste",
+      "title": "Novità Universita' degli Studi di Trieste",
+      "region": "Friuli-Venezia Giulia",
+      "province": "Università",
+      "url": "https://portale.units.it",
+      "mode": "native_rss",
+      "feed_url": "https://portale.units.it/rss.xml"
+    },
+    {
+      "slug": "universita-degli-studi-di-udine",
+      "title": "Novità Universita' degli Studi di Udine",
+      "region": "Friuli-Venezia Giulia",
+      "province": "Università",
+      "url": "https://www.uniud.it",
+      "portal_types": [
+        "News Item"
+      ],
+      "api_prefixes": [
+        "/++api++",
+        "/api"
+      ],
+      "max_items": 30,
+      "mode": "plone_api"
+    },
+    {
+      "slug": "capriva-del-friuli",
+      "title": "Novità Comune di Capriva del Friuli",
+      "region": "Friuli-Venezia Giulia",
+      "province": "GO",
+      "url": "https://www.comune.caprivadelfriuli.go.it",
+      "mode": "native_rss",
+      "feed_url": "https://backoffice2-comuni.regione.fvg.it/feed/031001/it/"
+    },
+    {
+      "slug": "cormons",
+      "title": "Novità Comune di Cormons",
+      "region": "Friuli-Venezia Giulia",
+      "province": "GO",
+      "url": "https://www.comune.cormons.go.it",
+      "mode": "native_rss",
+      "feed_url": "https://backoffice-comuni.regione.fvg.it/feed/031002/it/"
+    },
+    {
+      "slug": "doberdo-del-lago-obcina-doberdob",
+      "title": "Novità Comune di Doberdo' del Lago - Obcina Doberdob",
+      "region": "Friuli-Venezia Giulia",
+      "province": "GO",
+      "url": "https://www.comune.doberdo.go.it",
+      "mode": "native_rss",
+      "feed_url": "https://backoffice2-comuni.regione.fvg.it/feed/031003/it/"
+    },
+    {
+      "slug": "dolegna-del-collio",
+      "title": "Novità Comune di Dolegna del Collio",
+      "region": "Friuli-Venezia Giulia",
+      "province": "GO",
+      "url": "https://www.comune.dolegnadelcollio.go.it",
+      "mode": "native_rss",
+      "feed_url": "https://backoffice4-comuni.regione.fvg.it/feed/031004/it/"
+    },
+    {
+      "slug": "farra-d-isonzo",
+      "title": "Novità Comune di Farra d'Isonzo",
+      "region": "Friuli-Venezia Giulia",
+      "province": "GO",
+      "url": "https://www.comune.farradisonzo.go.it",
+      "mode": "native_rss",
+      "feed_url": "https://backoffice-comuni.regione.fvg.it/feed/031005/it/"
+    },
+    {
+      "slug": "fogliano-redipuglia",
+      "title": "Novità Comune di Fogliano Redipuglia",
+      "region": "Friuli-Venezia Giulia",
+      "province": "GO",
+      "url": "https://www.comune.foglianoredipuglia.go.it",
+      "mode": "native_rss",
+      "feed_url": "https://www.comune.foglianoredipuglia.go.it/it/news/feed"
+    },
+    {
+      "slug": "gorizia",
+      "title": "Novità Comune di Gorizia",
+      "region": "Friuli-Venezia Giulia",
+      "province": "GO",
+      "url": "https://www.comune.gorizia.it",
+      "mode": "native_rss",
+      "feed_url": "https://backoffice-comuni.regione.fvg.it/feed/031007/it/"
+    },
+    {
+      "slug": "grado",
+      "title": "Novità Comune di Grado",
+      "region": "Friuli-Venezia Giulia",
+      "province": "GO",
+      "url": "https://www.comune.grado.go.it",
+      "mode": "native_rss",
+      "feed_url": "https://backoffice2-comuni.regione.fvg.it/feed/031009/it/"
+    },
+    {
+      "slug": "mariano-del-friuli",
+      "title": "Novità Comune di Mariano del Friuli",
+      "region": "Friuli-Venezia Giulia",
+      "province": "GO",
+      "url": "https://www.comune.marianodelfriuli.go.it",
+      "mode": "native_rss",
+      "feed_url": "https://backoffice4-comuni.regione.fvg.it/feed/031010/it/"
+    },
+    {
+      "slug": "medea",
+      "title": "Novità Comune di Medea",
+      "region": "Friuli-Venezia Giulia",
+      "province": "GO",
+      "url": "https://www.comune.medea.go.it",
+      "mode": "native_rss",
+      "feed_url": "https://backoffice2-comuni.regione.fvg.it/feed/031011/it/"
+    },
+    {
+      "slug": "monfalcone",
+      "title": "Novità Comune di Monfalcone",
+      "region": "Friuli-Venezia Giulia",
+      "province": "GO",
+      "url": "https://www.comune.monfalcone.go.it",
+      "mode": "native_rss",
+      "feed_url": "https://backoffice-comuni.regione.fvg.it/feed/031012/it/"
+    },
+    {
+      "slug": "moraro",
+      "title": "Novità Comune di Moraro",
+      "region": "Friuli-Venezia Giulia",
+      "province": "GO",
+      "url": "https://www.comune.moraro.go.it",
+      "mode": "native_rss",
+      "feed_url": "https://backoffice4-comuni.regione.fvg.it/feed/031013/it/"
+    },
+    {
+      "slug": "mossa",
+      "title": "Novità Comune di Mossa",
+      "region": "Friuli-Venezia Giulia",
+      "province": "GO",
+      "url": "https://www.comune.mossa.go.it",
+      "mode": "native_rss",
+      "feed_url": "https://backoffice-comuni.regione.fvg.it/feed/031014/it/"
+    },
+    {
+      "slug": "romans-d-isonzo",
+      "title": "Novità Comune di Romans d'Isonzo",
+      "region": "Friuli-Venezia Giulia",
+      "province": "GO",
+      "url": "https://www.comune.romans.go.it",
+      "mode": "native_rss",
+      "feed_url": "https://backoffice2-comuni.regione.fvg.it/feed/031015/it/"
+    },
+    {
+      "slug": "ronchi-dei-legionari",
+      "title": "Novità Comune di Ronchi dei Legionari",
+      "region": "Friuli-Venezia Giulia",
+      "province": "GO",
+      "url": "https://www.comune.ronchideilegionari.go.it",
+      "mode": "native_rss",
+      "feed_url": "https://backoffice2-comuni.regione.fvg.it/feed/031016/it/"
+    },
+    {
+      "slug": "sagrado",
+      "title": "Novità Comune di Sagrado",
+      "region": "Friuli-Venezia Giulia",
+      "province": "GO",
+      "url": "https://www.comune.sagrado.go.it",
+      "mode": "native_rss",
+      "feed_url": "https://backoffice2-comuni.regione.fvg.it/feed/031017/it/"
+    },
+    {
+      "slug": "san-lorenzo-isontino",
+      "title": "Novità Comune di San Lorenzo Isontino",
+      "region": "Friuli-Venezia Giulia",
+      "province": "GO",
+      "url": "https://www.comune.sanlorenzoisontino.go.it",
+      "mode": "native_rss",
+      "feed_url": "https://backoffice-comuni.regione.fvg.it/feed/031020/it/"
+    },
+    {
+      "slug": "san-pier-d-isonzo",
+      "title": "Novità Comune di San Pier d'Isonzo",
+      "region": "Friuli-Venezia Giulia",
+      "province": "GO",
+      "url": "https://www.comune.sanpierdisonzo.go.it",
+      "mode": "native_rss",
+      "feed_url": "https://backoffice2-comuni.regione.fvg.it/feed/031021/it/"
+    },
+    {
+      "slug": "savogna-d-isonzo-sovodnje-ob-soci",
+      "title": "Novità Comune di Savogna d'Isonzo Sovodnje ob Soci",
+      "region": "Friuli-Venezia Giulia",
+      "province": "GO",
+      "url": "https://www.comune.savogna.go.it",
+      "mode": "native_rss",
+      "feed_url": "https://backoffice4-comuni.regione.fvg.it/feed/031022/it/"
+    },
+    {
+      "slug": "staranzano",
+      "title": "Novità Comune di Staranzano",
+      "region": "Friuli-Venezia Giulia",
+      "province": "GO",
+      "url": "https://www.comune.staranzano.go.it",
+      "mode": "native_rss",
+      "feed_url": "https://backoffice2-comuni.regione.fvg.it/feed/031023/it/"
+    },
+    {
+      "slug": "turriaco",
+      "title": "Novità Comune di Turriaco",
+      "region": "Friuli-Venezia Giulia",
+      "province": "GO",
+      "url": "https://www.comune.turriaco.go.it",
+      "mode": "native_rss",
+      "feed_url": "https://backoffice-comuni.regione.fvg.it/feed/031024/it/"
+    },
+    {
+      "slug": "andreis",
+      "title": "Novità Comune di Andreis",
+      "region": "Friuli-Venezia Giulia",
+      "province": "PN",
+      "url": "https://www.comune.andreis.pn.it",
+      "mode": "native_rss",
+      "feed_url": "https://backoffice4-comuni.regione.fvg.it/feed/093001/it/"
+    },
+    {
+      "slug": "arba",
+      "title": "Novità Comune di Arba",
+      "region": "Friuli-Venezia Giulia",
+      "province": "PN",
+      "url": "https://www.comune.arba.pn.it",
+      "mode": "native_rss",
+      "feed_url": "https://backoffice4-comuni.regione.fvg.it/feed/093002/it/"
+    },
+    {
+      "slug": "azzano-decimo",
+      "title": "Novità Comune di Azzano Decimo",
+      "region": "Friuli-Venezia Giulia",
+      "province": "PN",
+      "url": "https://www.comune.azzanodecimo.pn.it",
+      "mode": "native_rss",
+      "feed_url": "https://backoffice-comuni.regione.fvg.it/feed/093005/it/"
+    },
+    {
+      "slug": "barcis",
+      "title": "Novità Comune di Barcis",
+      "region": "Friuli-Venezia Giulia",
+      "province": "PN",
+      "url": "https://www.comune.barcis.pn.it",
+      "mode": "native_rss",
+      "feed_url": "https://backoffice2-comuni.regione.fvg.it/feed/093006/it/"
+    },
+    {
+      "slug": "brugnera",
+      "title": "Novità Comune di Brugnera",
+      "region": "Friuli-Venezia Giulia",
+      "province": "PN",
+      "url": "https://www.comune.brugnera.pn.it",
+      "mode": "native_rss",
+      "feed_url": "https://backoffice4-comuni.regione.fvg.it/feed/093007/it/"
+    },
+    {
+      "slug": "caneva",
+      "title": "Novità Comune di Caneva",
+      "region": "Friuli-Venezia Giulia",
+      "province": "PN",
+      "url": "https://www.comune.caneva.pn.it",
+      "mode": "native_rss",
+      "feed_url": "https://backoffice4-comuni.regione.fvg.it/feed/093009/it/"
+    },
+    {
+      "slug": "casarsa-della-delizia",
+      "title": "Novità Comune di Casarsa della Delizia",
+      "region": "Friuli-Venezia Giulia",
+      "province": "PN",
+      "url": "https://www.comune.casarsadelladelizia.pn.it",
+      "mode": "native_rss",
+      "feed_url": "https://backoffice-comuni.regione.fvg.it/feed/093010/it/"
+    },
+    {
+      "slug": "castelnovo-del-friuli",
+      "title": "Novità Comune di Castelnovo del Friuli",
+      "region": "Friuli-Venezia Giulia",
+      "province": "PN",
+      "url": "https://www.comune.castelnovo-del-friuli.pn.it",
+      "mode": "native_rss",
+      "feed_url": "https://backoffice2-comuni.regione.fvg.it/feed/093011/it/"
+    },
+    {
+      "slug": "cavasso-nuovo",
+      "title": "Novità Comune di Cavasso Nuovo",
+      "region": "Friuli-Venezia Giulia",
+      "province": "PN",
+      "url": "https://comune.cavassonuovo.pn.it/novita",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
+      "slug": "chions",
+      "title": "Novità Comune di Chions",
+      "region": "Friuli-Venezia Giulia",
+      "province": "PN",
+      "url": "https://www.comune.chions.pn.it",
+      "mode": "native_rss",
+      "feed_url": "https://backoffice-comuni.regione.fvg.it/feed/093013/it/"
+    },
+    {
+      "slug": "cimolais",
+      "title": "Novità Comune di Cimolais",
+      "region": "Friuli-Venezia Giulia",
+      "province": "PN",
+      "url": "https://www.comune.cimolais.pn.it",
+      "mode": "native_rss",
+      "feed_url": "https://backoffice2-comuni.regione.fvg.it/feed/093014/it/"
+    },
+    {
+      "slug": "claut",
+      "title": "Novità Comune di Claut",
+      "region": "Friuli-Venezia Giulia",
+      "province": "PN",
+      "url": "https://www.comune.claut.pn.it",
+      "mode": "native_rss",
+      "feed_url": "https://backoffice2-comuni.regione.fvg.it/feed/093015/it/"
+    },
+    {
+      "slug": "clauzetto",
+      "title": "Novità Comune di Clauzetto",
+      "region": "Friuli-Venezia Giulia",
+      "province": "PN",
+      "url": "https://www.comune.clauzetto.pn.it",
+      "mode": "native_rss",
+      "feed_url": "https://backoffice2-comuni.regione.fvg.it/feed/093016/it/"
+    },
+    {
+      "slug": "cordenons",
+      "title": "Novità Comune di Cordenons",
+      "region": "Friuli-Venezia Giulia",
+      "province": "PN",
+      "url": "https://www.comune.cordenons.pn.it",
+      "mode": "native_rss",
+      "feed_url": "https://backoffice4-comuni.regione.fvg.it/feed/093017/it/"
+    },
+    {
+      "slug": "cordovado",
+      "title": "Novità Comune di Cordovado",
+      "region": "Friuli-Venezia Giulia",
+      "province": "PN",
+      "url": "https://www.comune.cordovado.pn.it",
+      "mode": "native_rss",
+      "feed_url": "https://backoffice2-comuni.regione.fvg.it/feed/093018/it/"
+    },
+    {
+      "slug": "erto-e-casso",
+      "title": "Novità Comune di Erto e Casso",
+      "region": "Friuli-Venezia Giulia",
+      "province": "PN",
+      "url": "https://www.comune.ertoecasso.pn.it",
+      "mode": "native_rss",
+      "feed_url": "https://backoffice4-comuni.regione.fvg.it/feed/093019/it/"
+    },
+    {
+      "slug": "fanna",
+      "title": "Novità Comune di Fanna",
+      "region": "Friuli-Venezia Giulia",
+      "province": "PN",
+      "url": "https://www.comune.fanna.pn.it",
+      "mode": "native_rss",
+      "feed_url": "https://backoffice2-comuni.regione.fvg.it/feed/093020/it/"
+    },
+    {
+      "slug": "fiume-veneto",
+      "title": "Novità Comune di Fiume Veneto",
+      "region": "Friuli-Venezia Giulia",
+      "province": "PN",
+      "url": "https://www.comune.fiumeveneto.pn.it",
+      "mode": "native_rss",
+      "feed_url": "https://backoffice-comuni.regione.fvg.it/feed/093021/it/"
+    },
+    {
+      "slug": "fontanafredda",
+      "title": "Novità Comune di Fontanafredda",
+      "region": "Friuli-Venezia Giulia",
+      "province": "PN",
+      "url": "https://www.comune.fontanafredda.pn.it/novita/",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
+      "slug": "frisanco",
+      "title": "Novità Comune di Frisanco",
+      "region": "Friuli-Venezia Giulia",
+      "province": "PN",
+      "url": "https://www.comune.frisanco.pn.it",
+      "mode": "native_rss",
+      "feed_url": "https://backoffice2-comuni.regione.fvg.it/feed/093024/it/"
+    },
+    {
+      "slug": "maniago",
+      "title": "Novità Comune di Maniago",
+      "region": "Friuli-Venezia Giulia",
+      "province": "PN",
+      "url": "https://www.comune.maniago.pn.it",
+      "mode": "native_rss",
+      "feed_url": "https://backoffice-comuni.regione.fvg.it/feed/093025/it/"
+    },
+    {
+      "slug": "meduno",
+      "title": "Novità Comune di Meduno",
+      "region": "Friuli-Venezia Giulia",
+      "province": "PN",
+      "url": "https://www.comune.meduno.pn.it",
+      "mode": "native_rss",
+      "feed_url": "https://backoffice4-comuni.regione.fvg.it/feed/093026/it/"
+    },
+    {
+      "slug": "montereale-valcellina",
+      "title": "Novità Comune di Montereale Valcellina",
+      "region": "Friuli-Venezia Giulia",
+      "province": "PN",
+      "url": "https://www.comune.monterealevalcellina.pn.it",
+      "mode": "native_rss",
+      "feed_url": "https://backoffice-comuni.regione.fvg.it/feed/093027/it/"
+    },
+    {
+      "slug": "morsano-al-tagliamento",
+      "title": "Novità Comune di Morsano al Tagliamento",
+      "region": "Friuli-Venezia Giulia",
+      "province": "PN",
+      "url": "https://www.comune.morsanoaltagliamento.pn.it",
+      "mode": "native_rss",
+      "feed_url": "https://backoffice2-comuni.regione.fvg.it/feed/093028/it/"
+    },
+    {
+      "slug": "pasiano-di-pordenone",
+      "title": "Novità Comune di Pasiano di Pordenone",
+      "region": "Friuli-Venezia Giulia",
+      "province": "PN",
+      "url": "https://www.comune.pasiano.pn.it",
+      "mode": "native_rss",
+      "feed_url": "https://backoffice-comuni.regione.fvg.it/feed/093029/it/"
+    },
+    {
+      "slug": "pinzano-al-tagliamento",
+      "title": "Novità Comune di Pinzano al Tagliamento",
+      "region": "Friuli-Venezia Giulia",
+      "province": "PN",
+      "url": "https://www.comune.pinzanoaltagliamento.pn.it",
+      "mode": "native_rss",
+      "feed_url": "https://backoffice2-comuni.regione.fvg.it/feed/093030/it/"
+    },
+    {
+      "slug": "polcenigo",
+      "title": "Novità Comune di Polcenigo",
+      "region": "Friuli-Venezia Giulia",
+      "province": "PN",
+      "url": "https://www.comune.polcenigo.pn.it",
+      "mode": "native_rss",
+      "feed_url": "https://backoffice-comuni.regione.fvg.it/feed/093031/it/"
+    },
+    {
+      "slug": "porcia",
+      "title": "Novità Comune di Porcia",
+      "region": "Friuli-Venezia Giulia",
+      "province": "PN",
+      "url": "https://www.comune.porcia.pn.it",
+      "mode": "native_rss",
+      "feed_url": "https://backoffice2-comuni.regione.fvg.it/feed/093032/it/"
+    },
+    {
+      "slug": "prata-di-pordenone",
+      "title": "Novità Comune di Prata di Pordenone",
+      "region": "Friuli-Venezia Giulia",
+      "province": "PN",
+      "url": "https://www.comune.prata.pn.it",
+      "mode": "native_rss",
+      "feed_url": "https://backoffice2-comuni.regione.fvg.it/feed/093034/it/"
+    },
+    {
+      "slug": "pravisdomini",
+      "title": "Novità Comune di Pravisdomini",
+      "region": "Friuli-Venezia Giulia",
+      "province": "PN",
+      "url": "https://www.comune.pravisdomini.pn.it",
+      "mode": "native_rss",
+      "feed_url": "https://backoffice-comuni.regione.fvg.it/feed/093035/it/"
+    },
+    {
+      "slug": "roveredo-in-piano",
+      "title": "Novità Comune di Roveredo In Piano",
+      "region": "Friuli-Venezia Giulia",
+      "province": "PN",
+      "url": "https://www.comune.roveredoinpiano.pn.it",
+      "mode": "native_rss",
+      "feed_url": "https://backoffice2-comuni.regione.fvg.it/feed/093036/it/"
+    },
+    {
+      "slug": "sacile",
+      "title": "Novità Comune di Sacile",
+      "region": "Friuli-Venezia Giulia",
+      "province": "PN",
+      "url": "https://www.comune.sacile.pn.it",
+      "mode": "native_rss",
+      "feed_url": "https://backoffice4-comuni.regione.fvg.it/feed/093037/it/"
+    },
+    {
+      "slug": "san-giorgio-della-richinvelda",
+      "title": "Novità Comune di San Giorgio della Richinvelda",
+      "region": "Friuli-Venezia Giulia",
+      "province": "PN",
+      "url": "https://comune.sangiorgiodellarichinvelda.pn.it/novita",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
+      "slug": "san-martino-al-tagliamento",
+      "title": "Novità Comune di San Martino al Tagliamento",
+      "region": "Friuli-Venezia Giulia",
+      "province": "PN",
+      "url": "https://www.comune.sanmartinoaltagliamento.pn.it",
+      "mode": "native_rss",
+      "feed_url": "https://backoffice4-comuni.regione.fvg.it/feed/093039/it/"
+    },
+    {
+      "slug": "san-quirino",
+      "title": "Novità Comune di San Quirino",
+      "region": "Friuli-Venezia Giulia",
+      "province": "PN",
+      "url": "https://comune.sanquirino.pn.it/novita",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
+      "slug": "san-vito-al-tagliamento",
+      "title": "Novità Comune di San Vito Al Tagliamento",
+      "region": "Friuli-Venezia Giulia",
+      "province": "PN",
+      "url": "https://www.comune.san-vito-al-tagliamento.pn.it",
+      "mode": "native_rss",
+      "feed_url": "https://backoffice-comuni.regione.fvg.it/feed/093041/it/"
+    },
+    {
+      "slug": "sequals",
+      "title": "Novità Comune di Sequals",
+      "region": "Friuli-Venezia Giulia",
+      "province": "PN",
+      "url": "https://www.comune.sequals.pn.it",
+      "mode": "native_rss",
+      "feed_url": "https://backoffice4-comuni.regione.fvg.it/feed/093042/it/"
+    },
+    {
+      "slug": "sesto-al-reghena",
+      "title": "Novità Comune di Sesto al Reghena",
+      "region": "Friuli-Venezia Giulia",
+      "province": "PN",
+      "url": "https://www.comune.sesto-al-reghena.pn.it/novita/",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
+      "slug": "spilimbergo",
+      "title": "Novità Comune di Spilimbergo",
+      "region": "Friuli-Venezia Giulia",
+      "province": "PN",
+      "url": "https://www.comune.spilimbergo.pn.it",
+      "mode": "native_rss",
+      "feed_url": "https://backoffice-comuni.regione.fvg.it/feed/093044/it/"
+    },
+    {
+      "slug": "tramonti-di-sopra",
+      "title": "Novità Comune di Tramonti di Sopra",
+      "region": "Friuli-Venezia Giulia",
+      "province": "PN",
+      "url": "https://www.comune.tramontidisopra.pn.it",
+      "mode": "native_rss",
+      "feed_url": "https://backoffice2-comuni.regione.fvg.it/feed/093045/it/"
+    },
+    {
+      "slug": "tramonti-di-sotto",
+      "title": "Novità Comune di Tramonti di Sotto",
+      "region": "Friuli-Venezia Giulia",
+      "province": "PN",
+      "url": "https://www.comune.tramontidisotto.pn.it",
+      "mode": "native_rss",
+      "feed_url": "https://backoffice2-comuni.regione.fvg.it/feed/093046/it/"
+    },
+    {
+      "slug": "travesio",
+      "title": "Novità Comune di Travesio",
+      "region": "Friuli-Venezia Giulia",
+      "province": "PN",
+      "url": "https://www.comune.travesio.pn.it",
+      "mode": "native_rss",
+      "feed_url": "https://backoffice2-comuni.regione.fvg.it/feed/093047/it/"
+    },
+    {
+      "slug": "vajont",
+      "title": "Novità Comune di Vajont",
+      "region": "Friuli-Venezia Giulia",
+      "province": "PN",
+      "url": "https://www.comune.vajont.pn.it",
+      "mode": "native_rss",
+      "feed_url": "https://backoffice2-comuni.regione.fvg.it/feed/093052/it/"
+    },
+    {
+      "slug": "valvasone-arzene",
+      "title": "Novità Comune di Valvasone Arzene",
+      "region": "Friuli-Venezia Giulia",
+      "province": "PN",
+      "url": "https://www.comune.valvasonearzene.pn.it",
+      "mode": "native_rss",
+      "feed_url": "https://backoffice4-comuni.regione.fvg.it/feed/093053/it/"
+    },
+    {
+      "slug": "vito-d-asio",
+      "title": "Novità Comune di Vito D'Asio",
+      "region": "Friuli-Venezia Giulia",
+      "province": "PN",
+      "url": "https://www.comune.vitodasio.pn.it",
+      "mode": "native_rss",
+      "feed_url": "https://backoffice2-comuni.regione.fvg.it/feed/093049/it/"
+    },
+    {
+      "slug": "vivaro",
+      "title": "Novità Comune di Vivaro",
+      "region": "Friuli-Venezia Giulia",
+      "province": "PN",
+      "url": "https://www.comune.vivaro.pn.it",
+      "mode": "native_rss",
+      "feed_url": "https://backoffice2-comuni.regione.fvg.it/feed/093050/it/"
+    },
+    {
+      "slug": "zoppola",
+      "title": "Novità Comune di Zoppola",
+      "region": "Friuli-Venezia Giulia",
+      "province": "PN",
+      "url": "https://www.comune.zoppola.pn.it",
+      "mode": "native_rss",
+      "feed_url": "https://backoffice-comuni.regione.fvg.it/feed/093051/it/"
+    },
+    {
+      "slug": "monrupino-repentabor",
+      "title": "Novità Comune di Monrupino Repentabor",
+      "region": "Friuli-Venezia Giulia",
+      "province": "TS",
+      "url": "https://www.comune.monrupino.ts.it",
+      "mode": "native_rss",
+      "feed_url": "https://backoffice2-comuni.regione.fvg.it/feed/032002/it/"
+    },
+    {
+      "slug": "muggia",
+      "title": "Novità Comune di Muggia",
+      "region": "Friuli-Venezia Giulia",
+      "province": "TS",
+      "url": "https://www.comune.muggia.ts.it",
+      "mode": "native_rss",
+      "feed_url": "https://backoffice2-comuni.regione.fvg.it/feed/032003/it/"
+    },
+    {
+      "slug": "san-dorligo-della-valle-dolina",
+      "title": "Novità Comune di San Dorligo della Valle - Dolina",
+      "region": "Friuli-Venezia Giulia",
+      "province": "TS",
+      "url": "https://www.comune.san-dorligo-della-valle.ts.it",
+      "mode": "native_rss",
+      "feed_url": "https://backoffice2-comuni.regione.fvg.it/feed/032004/it/"
+    },
+    {
+      "slug": "sgonico",
+      "title": "Novità Comune di Sgonico",
+      "region": "Friuli-Venezia Giulia",
+      "province": "TS",
+      "url": "https://www.comune.sgonico.ts.it",
+      "mode": "native_rss",
+      "feed_url": "https://backoffice4-comuni.regione.fvg.it/feed/032005/it/"
+    },
+    {
+      "slug": "trieste",
+      "title": "Novità Comune di Trieste",
+      "region": "Friuli-Venezia Giulia",
+      "province": "TS",
+      "url": "https://www.comune.trieste.it",
+      "mode": "native_rss",
+      "feed_url": "https://backoffice-comuni.regione.fvg.it/feed/032006/it/"
+    },
+    {
+      "slug": "amaro",
+      "title": "Novità Comune di Amaro",
+      "region": "Friuli-Venezia Giulia",
+      "province": "UD",
+      "url": "https://www.comune.amaro.ud.it/novita/",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
+      "slug": "ampezzo",
+      "title": "Novità Comune di Ampezzo",
+      "region": "Friuli-Venezia Giulia",
+      "province": "UD",
+      "url": "https://www.comune.ampezzo.ud.it",
+      "mode": "native_rss",
+      "feed_url": "https://backoffice2-comuni.regione.fvg.it/feed/030003/it/"
+    },
+    {
+      "slug": "aquileia",
+      "title": "Novità Comune di Aquileia",
+      "region": "Friuli-Venezia Giulia",
+      "province": "UD",
+      "url": "https://www.comune.aquileia.ud.it",
+      "mode": "native_rss",
+      "feed_url": "https://backoffice2-comuni.regione.fvg.it/feed/030004/it/"
+    },
+    {
+      "slug": "arta-terme",
+      "title": "Novità Comune di Arta Terme",
+      "region": "Friuli-Venezia Giulia",
+      "province": "UD",
+      "url": "https://www.comune.arta-terme.ud.it",
+      "mode": "native_rss",
+      "feed_url": "https://backoffice3-comuni.regione.fvg.it/feed/030005/it/"
+    },
+    {
+      "slug": "artegna",
+      "title": "Novità Comune di Artegna",
+      "region": "Friuli-Venezia Giulia",
+      "province": "UD",
+      "url": "https://www.comune.artegna.ud.it",
+      "mode": "native_rss",
+      "feed_url": "https://backoffice-comuni.regione.fvg.it/feed/030006/it/"
+    },
+    {
+      "slug": "attimis",
+      "title": "Novità Comune di Attimis",
+      "region": "Friuli-Venezia Giulia",
+      "province": "UD",
+      "url": "https://www.comune.attimis.ud.it",
+      "mode": "native_rss",
+      "feed_url": "https://backoffice2-comuni.regione.fvg.it/feed/030007/it/"
+    },
+    {
+      "slug": "bagnaria-arsa",
+      "title": "Novità Comune di Bagnaria Arsa",
+      "region": "Friuli-Venezia Giulia",
+      "province": "UD",
+      "url": "https://www.comune.bagnariaarsa.ud.it/novita/",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
+      "slug": "basiliano",
+      "title": "Novità Comune di Basiliano",
+      "region": "Friuli-Venezia Giulia",
+      "province": "UD",
+      "url": "https://www.comune.basiliano.ud.it",
+      "mode": "native_rss",
+      "feed_url": "https://backoffice4-comuni.regione.fvg.it/feed/030009/it/"
+    },
+    {
+      "slug": "bertiolo",
+      "title": "Novità Comune di Bertiolo",
+      "region": "Friuli-Venezia Giulia",
+      "province": "UD",
+      "url": "https://www.comune.bertiolo.ud.it/novita/",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
+      "slug": "bicinicco",
+      "title": "Novità Comune di Bicinicco",
+      "region": "Friuli-Venezia Giulia",
+      "province": "UD",
+      "url": "https://www.comune.bicinicco.ud.it",
+      "mode": "native_rss",
+      "feed_url": "https://backoffice2-comuni.regione.fvg.it/feed/030011/it/"
+    },
+    {
+      "slug": "bordano",
+      "title": "Novità Comune di Bordano",
+      "region": "Friuli-Venezia Giulia",
+      "province": "UD",
+      "url": "https://www.comune.bordano.ud.it",
+      "mode": "native_rss",
+      "feed_url": "https://www.comune.bordano.ud.it/it/news/feed"
+    },
+    {
+      "slug": "buja",
+      "title": "Novità Comune di Buja",
+      "region": "Friuli-Venezia Giulia",
+      "province": "UD",
+      "url": "https://www.comune.buja.ud.it",
+      "mode": "native_rss",
+      "feed_url": "https://backoffice-comuni.regione.fvg.it/feed/030013/it/"
+    },
+    {
+      "slug": "buttrio",
+      "title": "Novità Comune di Buttrio",
+      "region": "Friuli-Venezia Giulia",
+      "province": "UD",
+      "url": "https://www.comune.buttrio.ud.it",
+      "mode": "native_rss",
+      "feed_url": "https://backoffice2-comuni.regione.fvg.it/feed/030014/it/"
+    },
+    {
+      "slug": "camino-al-tagliamento",
+      "title": "Novità Comune di Camino Al Tagliamento",
+      "region": "Friuli-Venezia Giulia",
+      "province": "UD",
+      "url": "https://www.comune.caminoaltagliamento.ud.it",
+      "mode": "native_rss",
+      "feed_url": "https://backoffice2-comuni.regione.fvg.it/feed/030015/it/"
+    },
+    {
+      "slug": "campoformido",
+      "title": "Novità Comune di Campoformido",
+      "region": "Friuli-Venezia Giulia",
+      "province": "UD",
+      "url": "https://www.comune.campoformido.ud.it",
+      "mode": "native_rss",
+      "feed_url": "https://backoffice2-comuni.regione.fvg.it/feed/030016/it/"
+    },
+    {
+      "slug": "campolongo-tapogliano",
+      "title": "Novità Comune di Campolongo Tapogliano",
+      "region": "Friuli-Venezia Giulia",
+      "province": "UD",
+      "url": "https://www.comune.campolongotapogliano.ud.it",
+      "mode": "native_rss",
+      "feed_url": "https://backoffice2-comuni.regione.fvg.it/feed/030138/it/"
+    },
+    {
+      "slug": "cassacco",
+      "title": "Novità Comune di Cassacco",
+      "region": "Friuli-Venezia Giulia",
+      "province": "UD",
+      "url": "https://www.comune.cassacco.ud.it",
+      "mode": "native_rss",
+      "feed_url": "https://backoffice2-comuni.regione.fvg.it/feed/030019/it/"
+    },
+    {
+      "slug": "castions-di-strada",
+      "title": "Novità Comune di Castions di Strada",
+      "region": "Friuli-Venezia Giulia",
+      "province": "UD",
+      "url": "https://www.comune.castionsdistrada.ud.it/novita/",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
+      "slug": "cavazzo-carnico",
+      "title": "Novità Comune di Cavazzo Carnico",
+      "region": "Friuli-Venezia Giulia",
+      "province": "UD",
+      "url": "https://www.comune.cavazzocarnico.ud.it/novita/",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
+      "slug": "cercivento",
+      "title": "Novità Comune di Cercivento",
+      "region": "Friuli-Venezia Giulia",
+      "province": "UD",
+      "url": "https://www.comune.cercivento.ud.it",
+      "mode": "native_rss",
+      "feed_url": "https://backoffice3-comuni.regione.fvg.it/feed/030022/it/"
+    },
+    {
+      "slug": "chiopris-viscone",
+      "title": "Novità Comune di Chiopris-viscone",
+      "region": "Friuli-Venezia Giulia",
+      "province": "UD",
+      "url": "https://www.comune.chiopris-viscone.ud.it",
+      "mode": "native_rss",
+      "feed_url": "https://backoffice2-comuni.regione.fvg.it/feed/030024/it/"
+    },
+    {
+      "slug": "codroipo",
+      "title": "Novità Comune di Codroipo",
+      "region": "Friuli-Venezia Giulia",
+      "province": "UD",
+      "url": "https://www.comune.codroipo.ud.it",
+      "mode": "native_rss",
+      "feed_url": "https://backoffice-comuni.regione.fvg.it/feed/030027/it/"
+    },
+    {
+      "slug": "colloredo-di-monte-albano",
+      "title": "Novità Comune di Colloredo di Monte Albano",
+      "region": "Friuli-Venezia Giulia",
+      "province": "UD",
+      "url": "https://www.comune.colloredodimontealbano.ud.it",
+      "mode": "native_rss",
+      "feed_url": "https://backoffice2-comuni.regione.fvg.it/feed/030028/it/"
+    },
+    {
+      "slug": "comeglians",
+      "title": "Novità Comune di Comeglians",
+      "region": "Friuli-Venezia Giulia",
+      "province": "UD",
+      "url": "https://www.comune.comeglians.ud.it",
+      "mode": "native_rss",
+      "feed_url": "https://backoffice3-comuni.regione.fvg.it/feed/030029/it/"
+    },
+    {
+      "slug": "corno-di-rosazzo",
+      "title": "Novità Comune di Corno di Rosazzo",
+      "region": "Friuli-Venezia Giulia",
+      "province": "UD",
+      "url": "https://www.comune.corno-di-rosazzo.ud.it",
+      "mode": "native_rss",
+      "feed_url": "https://backoffice2-comuni.regione.fvg.it/feed/030030/it/"
+    },
+    {
+      "slug": "coseano",
+      "title": "Novità Comune di Coseano",
+      "region": "Friuli-Venezia Giulia",
+      "province": "UD",
+      "url": "https://www.comune.coseano.ud.it/novita/",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
+      "slug": "dignano",
+      "title": "Novità Comune di Dignano",
+      "region": "Friuli-Venezia Giulia",
+      "province": "UD",
+      "url": "https://www.comune.dignano.ud.it",
+      "mode": "native_rss",
+      "feed_url": "https://backoffice2-comuni.regione.fvg.it/feed/030032/it/"
+    },
+    {
+      "slug": "dogna",
+      "title": "Novità Comune di Dogna",
+      "region": "Friuli-Venezia Giulia",
+      "province": "UD",
+      "url": "https://www.comune.dogna.ud.it",
+      "mode": "native_rss",
+      "feed_url": "https://backoffice2-comuni.regione.fvg.it/feed/030033/it/"
+    },
+    {
+      "slug": "drenchia",
+      "title": "Novità Comune di Drenchia",
+      "region": "Friuli-Venezia Giulia",
+      "province": "UD",
+      "url": "https://www.comune.drenchia.ud.it",
+      "mode": "native_rss",
+      "feed_url": "https://backoffice2-comuni.regione.fvg.it/feed/030034/it/"
+    },
+    {
+      "slug": "enemonzo",
+      "title": "Novità Comune di Enemonzo",
+      "region": "Friuli-Venezia Giulia",
+      "province": "UD",
+      "url": "https://www.comune.enemonzo.ud.it",
+      "mode": "native_rss",
+      "feed_url": "https://backoffice3-comuni.regione.fvg.it/feed/030035/it/"
+    },
+    {
+      "slug": "faedis",
+      "title": "Novità Comune di Faedis",
+      "region": "Friuli-Venezia Giulia",
+      "province": "UD",
+      "url": "https://www.comune.faedis.ud.it",
+      "mode": "native_rss",
+      "feed_url": "https://backoffice2-comuni.regione.fvg.it/feed/030036/it/"
+    },
+    {
+      "slug": "fagagna",
+      "title": "Novità Comune di Fagagna",
+      "region": "Friuli-Venezia Giulia",
+      "province": "UD",
+      "url": "https://www.comune.fagagna.ud.it",
+      "mode": "native_rss",
+      "feed_url": "https://backoffice2-comuni.regione.fvg.it/feed/030037/it/"
+    },
+    {
+      "slug": "fiumicello-villa-vicentina",
+      "title": "Novità Comune di Fiumicello Villa Vicentina",
+      "region": "Friuli-Venezia Giulia",
+      "province": "UD",
+      "url": "https://www.comune.fiumicellovillavicentina.ud.it",
+      "mode": "native_rss",
+      "feed_url": "https://www.comune.fiumicellovillavicentina.ud.it/it/news/feed"
+    },
+    {
+      "slug": "flaibano",
+      "title": "Novità Comune di Flaibano",
+      "region": "Friuli-Venezia Giulia",
+      "province": "UD",
+      "url": "https://www.comune.flaibano.ud.it/novita/",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
+      "slug": "forgaria-nel-friuli",
+      "title": "Novità Comune di Forgaria nel Friuli",
+      "region": "Friuli-Venezia Giulia",
+      "province": "UD",
+      "url": "https://www.comune.forgarianelfriuli.ud.it",
+      "mode": "native_rss",
+      "feed_url": "https://backoffice4-comuni.regione.fvg.it/feed/030137/it/"
+    },
+    {
+      "slug": "forni-avoltri",
+      "title": "Novità Comune di Forni Avoltri",
+      "region": "Friuli-Venezia Giulia",
+      "province": "UD",
+      "url": "https://www.comune.forni-avoltri.ud.it",
+      "mode": "native_rss",
+      "feed_url": "https://backoffice3-comuni.regione.fvg.it/feed/030040/it/"
+    },
+    {
+      "slug": "forni-di-sopra",
+      "title": "Novità Comune di Forni di Sopra",
+      "region": "Friuli-Venezia Giulia",
+      "province": "UD",
+      "url": "https://www.comune.fornidisopra.ud.it",
+      "mode": "native_rss",
+      "feed_url": "https://backoffice-comuni.regione.fvg.it/feed/030041/it/"
+    },
+    {
+      "slug": "forni-di-sotto",
+      "title": "Novità Comune di Forni di Sotto",
+      "region": "Friuli-Venezia Giulia",
+      "province": "UD",
+      "url": "https://www.comune.fornidisotto.ud.it",
+      "mode": "native_rss",
+      "feed_url": "https://backoffice-comuni.regione.fvg.it/feed/030042/it/"
+    },
+    {
+      "slug": "gemona-del-friuli",
+      "title": "Novità Comune di Gemona del Friuli",
+      "region": "Friuli-Venezia Giulia",
+      "province": "UD",
+      "url": "https://www.comune.gemona-del-friuli.ud.it",
+      "mode": "native_rss",
+      "feed_url": "https://backoffice-comuni.regione.fvg.it/feed/030043/it/"
+    },
+    {
+      "slug": "gonars",
+      "title": "Novità Comune di Gonars",
+      "region": "Friuli-Venezia Giulia",
+      "province": "UD",
+      "url": "https://www.comune.gonars.ud.it",
+      "mode": "native_rss",
+      "feed_url": "https://backoffice-comuni.regione.fvg.it/feed/030044/it/"
+    },
+    {
+      "slug": "grimacco",
+      "title": "Novità Comune di Grimacco",
+      "region": "Friuli-Venezia Giulia",
+      "province": "UD",
+      "url": "https://www.comune.grimacco.ud.it",
+      "mode": "native_rss",
+      "feed_url": "https://backoffice2-comuni.regione.fvg.it/feed/030045/it/"
+    },
+    {
+      "slug": "latisana",
+      "title": "Novità Comune di Latisana",
+      "region": "Friuli-Venezia Giulia",
+      "province": "UD",
+      "url": "https://www.comune.latisana.ud.it",
+      "mode": "native_rss",
+      "feed_url": "https://backoffice-comuni.regione.fvg.it/feed/030046/it/"
+    },
+    {
+      "slug": "lauco",
+      "title": "Novità Comune di Lauco",
+      "region": "Friuli-Venezia Giulia",
+      "province": "UD",
+      "url": "https://www.comune.lauco.ud.it",
+      "mode": "native_rss",
+      "feed_url": "https://backoffice3-comuni.regione.fvg.it/feed/030047/it/"
+    },
+    {
+      "slug": "lestizza",
+      "title": "Novità Comune di Lestizza",
+      "region": "Friuli-Venezia Giulia",
+      "province": "UD",
+      "url": "https://www.comune.lestizza.ud.it",
+      "mode": "native_rss",
+      "feed_url": "https://backoffice2-comuni.regione.fvg.it/feed/030048/it/"
+    },
+    {
+      "slug": "lignano-sabbiadoro",
+      "title": "Novità Comune di Lignano Sabbiadoro",
+      "region": "Friuli-Venezia Giulia",
+      "province": "UD",
+      "url": "https://comune.lignano-sabbiadoro.ud.it",
+      "portal_types": [
+        "News Item"
+      ],
+      "api_prefixes": [
+        "/++api++",
+        "/api"
+      ],
+      "max_items": 30,
+      "mode": "plone_api"
+    },
+    {
+      "slug": "lusevera",
+      "title": "Novità Comune di Lusevera",
+      "region": "Friuli-Venezia Giulia",
+      "province": "UD",
+      "url": "https://www.comune.lusevera.ud.it/novita/",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
+      "slug": "magnano-in-riviera",
+      "title": "Novità Comune di Magnano In Riviera",
+      "region": "Friuli-Venezia Giulia",
+      "province": "UD",
+      "url": "https://www.comune.magnanoinriviera.ud.it/novita/",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
+      "slug": "majano",
+      "title": "Novità Comune di Majano",
+      "region": "Friuli-Venezia Giulia",
+      "province": "UD",
+      "url": "https://www.comune.majano.ud.it",
+      "mode": "native_rss",
+      "feed_url": "https://backoffice-comuni.regione.fvg.it/feed/030053/it/"
+    },
+    {
+      "slug": "malborghetto-valbruna",
+      "title": "Novità Comune di Malborghetto Valbruna",
+      "region": "Friuli-Venezia Giulia",
+      "province": "UD",
+      "url": "https://www.comune.malborghettovalbruna.ud.it",
+      "mode": "native_rss",
+      "feed_url": "https://backoffice2-comuni.regione.fvg.it/feed/030054/it/"
+    },
+    {
+      "slug": "manzano",
+      "title": "Novità Comune di Manzano",
+      "region": "Friuli-Venezia Giulia",
+      "province": "UD",
+      "url": "https://www.comune.manzano.ud.it/novita/",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
+      "slug": "marano-lagunare",
+      "title": "Novità Comune di Marano Lagunare",
+      "region": "Friuli-Venezia Giulia",
+      "province": "UD",
+      "url": "https://www.comune.maranolagunare.ud.it",
+      "mode": "native_rss",
+      "feed_url": "https://backoffice2-comuni.regione.fvg.it/feed/030056/it/"
+    },
+    {
+      "slug": "martignacco",
+      "title": "Novità Comune di Martignacco",
+      "region": "Friuli-Venezia Giulia",
+      "province": "UD",
+      "url": "https://www.comune.martignacco.ud.it",
+      "mode": "native_rss",
+      "feed_url": "https://backoffice-comuni.regione.fvg.it/feed/030057/it/"
+    },
+    {
+      "slug": "mereto-di-tomba",
+      "title": "Novità Comune di Mereto di Tomba",
+      "region": "Friuli-Venezia Giulia",
+      "province": "UD",
+      "url": "https://www.comune.meretoditomba.ud.it",
+      "mode": "native_rss",
+      "feed_url": "https://backoffice4-comuni.regione.fvg.it/feed/030058/it/"
+    },
+    {
+      "slug": "moggio-udinese",
+      "title": "Novità Comune di Moggio Udinese",
+      "region": "Friuli-Venezia Giulia",
+      "province": "UD",
+      "url": "https://www.comune.moggioudinese.ud.it",
+      "mode": "native_rss",
+      "feed_url": "https://backoffice2-comuni.regione.fvg.it/feed/030059/it/"
+    },
+    {
+      "slug": "moimacco",
+      "title": "Novità Comune di Moimacco",
+      "region": "Friuli-Venezia Giulia",
+      "province": "UD",
+      "url": "https://www.comune.moimacco.ud.it",
+      "mode": "native_rss",
+      "feed_url": "https://backoffice-comuni.regione.fvg.it/feed/030060/it/"
+    },
+    {
+      "slug": "montenars",
+      "title": "Novità Comune di Montenars",
+      "region": "Friuli-Venezia Giulia",
+      "province": "UD",
+      "url": "https://www.comune.montenars.ud.it",
+      "mode": "native_rss",
+      "feed_url": "https://backoffice2-comuni.regione.fvg.it/feed/030061/it/"
+    },
+    {
+      "slug": "mortegliano",
+      "title": "Novità Comune di Mortegliano",
+      "region": "Friuli-Venezia Giulia",
+      "province": "UD",
+      "url": "https://www.comune.mortegliano.ud.it",
+      "mode": "native_rss",
+      "feed_url": "https://backoffice2-comuni.regione.fvg.it/feed/030062/it/"
+    },
+    {
+      "slug": "moruzzo",
+      "title": "Novità Comune di Moruzzo",
+      "region": "Friuli-Venezia Giulia",
+      "province": "UD",
+      "url": "https://www.comune.moruzzo.ud.it/novita/",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
+      "slug": "nimis",
+      "title": "Novità Comune di Nimis",
+      "region": "Friuli-Venezia Giulia",
+      "province": "UD",
+      "url": "https://www.comune.nimis.ud.it/novita/",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
+      "slug": "ovaro",
+      "title": "Novità Comune di Ovaro",
+      "region": "Friuli-Venezia Giulia",
+      "province": "UD",
+      "url": "https://www.comune.ovaro.ud.it",
+      "mode": "native_rss",
+      "feed_url": "https://backoffice3-comuni.regione.fvg.it/feed/030067/it/"
+    },
+    {
+      "slug": "pagnacco",
+      "title": "Novità Comune di Pagnacco",
+      "region": "Friuli-Venezia Giulia",
+      "province": "UD",
+      "url": "https://www.comune.pagnacco.ud.it",
+      "mode": "native_rss",
+      "feed_url": "https://www.comune.pagnacco.ud.it/it/news/feed"
+    },
+    {
+      "slug": "palmanova",
+      "title": "Novità Comune di Palmanova",
+      "region": "Friuli-Venezia Giulia",
+      "province": "UD",
+      "url": "https://www.comune.palmanova.ud.it",
+      "mode": "native_rss",
+      "feed_url": "https://backoffice-comuni.regione.fvg.it/feed/030070/it/"
+    },
+    {
+      "slug": "paluzza",
+      "title": "Novità Comune di Paluzza",
+      "region": "Friuli-Venezia Giulia",
+      "province": "UD",
+      "url": "https://www.comune.paluzza.ud.it",
+      "mode": "native_rss",
+      "feed_url": "https://backoffice-comuni.regione.fvg.it/feed/030071/it/"
+    },
+    {
+      "slug": "pasian-di-prato",
+      "title": "Novità Comune di Pasian di Prato",
+      "region": "Friuli-Venezia Giulia",
+      "province": "UD",
+      "url": "https://www.comune.pasiandiprato.ud.it",
+      "mode": "native_rss",
+      "feed_url": "https://backoffice4-comuni.regione.fvg.it/feed/030072/it/"
+    },
+    {
+      "slug": "paularo",
+      "title": "Novità Comune di Paularo",
+      "region": "Friuli-Venezia Giulia",
+      "province": "UD",
+      "url": "https://www.comune.paularo.ud.it",
+      "mode": "native_rss",
+      "feed_url": "https://backoffice3-comuni.regione.fvg.it/feed/030073/it/"
+    },
+    {
+      "slug": "pavia-di-udine",
+      "title": "Novità Comune di Pavia di Udine",
+      "region": "Friuli-Venezia Giulia",
+      "province": "UD",
+      "url": "https://www.comune.paviadiudine.ud.it",
+      "mode": "native_rss",
+      "feed_url": "https://backoffice-comuni.regione.fvg.it/feed/030074/it/"
+    },
+    {
+      "slug": "pocenia",
+      "title": "Novità Comune di Pocenia",
+      "region": "Friuli-Venezia Giulia",
+      "province": "UD",
+      "url": "https://www.comune.pocenia.ud.it",
+      "mode": "native_rss",
+      "feed_url": "https://backoffice2-comuni.regione.fvg.it/feed/030075/it/"
+    },
+    {
+      "slug": "pontebba",
+      "title": "Novità Comune di Pontebba",
+      "region": "Friuli-Venezia Giulia",
+      "province": "UD",
+      "url": "https://www.comune.pontebba.ud.it",
+      "mode": "native_rss",
+      "feed_url": "https://backoffice2-comuni.regione.fvg.it/feed/030076/it/"
+    },
+    {
+      "slug": "porpetto",
+      "title": "Novità Comune di Porpetto",
+      "region": "Friuli-Venezia Giulia",
+      "province": "UD",
+      "url": "https://www.comune.porpetto.ud.it/novita/",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
+      "slug": "povoletto",
+      "title": "Novità Comune di Povoletto",
+      "region": "Friuli-Venezia Giulia",
+      "province": "UD",
+      "url": "https://www.comune.povoletto.ud.it/novita/",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
+      "slug": "pozzuolo-del-friuli",
+      "title": "Novità Comune di Pozzuolo del Friuli",
+      "region": "Friuli-Venezia Giulia",
+      "province": "UD",
+      "url": "https://www.comune.pozzuolo.udine.it",
+      "mode": "native_rss",
+      "feed_url": "https://backoffice4-comuni.regione.fvg.it/feed/030079/it/"
+    },
+    {
+      "slug": "pradamano",
+      "title": "Novità Comune di Pradamano",
+      "region": "Friuli-Venezia Giulia",
+      "province": "UD",
+      "url": "https://www.comune.pradamano.ud.it",
+      "mode": "native_rss",
+      "feed_url": "https://backoffice2-comuni.regione.fvg.it/feed/030080/it/"
+    },
+    {
+      "slug": "prato-carnico",
+      "title": "Novità Comune di Prato Carnico",
+      "region": "Friuli-Venezia Giulia",
+      "province": "UD",
+      "url": "https://www.comune.prato-carnico.ud.it",
+      "mode": "native_rss",
+      "feed_url": "https://backoffice3-comuni.regione.fvg.it/feed/030081/it/"
+    },
+    {
+      "slug": "precenicco",
+      "title": "Novità Comune di Precenicco",
+      "region": "Friuli-Venezia Giulia",
+      "province": "UD",
+      "url": "https://www.comune.precenicco.ud.it",
+      "mode": "native_rss",
+      "feed_url": "https://backoffice-comuni.regione.fvg.it/feed/030082/it/"
+    },
+    {
+      "slug": "premariacco",
+      "title": "Novità Comune di Premariacco",
+      "region": "Friuli-Venezia Giulia",
+      "province": "UD",
+      "url": "https://www.comune.premariacco.ud.it",
+      "mode": "native_rss",
+      "feed_url": "https://backoffice2-comuni.regione.fvg.it/feed/030083/it/"
+    },
+    {
+      "slug": "preone",
+      "title": "Novità Comune di Preone",
+      "region": "Friuli-Venezia Giulia",
+      "province": "UD",
+      "url": "https://www.comune.preone.ud.it",
+      "mode": "native_rss",
+      "feed_url": "https://backoffice2-comuni.regione.fvg.it/feed/030084/it/"
+    },
+    {
+      "slug": "prepotto",
+      "title": "Novità Comune di Prepotto",
+      "region": "Friuli-Venezia Giulia",
+      "province": "UD",
+      "url": "https://www.comune.prepotto.ud.it",
+      "mode": "native_rss",
+      "feed_url": "https://backoffice2-comuni.regione.fvg.it/feed/030085/it/"
+    },
+    {
+      "slug": "pulfero",
+      "title": "Novità Comune di Pulfero",
+      "region": "Friuli-Venezia Giulia",
+      "province": "UD",
+      "url": "https://www.comune.pulfero.ud.it/novita/",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
+      "slug": "ragogna",
+      "title": "Novità Comune di Ragogna",
+      "region": "Friuli-Venezia Giulia",
+      "province": "UD",
+      "url": "https://www.comune.ragogna.ud.it",
+      "mode": "native_rss",
+      "feed_url": "https://www.comune.ragogna.ud.it/it/news/feed"
+    },
+    {
+      "slug": "ravascletto",
+      "title": "Novità Comune di Ravascletto",
+      "region": "Friuli-Venezia Giulia",
+      "province": "UD",
+      "url": "https://www.comune.ravascletto.ud.it",
+      "mode": "native_rss",
+      "feed_url": "https://backoffice3-comuni.regione.fvg.it/feed/030088/it/"
+    },
+    {
+      "slug": "raveo",
+      "title": "Novità Comune di Raveo",
+      "region": "Friuli-Venezia Giulia",
+      "province": "UD",
+      "url": "https://www.comune.raveo.ud.it",
+      "mode": "native_rss",
+      "feed_url": "https://backoffice3-comuni.regione.fvg.it/feed/030089/it/"
+    },
+    {
+      "slug": "reana-del-rojale",
+      "title": "Novità Comune di Reana del Rojale",
+      "region": "Friuli-Venezia Giulia",
+      "province": "UD",
+      "url": "https://www.comune.reanadelrojale.ud.it/novita/",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
+      "slug": "remanzacco",
+      "title": "Novità Comune di Remanzacco",
+      "region": "Friuli-Venezia Giulia",
+      "province": "UD",
+      "url": "https://www.comune.remanzacco.ud.it/novita/",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
+      "slug": "resia",
+      "title": "Novità Comune di Resia",
+      "region": "Friuli-Venezia Giulia",
+      "province": "UD",
+      "url": "https://www.comune.resia.ud.it",
+      "mode": "native_rss",
+      "feed_url": "https://backoffice2-comuni.regione.fvg.it/feed/030092/it/"
+    },
+    {
+      "slug": "resiutta",
+      "title": "Novità Comune di Resiutta",
+      "region": "Friuli-Venezia Giulia",
+      "province": "UD",
+      "url": "https://www.comune.resiutta.ud.it",
+      "mode": "native_rss",
+      "feed_url": "https://backoffice4-comuni.regione.fvg.it/feed/030093/it/"
+    },
+    {
+      "slug": "rigolato",
+      "title": "Novità Comune di Rigolato",
+      "region": "Friuli-Venezia Giulia",
+      "province": "UD",
+      "url": "https://www.comune.rigolato.ud.it",
+      "mode": "native_rss",
+      "feed_url": "https://backoffice3-comuni.regione.fvg.it/feed/030094/it/"
+    },
+    {
+      "slug": "rive-d-arcano",
+      "title": "Novità Comune di Rive D'Arcano",
+      "region": "Friuli-Venezia Giulia",
+      "province": "UD",
+      "url": "https://www.comune.rivedarcano.ud.it/novita/",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
+      "slug": "rivignano-teor",
+      "title": "Novità Comune di Rivignano Teor",
+      "region": "Friuli-Venezia Giulia",
+      "province": "UD",
+      "url": "https://www.comune.rivignanoteor.ud.it",
+      "mode": "native_rss",
+      "feed_url": "https://backoffice-comuni.regione.fvg.it/feed/030188/it/"
+    },
+    {
+      "slug": "ronchis",
+      "title": "Novità Comune di Ronchis",
+      "region": "Friuli-Venezia Giulia",
+      "province": "UD",
+      "url": "https://www.comune.ronchis.ud.it",
+      "mode": "native_rss",
+      "feed_url": "https://backoffice2-comuni.regione.fvg.it/feed/030097/it/"
+    },
+    {
+      "slug": "ruda",
+      "title": "Novità Comune di Ruda",
+      "region": "Friuli-Venezia Giulia",
+      "province": "UD",
+      "url": "https://www.comunediruda.it",
+      "mode": "native_rss",
+      "feed_url": "https://backoffice2-comuni.regione.fvg.it/feed/030098/it/"
+    },
+    {
+      "slug": "san-daniele-del-friuli",
+      "title": "Novità Comune di San Daniele del Friuli",
+      "region": "Friuli-Venezia Giulia",
+      "province": "UD",
+      "url": "https://www.comune.sandanieledelfriuli.ud.it",
+      "mode": "native_rss",
+      "feed_url": "https://backoffice2-comuni.regione.fvg.it/feed/030099/it/"
+    },
+    {
+      "slug": "san-giorgio-di-nogaro",
+      "title": "Novità Comune di San Giorgio di Nogaro",
+      "region": "Friuli-Venezia Giulia",
+      "province": "UD",
+      "url": "https://www.comune.sangiorgiodinogaro.ud.it/novita",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
+      "slug": "san-giovanni-al-natisone",
+      "title": "Novità Comune di San Giovanni Al Natisone",
+      "region": "Friuli-Venezia Giulia",
+      "province": "UD",
+      "url": "https://www.comune.sangiovannialnatisone.ud.it",
+      "mode": "native_rss",
+      "feed_url": "https://backoffice2-comuni.regione.fvg.it/feed/030101/it/"
+    },
+    {
+      "slug": "san-leonardo",
+      "title": "Novità Comune di San Leonardo",
+      "region": "Friuli-Venezia Giulia",
+      "province": "UD",
+      "url": "https://www.comune.sanleonardo.ud.it",
+      "mode": "native_rss",
+      "feed_url": "https://www.comune.sanleonardo.ud.it/feed/"
+    },
+    {
+      "slug": "san-pietro-al-natisone",
+      "title": "Novità Comune di San Pietro Al Natisone",
+      "region": "Friuli-Venezia Giulia",
+      "province": "UD",
+      "url": "https://www.comune.sanpietroalnatisone.ud.it",
+      "mode": "native_rss",
+      "feed_url": "https://backoffice4-comuni.regione.fvg.it/feed/030103/it/"
+    },
+    {
+      "slug": "san-vito-al-torre",
+      "title": "Novità Comune di San Vito Al Torre",
+      "region": "Friuli-Venezia Giulia",
+      "province": "UD",
+      "url": "https://www.comune.sanvitoaltorre.ud.it",
+      "mode": "native_rss",
+      "feed_url": "https://backoffice2-comuni.regione.fvg.it/feed/030105/it/"
+    },
+    {
+      "slug": "san-vito-di-fagagna",
+      "title": "Novità Comune di San Vito di Fagagna",
+      "region": "Friuli-Venezia Giulia",
+      "province": "UD",
+      "url": "https://www.comune.sanvitodifagagna.ud.it",
+      "mode": "native_rss",
+      "feed_url": "https://www.comune.sanvitodifagagna.ud.it/it/news/feed"
+    },
+    {
+      "slug": "santa-maria-la-longa",
+      "title": "Novità Comune di Santa Maria La Longa",
+      "region": "Friuli-Venezia Giulia",
+      "province": "UD",
+      "url": "https://www.comune.santamarialalonga.ud.it",
+      "mode": "native_rss",
+      "feed_url": "https://backoffice-comuni.regione.fvg.it/feed/030104/it/"
+    },
+    {
+      "slug": "sappada",
+      "title": "Novità Comune di Sappada",
+      "region": "Friuli-Venezia Giulia",
+      "province": "UD",
+      "url": "https://www.comune.sappada.ud.it",
+      "mode": "native_rss",
+      "feed_url": "https://backoffice3-comuni.regione.fvg.it/feed/030189/it/"
+    },
+    {
+      "slug": "sauris",
+      "title": "Novità Comune di Sauris",
+      "region": "Friuli-Venezia Giulia",
+      "province": "UD",
+      "url": "https://www.comune.sauris.ud.it",
+      "mode": "native_rss",
+      "feed_url": "https://backoffice3-comuni.regione.fvg.it/feed/030107/it/"
+    },
+    {
+      "slug": "savogna",
+      "title": "Novità Comune di Savogna",
+      "region": "Friuli-Venezia Giulia",
+      "province": "UD",
+      "url": "https://www.comune.savogna.ud.it",
+      "mode": "native_rss",
+      "feed_url": "https://backoffice2-comuni.regione.fvg.it/feed/030108/it/"
+    },
+    {
+      "slug": "socchieve",
+      "title": "Novità Comune di Socchieve",
+      "region": "Friuli-Venezia Giulia",
+      "province": "UD",
+      "url": "https://www.comune.socchieve.ud.it",
+      "mode": "native_rss",
+      "feed_url": "https://backoffice3-comuni.regione.fvg.it/feed/030110/it/"
+    },
+    {
+      "slug": "stregna",
+      "title": "Novità Comune di Stregna",
+      "region": "Friuli-Venezia Giulia",
+      "province": "UD",
+      "url": "https://www.comune.stregna.ud.it",
+      "mode": "native_rss",
+      "feed_url": "https://backoffice2-comuni.regione.fvg.it/feed/030111/it/"
+    },
+    {
+      "slug": "sutrio",
+      "title": "Novità Comune di Sutrio",
+      "region": "Friuli-Venezia Giulia",
+      "province": "UD",
+      "url": "https://www.comune.sutrio.ud.it",
+      "mode": "native_rss",
+      "feed_url": "https://backoffice3-comuni.regione.fvg.it/feed/030112/it/"
+    },
+    {
+      "slug": "taipana",
+      "title": "Novità Comune di Taipana",
+      "region": "Friuli-Venezia Giulia",
+      "province": "UD",
+      "url": "https://www.comune.taipana.ud.it/novita/",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
+      "slug": "talmassons",
+      "title": "Novità Comune di Talmassons",
+      "region": "Friuli-Venezia Giulia",
+      "province": "UD",
+      "url": "https://www.comune.talmassons.ud.it/novita/",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
+      "slug": "tarcento",
+      "title": "Novità Comune di Tarcento",
+      "region": "Friuli-Venezia Giulia",
+      "province": "UD",
+      "url": "https://www.comune.tarcento.ud.it",
+      "mode": "native_rss",
+      "feed_url": "https://www.comune.tarcento.ud.it/it/news/feed"
+    },
+    {
+      "slug": "tarvisio",
+      "title": "Novità Comune di Tarvisio",
+      "region": "Friuli-Venezia Giulia",
+      "province": "UD",
+      "url": "https://www.comune.tarvisio.ud.it",
+      "mode": "native_rss",
+      "feed_url": "https://backoffice2-comuni.regione.fvg.it/feed/030117/it/"
+    },
+    {
+      "slug": "tavagnacco",
+      "title": "Novità Comune di Tavagnacco",
+      "region": "Friuli-Venezia Giulia",
+      "province": "UD",
+      "url": "https://www.comune.tavagnacco.ud.it",
+      "max_items": 30,
+      "mode": "opencity_api"
+    },
+    {
+      "slug": "terzo-di-aquileia",
+      "title": "Novità Comune di Terzo di Aquileia",
+      "region": "Friuli-Venezia Giulia",
+      "province": "UD",
+      "url": "https://www.comune.terzodiaquileia.ud.it",
+      "mode": "native_rss",
+      "feed_url": "https://backoffice2-comuni.regione.fvg.it/feed/030120/it/"
+    },
+    {
+      "slug": "tolmezzo",
+      "title": "Novità Comune di Tolmezzo",
+      "region": "Friuli-Venezia Giulia",
+      "province": "UD",
+      "url": "https://www.comune.tolmezzo.ud.it/novita/",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
+      "slug": "torreano",
+      "title": "Novità Comune di Torreano",
+      "region": "Friuli-Venezia Giulia",
+      "province": "UD",
+      "url": "https://www.comune.torreano.ud.it",
+      "mode": "native_rss",
+      "feed_url": "https://backoffice-comuni.regione.fvg.it/feed/030122/it/"
+    },
+    {
+      "slug": "torviscosa",
+      "title": "Novità Comune di Torviscosa",
+      "region": "Friuli-Venezia Giulia",
+      "province": "UD",
+      "url": "https://www.comune.torviscosa.ud.it",
+      "mode": "native_rss",
+      "feed_url": "https://backoffice2-comuni.regione.fvg.it/feed/030123/it/"
+    },
+    {
+      "slug": "trasaghis",
+      "title": "Novità Comune di Trasaghis",
+      "region": "Friuli-Venezia Giulia",
+      "province": "UD",
+      "url": "https://www.comune.trasaghis.ud.it",
+      "mode": "native_rss",
+      "feed_url": "https://backoffice-comuni.regione.fvg.it/feed/030124/it/"
+    },
+    {
+      "slug": "treppo-grande",
+      "title": "Novità Comune di Treppo Grande",
+      "region": "Friuli-Venezia Giulia",
+      "province": "UD",
+      "url": "https://www.comune.treppogrande.ud.it",
+      "mode": "native_rss",
+      "feed_url": "https://backoffice-comuni.regione.fvg.it/feed/030126/it/"
+    },
+    {
+      "slug": "treppo-ligosullo",
+      "title": "Novità Comune di Treppo Ligosullo",
+      "region": "Friuli-Venezia Giulia",
+      "province": "UD",
+      "url": "https://www.comune.treppoligosullo.ud.it",
+      "mode": "native_rss",
+      "feed_url": "https://backoffice3-comuni.regione.fvg.it/feed/030191/it/"
+    },
+    {
+      "slug": "tricesimo",
+      "title": "Novità Comune di Tricesimo",
+      "region": "Friuli-Venezia Giulia",
+      "province": "UD",
+      "url": "https://www.comune.tricesimo.ud.it",
+      "mode": "native_rss",
+      "feed_url": "https://www.comune.tricesimo.ud.it/it/news/feed"
+    },
+    {
+      "slug": "trivignano-udinese",
+      "title": "Novità Comune di Trivignano Udinese",
+      "region": "Friuli-Venezia Giulia",
+      "province": "UD",
+      "url": "https://www.comune.trivignano-udinese.ud.it",
+      "mode": "native_rss",
+      "feed_url": "https://backoffice4-comuni.regione.fvg.it/feed/030128/it/"
+    },
+    {
+      "slug": "udine",
+      "title": "Novità Comune di Udine",
+      "region": "Friuli-Venezia Giulia",
+      "province": "UD",
+      "url": "https://www.comune.udine.it",
+      "max_items": 30,
+      "mode": "opencity_api"
+    },
+    {
+      "slug": "varmo",
+      "title": "Novità Comune di Varmo",
+      "region": "Friuli-Venezia Giulia",
+      "province": "UD",
+      "url": "https://www.comune.varmo.ud.it",
+      "mode": "native_rss",
+      "feed_url": "https://backoffice-comuni.regione.fvg.it/feed/030130/it/"
+    },
+    {
+      "slug": "venzone",
+      "title": "Novità Comune di Venzone",
+      "region": "Friuli-Venezia Giulia",
+      "province": "UD",
+      "url": "https://www.comune.venzone.ud.it",
+      "mode": "native_rss",
+      "feed_url": "https://www.comune.venzone.ud.it/it/news/feed"
+    },
+    {
+      "slug": "verzegnis",
+      "title": "Novità Comune di Verzegnis",
+      "region": "Friuli-Venezia Giulia",
+      "province": "UD",
+      "url": "https://www.comune.verzegnis.ud.it/novita/",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
+      "slug": "villa-santina",
+      "title": "Novità Comune di Villa Santina",
+      "region": "Friuli-Venezia Giulia",
+      "province": "UD",
+      "url": "https://www.comune.villasantina.ud.it",
+      "mode": "native_rss",
+      "feed_url": "https://backoffice3-comuni.regione.fvg.it/feed/030133/it/"
+    },
+    {
+      "slug": "visco",
+      "title": "Novità Comune di Visco",
+      "region": "Friuli-Venezia Giulia",
+      "province": "UD",
+      "url": "https://www.comune.visco.ud.it",
+      "mode": "native_rss",
+      "feed_url": "https://www.comune.visco.ud.it/it/news/feed"
+    },
+    {
+      "slug": "zuglio",
+      "title": "Novità Comune di Zuglio",
+      "region": "Friuli-Venezia Giulia",
+      "province": "UD",
+      "url": "https://www.comune.zuglio.ud.it",
+      "mode": "native_rss",
+      "feed_url": "https://backoffice3-comuni.regione.fvg.it/feed/030136/it/"
     }
   ]
 }
