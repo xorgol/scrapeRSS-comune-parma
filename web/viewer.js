@@ -2,21 +2,43 @@
   "use strict";
 
   const LATEST_VIEW_ID = "__latest__";
+  const ALL_REGIONS_ID = "";
   const CATALOG_URL = "./viewer-data/catalog.json";
   const LATEST_URL = "./viewer-data/latest.json";
+  const LATEST_REGION_PREFIX = "./viewer-data/latest-";
   const VIEWER_DATA_PREFIX = "./viewer-data/";
   const JSON_SUFFIX = ".json";
   const QUERY_PARAM_FEED = "feed";
+  const QUERY_PARAM_REGION = "region";
   const MODE_NATIVE_RSS = "native_rss";
   const SAFE_HREF_PREFIXES = ["http://", "https://", "./"];
+  const MAX_SEARCH_RESULTS = 250;
+  const CLIPBOARD_RESET_MS = 1600;
+  const AUTO_OPEN_GROUP_LIMIT = 3;
+
+  const HistoryMode = Object.freeze({
+    PUSH: "push",
+    REPLACE: "replace",
+  });
+  const LinkTarget = Object.freeze({
+    NEW_TAB: "new_tab",
+    SAME_TAB: "same_tab",
+  });
+  const SourceDisplay = Object.freeze({
+    WITH_PILL: "with_pill",
+    NO_PILL: "no_pill",
+  });
 
   const summaryEl = document.getElementById("catalog-summary");
+  const regionFilterEl = document.getElementById("region-filter");
+  const opmlRegionLinkEl = document.getElementById("opml-region-link");
   const sidebarFilterEl = document.getElementById("feed-filter");
   const sidebarListEl = document.getElementById("sidebar-feeds");
   const readerEl = document.getElementById("reader");
 
   const payloadCache = new Map();
   let catalogData = null;
+  let activeRegionSlug = ALL_REGIONS_ID;
   let activeViewId = LATEST_VIEW_ID;
   let activeItemQuery = "";
 
@@ -39,12 +61,12 @@
     return el;
   }
 
-  function createSafeLink(href, text, className, openNewTab) {
+  function createSafeLink(href, text, className, linkTarget) {
     const anchor = createEl("a", className, text);
     if (isSafeHref(href)) {
       anchor.href = href;
     }
-    if (openNewTab) {
+    if (linkTarget === LinkTarget.NEW_TAB) {
       anchor.target = "_blank";
       anchor.rel = "noopener noreferrer";
     }
@@ -73,27 +95,95 @@
     }
   }
 
-  function getInitialViewFromUrl() {
-    const params = new URLSearchParams(window.location.search);
-    const slug = params.get(QUERY_PARAM_FEED);
-    if (!slug || !catalogData) {
-      return LATEST_VIEW_ID;
+  function findRegionMeta(regionSlug) {
+    if (!catalogData || !Array.isArray(catalogData.regions) || !regionSlug) {
+      return null;
     }
-    const exists = catalogData.feeds.some((feed) => feed.slug === slug);
-    return exists ? slug : LATEST_VIEW_ID;
+    return catalogData.regions.find((region) => region.slug === regionSlug) || null;
   }
 
-  function updateBrowserUrl(viewId, replaceState) {
+  function populateRegionSelect() {
+    if (!regionFilterEl || !catalogData) {
+      return;
+    }
+    const regions = Array.isArray(catalogData.regions) ? catalogData.regions : [];
+    regionFilterEl.textContent = "";
+
+    const allOption = createEl("option", "", `All regions (${catalogData.feeds.length})`);
+    allOption.value = ALL_REGIONS_ID;
+    regionFilterEl.appendChild(allOption);
+
+    for (const region of regions) {
+      const opt = createEl("option", "", `${region.name} (${region.feed_count})`);
+      opt.value = region.slug;
+      regionFilterEl.appendChild(opt);
+    }
+
+    regionFilterEl.hidden = regions.length <= 1;
+    regionFilterEl.value = activeRegionSlug;
+  }
+
+  function syncRegionControls() {
+    if (regionFilterEl) {
+      regionFilterEl.value = activeRegionSlug;
+    }
+    if (!opmlRegionLinkEl) {
+      return;
+    }
+    const regionMeta = findRegionMeta(activeRegionSlug);
+    if (!regionMeta) {
+      opmlRegionLinkEl.hidden = true;
+      return;
+    }
+    opmlRegionLinkEl.href = regionMeta.opml_url;
+    opmlRegionLinkEl.textContent = `Download ${regionMeta.name} OPML`;
+    opmlRegionLinkEl.hidden = false;
+  }
+
+  function getInitialStateFromUrl() {
+    const params = new URLSearchParams(window.location.search);
+    const slug = params.get(QUERY_PARAM_FEED);
+    const regionParam = params.get(QUERY_PARAM_REGION) || ALL_REGIONS_ID;
+    if (!catalogData) {
+      return { regionSlug: ALL_REGIONS_ID, viewId: LATEST_VIEW_ID };
+    }
+
+    if (slug) {
+      const feedMeta = catalogData.feeds.find((feed) => feed.slug === slug);
+      if (feedMeta) {
+        return {
+          regionSlug: feedMeta.region_slug || ALL_REGIONS_ID,
+          viewId: feedMeta.slug,
+        };
+      }
+    }
+
+    const regionMeta = findRegionMeta(regionParam);
+    return {
+      regionSlug: regionMeta ? regionMeta.slug : ALL_REGIONS_ID,
+      viewId: LATEST_VIEW_ID,
+    };
+  }
+
+  function updateBrowserUrl(viewId, regionSlug, historyMode) {
     const nextUrl = new URL(window.location.href);
+    if (regionSlug) {
+      nextUrl.searchParams.set(QUERY_PARAM_REGION, regionSlug);
+    } else {
+      nextUrl.searchParams.delete(QUERY_PARAM_REGION);
+    }
+
     if (viewId === LATEST_VIEW_ID) {
       nextUrl.searchParams.delete(QUERY_PARAM_FEED);
     } else {
       nextUrl.searchParams.set(QUERY_PARAM_FEED, viewId);
     }
-    if (replaceState) {
-      window.history.replaceState({ viewId }, "", nextUrl);
+
+    const state = { viewId, regionSlug };
+    if (historyMode === HistoryMode.REPLACE) {
+      window.history.replaceState(state, "", nextUrl);
     } else {
-      window.history.pushState({ viewId }, "", nextUrl);
+      window.history.pushState(state, "", nextUrl);
     }
   }
 
@@ -116,6 +206,9 @@
     }
 
     const query = sidebarFilterEl.value.trim().toLowerCase();
+    const regionMeta = findRegionMeta(activeRegionSlug);
+    const latestLabel = regionMeta ? `Latest in ${regionMeta.name}` : "Latest across Italy";
+
     sidebarListEl.textContent = "";
 
     const latestBtn = createEl(
@@ -123,13 +216,51 @@
       `feed-btn${activeViewId === LATEST_VIEW_ID ? " is-active" : ""}`
     );
     latestBtn.type = "button";
-    latestBtn.appendChild(createEl("span", "feed-btn-label", "Latest across Emilia-Romagna"));
-    latestBtn.addEventListener("click", () => selectView(LATEST_VIEW_ID, false));
+    latestBtn.appendChild(createEl("span", "feed-btn-label", latestLabel));
+    latestBtn.addEventListener("click", () => selectView(LATEST_VIEW_ID, HistoryMode.PUSH));
     sidebarListEl.appendChild(latestBtn);
 
+    const regions = Array.isArray(catalogData.regions) ? catalogData.regions : [];
+    // When viewing all regions without a search query, list regions first to keep the sidebar compact.
+    if (activeRegionSlug === ALL_REGIONS_ID && !query && regions.length > 1) {
+      for (const reg of regions) {
+        const regBtn = createEl("button", "feed-btn");
+        regBtn.type = "button";
+        regBtn.appendChild(createEl("span", "feed-btn-label", reg.name));
+        regBtn.appendChild(createEl("span", "feed-btn-count", `${reg.feed_count}`));
+        regBtn.addEventListener("click", () => {
+          activeRegionSlug = reg.slug;
+          syncRegionControls();
+          selectView(LATEST_VIEW_ID, HistoryMode.PUSH);
+        });
+        sidebarListEl.appendChild(regBtn);
+      }
+      return;
+    }
+
+    const scopedFeeds = activeRegionSlug
+      ? catalogData.feeds.filter((feed) => feed.region_slug === activeRegionSlug)
+      : catalogData.feeds;
+
+    const matching = scopedFeeds.filter((feed) => {
+      if (!query) {
+        return true;
+      }
+      const haystack = `${feed.title} ${feed.province_label || ""} ${feed.region || ""} ${feed.slug}`.toLowerCase();
+      return haystack.includes(query);
+    });
+
+    if (matching.length === 0) {
+      sidebarListEl.appendChild(createEl("p", "sidebar-hint", "No matching feeds."));
+      return;
+    }
+
+    const capped = matching.slice(0, MAX_SEARCH_RESULTS);
     const groups = new Map();
-    for (const feed of catalogData.feeds) {
-      const label = feed.province_label || "Altri";
+    for (const feed of capped) {
+      const label = activeRegionSlug
+        ? feed.province_label || "Altri"
+        : `${feed.region || ""} · ${feed.province_label || "Altri"}`;
       if (!groups.has(label)) {
         groups.set(label, []);
       }
@@ -137,31 +268,19 @@
     }
 
     for (const [groupLabel, feeds] of groups.entries()) {
-      const matching = feeds.filter((feed) => {
-        if (!query) {
-          return true;
-        }
-        const haystack = `${feed.title} ${groupLabel} ${feed.slug}`.toLowerCase();
-        return haystack.includes(query);
-      });
-
-      if (matching.length === 0) {
-        continue;
-      }
-
       const details = createEl("details", "province-group");
-      const containsActive = matching.some((feed) => feed.slug === activeViewId);
-      if (query || containsActive || groups.size <= 3) {
+      const containsActive = feeds.some((feed) => feed.slug === activeViewId);
+      if (query || containsActive || groups.size <= AUTO_OPEN_GROUP_LIMIT) {
         details.open = true;
       }
 
       const summary = createEl("summary");
       summary.appendChild(createEl("span", "", groupLabel));
-      summary.appendChild(createEl("span", "", `${matching.length}`));
+      summary.appendChild(createEl("span", "", `${feeds.length}`));
       details.appendChild(summary);
 
       const listDiv = createEl("div", "province-list");
-      for (const feed of matching) {
+      for (const feed of feeds) {
         const btn = createEl(
           "button",
           `feed-btn${activeViewId === feed.slug ? " is-active" : ""}`
@@ -170,22 +289,38 @@
         btn.appendChild(createEl("span", "feed-btn-label", feed.title));
         const countText = feed.has_preview ? `${feed.item_count}` : "RSS";
         btn.appendChild(createEl("span", "feed-btn-count", countText));
-        btn.addEventListener("click", () => selectView(feed.slug, false));
+        btn.addEventListener("click", () => {
+          if (!activeRegionSlug && feed.region_slug) {
+            activeRegionSlug = feed.region_slug;
+            syncRegionControls();
+          }
+          selectView(feed.slug, HistoryMode.PUSH);
+        });
         listDiv.appendChild(btn);
       }
 
       details.appendChild(listDiv);
       sidebarListEl.appendChild(details);
     }
+
+    if (matching.length > MAX_SEARCH_RESULTS) {
+      sidebarListEl.appendChild(
+        createEl(
+          "p",
+          "sidebar-hint",
+          `Showing first ${MAX_SEARCH_RESULTS} of ${matching.length} matches. Narrow your filter or select a region.`
+        )
+      );
+    }
   }
 
-  function renderItemsList(container, items, showSourcePill) {
+  function renderItemsList(container, items, sourceDisplay) {
     const query = activeItemQuery.trim().toLowerCase();
     const filtered = items.filter((item) => {
       if (!query) {
         return true;
       }
-      const haystack = `${item.title || ""} ${item.description || ""} ${item.feed_title || ""}`.toLowerCase();
+      const haystack = `${item.title || ""} ${item.description || ""} ${item.feed_title || ""} ${item.region || ""}`.toLowerCase();
       return haystack.includes(query);
     });
 
@@ -201,19 +336,30 @@
       const card = createEl("article", "news-card");
 
       const heading = createEl("h3");
-      heading.appendChild(createSafeLink(item.link, item.title, "", true));
+      heading.appendChild(createSafeLink(item.link, item.title, "", LinkTarget.NEW_TAB));
       card.appendChild(heading);
 
       const formattedDate = formatItalianDate(item.pub_date);
-      if (formattedDate || (showSourcePill && item.feed_slug)) {
+      const showPill = sourceDisplay === SourceDisplay.WITH_PILL;
+      if (formattedDate || (showPill && item.feed_slug)) {
         const meta = createEl("div", "news-meta");
         if (formattedDate) {
           meta.appendChild(createEl("span", "", formattedDate));
         }
-        if (showSourcePill && item.feed_slug && item.feed_title) {
-          const pill = createEl("button", "source-pill", item.feed_title);
+        if (showPill && item.feed_slug && item.feed_title) {
+          const pillLabel =
+            item.region && !activeRegionSlug
+              ? `${item.feed_title} (${item.region})`
+              : item.feed_title;
+          const pill = createEl("button", "source-pill", pillLabel);
           pill.type = "button";
-          pill.addEventListener("click", () => selectView(item.feed_slug, false));
+          pill.addEventListener("click", () => {
+            if (item.region_slug) {
+              activeRegionSlug = item.region_slug;
+              syncRegionControls();
+            }
+            selectView(item.feed_slug, HistoryMode.PUSH);
+          });
           meta.appendChild(pill);
         }
         card.appendChild(meta);
@@ -229,12 +375,13 @@
     container.appendChild(listEl);
   }
 
-  function renderLatestView(latestData) {
+  function renderLatestView(latestData, regionMeta) {
     readerEl.textContent = "";
 
+    const headingText = regionMeta ? `Latest in ${regionMeta.name}` : "Latest across Italy";
     const header = createEl("div", "reader-header");
     const titleWrap = createEl("div", "reader-title-wrap");
-    titleWrap.appendChild(createEl("h2", "", "Latest across Emilia-Romagna"));
+    titleWrap.appendChild(createEl("h2", "", headingText));
     const meta = createEl(
       "div",
       "reader-meta",
@@ -254,7 +401,7 @@
       const body = document.getElementById("reader-items");
       if (body) {
         body.textContent = "";
-        renderItemsList(body, latestData.items, true);
+        renderItemsList(body, latestData.items, SourceDisplay.WITH_PILL);
       }
     });
     toolbar.appendChild(itemSearch);
@@ -262,7 +409,7 @@
 
     const itemsWrap = createEl("div");
     itemsWrap.id = "reader-items";
-    renderItemsList(itemsWrap, latestData.items, true);
+    renderItemsList(itemsWrap, latestData.items, SourceDisplay.WITH_PILL);
     readerEl.appendChild(itemsWrap);
   }
 
@@ -282,6 +429,9 @@
         isNative ? "Official RSS" : "Generated RSS"
       )
     );
+    if (feedMeta.region) {
+      metaRow.appendChild(createEl("span", "", feedMeta.region));
+    }
     if (feedMeta.province_label) {
       metaRow.appendChild(createEl("span", "", feedMeta.province_label));
     }
@@ -302,14 +452,14 @@
         copyBtn.textContent = "Copied!";
         setTimeout(() => {
           copyBtn.textContent = "Copy RSS URL";
-        }, 1600);
+        }, CLIPBOARD_RESET_MS);
       } catch {
         window.prompt("Copy this RSS URL:", fullUrl);
       }
     });
     actions.appendChild(copyBtn);
-    actions.appendChild(createSafeLink(feedMeta.rss_url, "Open RSS XML", "btn", true));
-    actions.appendChild(createSafeLink(feedMeta.url, "Visit Portal", "btn", true));
+    actions.appendChild(createSafeLink(feedMeta.rss_url, "Open RSS XML", "btn", LinkTarget.NEW_TAB));
+    actions.appendChild(createSafeLink(feedMeta.url, "Visit Portal", "btn", LinkTarget.NEW_TAB));
     header.appendChild(actions);
     readerEl.appendChild(header);
 
@@ -333,7 +483,7 @@
       const body = document.getElementById("reader-items");
       if (body) {
         body.textContent = "";
-        renderItemsList(body, items, false);
+        renderItemsList(body, items, SourceDisplay.NO_PILL);
       }
     });
     toolbar.appendChild(itemSearch);
@@ -341,14 +491,14 @@
 
     const itemsWrap = createEl("div");
     itemsWrap.id = "reader-items";
-    renderItemsList(itemsWrap, items, false);
+    renderItemsList(itemsWrap, items, SourceDisplay.NO_PILL);
     readerEl.appendChild(itemsWrap);
   }
 
-  async function selectView(viewId, replaceUrlState) {
+  async function selectView(viewId, historyMode) {
     activeViewId = viewId;
     activeItemQuery = "";
-    updateBrowserUrl(viewId, replaceUrlState);
+    updateBrowserUrl(viewId, activeRegionSlug, historyMode);
     renderSidebar();
 
     readerEl.textContent = "";
@@ -356,14 +506,19 @@
 
     try {
       if (viewId === LATEST_VIEW_ID) {
-        const latestData = await fetchJsonCached(LATEST_URL);
-        renderLatestView(latestData);
+        const regionMeta = findRegionMeta(activeRegionSlug);
+        const latestUrl = regionMeta
+          ? `${LATEST_REGION_PREFIX}${encodeURIComponent(regionMeta.slug)}${JSON_SUFFIX}`
+          : LATEST_URL;
+        const latestData = await fetchJsonCached(latestUrl);
+        renderLatestView(latestData, regionMeta);
         return;
       }
 
       const feedMeta = catalogData.feeds.find((feed) => feed.slug === viewId);
       if (!feedMeta) {
-        renderLatestView(await fetchJsonCached(LATEST_URL));
+        const latestData = await fetchJsonCached(LATEST_URL);
+        renderLatestView(latestData, null);
         return;
       }
 
@@ -389,15 +544,33 @@
       catalogData = await fetchJsonCached(CATALOG_URL);
       const total = catalogData.feeds.length;
       const previews = catalogData.feeds.filter((feed) => feed.has_preview).length;
-      summaryEl.textContent = `${total} feeds active (${previews} browsable inline) · Updated ${catalogData.generated_at_utc}`;
+      const regionCount = Array.isArray(catalogData.regions) ? catalogData.regions.length : 1;
+      const regionPart = regionCount > 1 ? ` across ${regionCount} regions` : "";
+      summaryEl.textContent = `${total} feeds active${regionPart} (${previews} browsable inline) · Updated ${catalogData.generated_at_utc}`;
+
+      const initialState = getInitialStateFromUrl();
+      activeRegionSlug = initialState.regionSlug;
+      populateRegionSelect();
+      syncRegionControls();
+
+      if (regionFilterEl) {
+        regionFilterEl.addEventListener("change", () => {
+          activeRegionSlug = regionFilterEl.value;
+          sidebarFilterEl.value = "";
+          syncRegionControls();
+          selectView(LATEST_VIEW_ID, HistoryMode.PUSH);
+        });
+      }
 
       sidebarFilterEl.addEventListener("input", renderSidebar);
       window.addEventListener("popstate", () => {
-        selectView(getInitialViewFromUrl(), true);
+        const popped = getInitialStateFromUrl();
+        activeRegionSlug = popped.regionSlug;
+        syncRegionControls();
+        selectView(popped.viewId, HistoryMode.REPLACE);
       });
 
-      const initialView = getInitialViewFromUrl();
-      await selectView(initialView, true);
+      await selectView(initialState.viewId, HistoryMode.REPLACE);
     } catch (err) {
       summaryEl.textContent = "Failed to load feed catalog.";
       readerEl.textContent = "";

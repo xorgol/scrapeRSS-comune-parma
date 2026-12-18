@@ -12,6 +12,7 @@ from pathlib import Path
 import re
 import shutil
 import sys
+import unicodedata
 from urllib.parse import urlparse
 import xml.etree.ElementTree as ET
 
@@ -22,6 +23,7 @@ from plone_rss import (
     DEFAULT_API_PREFIX_ORDER,
     DEFAULT_MAX_ITEMS,
     DEFAULT_PORTAL_TYPES,
+    DEFAULT_REGION,
     FEED_LANGUAGE,
     FeedConfig,
     NormalizedItem,
@@ -42,7 +44,7 @@ class FailurePolicy(str, Enum):
 
 DEFAULT_CONFIG_PATH = Path("feeds.json")
 DEFAULT_OUTPUT_DIR = Path("_site")
-DEFAULT_WORKERS = 20
+DEFAULT_WORKERS = 40
 DEFAULT_SITE_TITLE = "Italian Local Government RSS Feeds"
 DEFAULT_SITE_DESCRIPTION = (
     "RSS 2.0 feeds automatically generated from municipal and regional portals."
@@ -53,6 +55,8 @@ KEY_SITE_DESCRIPTION = "site_description"
 KEY_FEEDS = "feeds"
 KEY_SLUG = "slug"
 KEY_TITLE = "title"
+KEY_REGION = "region"
+KEY_REGION_SLUG = "region_slug"
 KEY_PROVINCE = "province"
 KEY_URL = "url"
 KEY_LANGUAGE = "language"
@@ -69,17 +73,22 @@ KEY_ITEMS_JSON = "items"
 SLUG_PATTERN = re.compile(r"^[a-zA-Z0-9_-]+$")
 NON_ALNUM_PATTERN = re.compile(r"[^a-z0-9]+")
 RSS_EXTENSION = ".rss"
+OPML_EXTENSION = ".opml"
 JSON_EXTENSION = ".json"
 INDEX_FILENAME = "index.html"
 OPML_FILENAME = "feeds.opml"
+OPML_DIR = "opml"
 VIEWER_DATA_DIR = "viewer-data"
 CATALOG_FILENAME = "catalog.json"
 LATEST_FILENAME = "latest.json"
+LATEST_REGION_PREFIX = "latest-"
 VIEWER_CSS_FILENAME = "viewer.css"
 VIEWER_JS_FILENAME = "viewer.js"
 WEB_ASSETS_DIR = Path(__file__).resolve().parent / "web"
 
-LATEST_ITEM_LIMIT = 80
+LATEST_ITEM_LIMIT = 120
+REGION_LATEST_ITEM_LIMIT = 60
+MAX_HEAD_DISCOVERY_LINKS = 40
 NATIVE_PREVIEW_TIMEOUT_SECONDS = 8
 OPML_VERSION = "2.0"
 OPML_TYPE_RSS = "rss"
@@ -100,20 +109,125 @@ EMPTY_STRING = ""
 HTTP_SCHEMES = ("http://", "https://")
 DEFAULT_GROUP_KEY = "Altri"
 PROVINCE_PREFIX = "Provincia di "
+GROUP_REGIONE = "Regione"
+GROUP_PROVINCE = "Province"
+GROUP_UNIVERSITA = "Università"
+FEATURED_HEAD_SLUGS = frozenset({"comune", "comune-eventi", "regione", "reggio", "solignano"})
 
 PROVINCE_LABELS = {
-    "Regione": "Regione Emilia-Romagna",
-    "Province": "Province e Città Metropolitana",
-    "Università": "Università e Diritto allo Studio",
+    GROUP_PROVINCE: "Province e Città Metropolitane",
+    GROUP_UNIVERSITA: "Università e Diritto allo Studio",
+    "AG": "Provincia di Agrigento (AG)",
+    "AL": "Provincia di Alessandria (AL)",
+    "AN": "Provincia di Ancona (AN)",
+    "AO": "Valle d'Aosta (AO)",
+    "AP": "Provincia di Ascoli Piceno (AP)",
+    "AQ": "Provincia dell'Aquila (AQ)",
+    "AR": "Provincia di Arezzo (AR)",
+    "AT": "Provincia di Asti (AT)",
+    "AV": "Provincia di Avellino (AV)",
+    "BA": "Città Metropolitana di Bari (BA)",
+    "BG": "Provincia di Bergamo (BG)",
+    "BI": "Provincia di Biella (BI)",
+    "BL": "Provincia di Belluno (BL)",
+    "BN": "Provincia di Benevento (BN)",
     "BO": "Provincia di Bologna (BO)",
+    "BR": "Provincia di Brindisi (BR)",
+    "BS": "Provincia di Brescia (BS)",
+    "BT": "Provincia di Barletta-Andria-Trani (BT)",
+    "BZ": "Provincia Autonoma di Bolzano (BZ)",
+    "CA": "Città Metropolitana di Cagliari (CA)",
+    "CB": "Provincia di Campobasso (CB)",
+    "CE": "Provincia di Caserta (CE)",
+    "CH": "Provincia di Chieti (CH)",
+    "CI": "Carbonia-Iglesias (CI)",
+    "CL": "Provincia di Caltanissetta (CL)",
+    "CN": "Provincia di Cuneo (CN)",
+    "CO": "Provincia di Como (CO)",
+    "CR": "Provincia di Cremona (CR)",
+    "CS": "Provincia di Cosenza (CS)",
+    "CT": "Città Metropolitana di Catania (CT)",
+    "CZ": "Provincia di Catanzaro (CZ)",
+    "EN": "Provincia di Enna (EN)",
     "FC": "Provincia di Forlì-Cesena (FC)",
     "FE": "Provincia di Ferrara (FE)",
+    "FG": "Provincia di Foggia (FG)",
+    "FI": "Città Metropolitana di Firenze (FI)",
+    "FM": "Provincia di Fermo (FM)",
+    "FR": "Provincia di Frosinone (FR)",
+    "GE": "Città Metropolitana di Genova (GE)",
+    "GO": "Provincia di Gorizia (GO)",
+    "GR": "Provincia di Grosseto (GR)",
+    "IM": "Provincia di Imperia (IM)",
+    "IS": "Provincia di Isernia (IS)",
+    "KR": "Provincia di Crotone (KR)",
+    "LC": "Provincia di Lecco (LC)",
+    "LE": "Provincia di Lecce (LE)",
+    "LI": "Provincia di Livorno (LI)",
+    "LO": "Provincia di Lodi (LO)",
+    "LT": "Provincia di Latina (LT)",
+    "LU": "Provincia di Lucca (LU)",
+    "MB": "Provincia di Monza e della Brianza (MB)",
+    "MC": "Provincia di Macerata (MC)",
+    "ME": "Città Metropolitana di Messina (ME)",
+    "MI": "Città Metropolitana di Milano (MI)",
+    "MN": "Provincia di Mantova (MN)",
     "MO": "Provincia di Modena (MO)",
+    "MS": "Provincia di Massa-Carrara (MS)",
+    "MT": "Provincia di Matera (MT)",
+    "NA": "Città Metropolitana di Napoli (NA)",
+    "NO": "Provincia di Novara (NO)",
+    "NU": "Provincia di Nuoro (NU)",
+    "OG": "Provincia dell'Ogliastra (OG)",
+    "OR": "Provincia di Oristano (OR)",
+    "OT": "Olbia-Tempio (OT)",
+    "PA": "Città Metropolitana di Palermo (PA)",
     "PC": "Provincia di Piacenza (PC)",
+    "PD": "Provincia di Padova (PD)",
+    "PE": "Provincia di Pescara (PE)",
+    "PG": "Provincia di Perugia (PG)",
+    "PI": "Provincia di Pisa (PI)",
+    "PN": "Provincia di Pordenone (PN)",
+    "PO": "Provincia di Prato (PO)",
     "PR": "Provincia di Parma (PR)",
+    "PT": "Provincia di Pistoia (PT)",
+    "PU": "Provincia di Pesaro e Urbino (PU)",
+    "PV": "Provincia di Pavia (PV)",
+    "PZ": "Provincia di Potenza (PZ)",
     "RA": "Provincia di Ravenna (RA)",
+    "RC": "Città Metropolitana di Reggio Calabria (RC)",
     "RE": "Provincia di Reggio Emilia (RE)",
+    "RG": "Provincia di Ragusa (RG)",
+    "RI": "Provincia di Rieti (RI)",
+    "RM": "Città Metropolitana di Roma Capitale (RM)",
     "RN": "Provincia di Rimini (RN)",
+    "RO": "Provincia di Rovigo (RO)",
+    "SA": "Provincia di Salerno (SA)",
+    "SI": "Provincia di Siena (SI)",
+    "SO": "Provincia di Sondrio (SO)",
+    "SP": "Provincia della Spezia (SP)",
+    "SR": "Provincia di Siracusa (SR)",
+    "SS": "Provincia di Sassari (SS)",
+    "SU": "Provincia del Sud Sardegna (SU)",
+    "SV": "Provincia di Savona (SV)",
+    "TA": "Provincia di Taranto (TA)",
+    "TE": "Provincia di Teramo (TE)",
+    "TN": "Provincia Autonoma di Trento (TN)",
+    "TO": "Città Metropolitana di Torino (TO)",
+    "TP": "Provincia di Trapani (TP)",
+    "TR": "Provincia di Terni (TR)",
+    "TS": "Provincia di Trieste (TS)",
+    "TV": "Provincia di Treviso (TV)",
+    "UD": "Provincia di Udine (UD)",
+    "VA": "Provincia di Varese (VA)",
+    "VB": "Provincia del Verbano-Cusio-Ossola (VB)",
+    "VC": "Provincia di Vercelli (VC)",
+    "VE": "Città Metropolitana di Venezia (VE)",
+    "VI": "Provincia di Vicenza (VI)",
+    "VR": "Provincia di Verona (VR)",
+    "VS": "Medio Campidano (VS)",
+    "VT": "Provincia di Viterbo (VT)",
+    "VV": "Provincia di Vibo Valentia (VV)",
 }
 
 
@@ -226,12 +340,14 @@ def parse_feed_entry(raw_entry: object, seen_slugs: set[str]) -> FeedConfig:
     wp_endpoint = str(raw_wp_endpoint).strip() if raw_wp_endpoint else None
     language = str(raw_entry.get(KEY_LANGUAGE, FEED_LANGUAGE)).strip() or FEED_LANGUAGE
     province = str(raw_entry.get(KEY_PROVINCE, EMPTY_STRING)).strip()
+    region = str(raw_entry.get(KEY_REGION, DEFAULT_REGION)).strip() or DEFAULT_REGION
 
     return FeedConfig(
         default_url=url,
         default_feed_title=title,
         slug=slug,
         province=province,
+        region=region,
         language=language,
         portal_types=portal_types,
         api_prefix_order=parse_api_prefixes(raw_entry.get(KEY_API_PREFIXES), slug),
@@ -451,10 +567,24 @@ def build_single_feed(
     )
 
 
-def format_group_label(province_code: str) -> str:
-    """Map a province code to a human-readable heading."""
+def to_region_slug(region_name: str) -> str:
+    """Convert a human-readable region name into a lowercase ASCII URL slug."""
+    normalized = (
+        unicodedata.normalize("NFKD", region_name.strip())
+        .encode("ascii", "ignore")
+        .decode("ascii")
+    )
+    cleaned = NON_ALNUM_PATTERN.sub(HYPHEN, normalized.lower()).strip(HYPHEN)
+    return cleaned or "italia"
+
+
+def format_group_label(province_code: str, region: str = EMPTY_STRING) -> str:
+    """Map a province or institutional code to a human-readable heading."""
     if not province_code:
         return DEFAULT_GROUP_KEY
+
+    if province_code == GROUP_REGIONE:
+        return f"{GROUP_REGIONE} {region}".strip()
 
     if province_code in PROVINCE_LABELS:
         return PROVINCE_LABELS[province_code]
@@ -465,29 +595,50 @@ def format_group_label(province_code: str) -> str:
     return province_code
 
 
-def group_feeds_by_province(feeds: tuple[FeedConfig, ...]) -> list[tuple[str, list[FeedConfig]]]:
-    """Group feeds by province while keeping Regione first and sorting alphabetically."""
+def group_feeds_by_province(
+    feeds: tuple[FeedConfig, ...],
+    region_name: str = EMPTY_STRING,
+) -> list[tuple[str, list[FeedConfig]]]:
+    """Group feeds by province while keeping Regione/Province/Univ first."""
     grouped: dict[str, list[FeedConfig]] = defaultdict(list)
     for feed in feeds:
         grouped[feed.province or DEFAULT_GROUP_KEY].append(feed)
 
     def sort_key(code: str) -> tuple[int, str]:
-        if code == "Regione":
+        if code == GROUP_REGIONE:
             return (0, code)
-        if code == "Province":
+        if code == GROUP_PROVINCE:
             return (1, code)
-        if code == "Università":
+        if code == GROUP_UNIVERSITA:
             return (2, code)
         if code == DEFAULT_GROUP_KEY:
             return (4, code)
-        return (3, format_group_label(code))
+        return (3, format_group_label(code, region_name))
 
     ordered_groups: list[tuple[str, list[FeedConfig]]] = []
     for code in sorted(grouped.keys(), key=sort_key):
         items = sorted(grouped[code], key=lambda f: f.default_feed_title.lower())
-        ordered_groups.append((format_group_label(code), items))
+        ordered_groups.append((format_group_label(code, region_name), items))
 
     return ordered_groups
+
+
+def group_feeds_by_region(
+    feeds: tuple[FeedConfig, ...],
+) -> list[tuple[str, str, list[tuple[str, list[FeedConfig]]]]]:
+    """Group feeds alphabetically by region, then by province within each region."""
+    by_region: dict[str, list[FeedConfig]] = defaultdict(list)
+    for feed in feeds:
+        by_region[feed.region or DEFAULT_REGION].append(feed)
+
+    ordered_regions: list[tuple[str, str, list[tuple[str, list[FeedConfig]]]]] = []
+    for region_name in sorted(by_region.keys(), key=str.lower):
+        reg_feeds = tuple(by_region[region_name])
+        reg_slug = to_region_slug(region_name)
+        province_groups = group_feeds_by_province(reg_feeds, region_name=region_name)
+        ordered_regions.append((region_name, reg_slug, province_groups))
+
+    return ordered_regions
 
 
 def resolve_feed_href(feed: FeedConfig, base_url: str | None) -> str:
@@ -502,6 +653,23 @@ def resolve_feed_href(feed: FeedConfig, base_url: str | None) -> str:
     return f"./{feed.slug}{RSS_EXTENSION}"
 
 
+def select_head_discovery_feeds(included_feeds: tuple[FeedConfig, ...]) -> list[FeedConfig]:
+    """Pick top regional and featured feeds for <link rel=alternate> discovery."""
+    selected: list[FeedConfig] = []
+    seen_slugs: set[str] = set()
+
+    for feed in included_feeds:
+        if feed.slug in FEATURED_HEAD_SLUGS or feed.province == GROUP_REGIONE:
+            if feed.slug in seen_slugs:
+                continue
+            seen_slugs.add(feed.slug)
+            selected.append(feed)
+            if len(selected) >= MAX_HEAD_DISCOVERY_LINKS:
+                return selected
+
+    return selected
+
+
 def render_index_html(
     spec: SiteSpec,
     included_feeds: tuple[FeedConfig, ...],
@@ -512,21 +680,21 @@ def render_index_html(
     escaped_desc = html.escape(spec.site_description)
 
     discovery_links: list[str] = []
-    noscript_items: list[str] = []
+    for feed in select_head_discovery_feeds(included_feeds):
+        href = resolve_feed_href(feed, base_url=None)
+        discovery_links.append(
+            f'  <link rel="alternate" type="application/rss+xml" '
+            f'title="{html.escape(feed.default_feed_title)}" href="{html.escape(href)}">'
+        )
 
-    for group_label, group_items in group_feeds_by_province(included_feeds):
-        for feed in group_items:
-            href = resolve_feed_href(feed, base_url=None)
-            escaped_feed_title = html.escape(feed.default_feed_title)
-            escaped_href = html.escape(href)
-            discovery_links.append(
-                f'  <link rel="alternate" type="application/rss+xml" '
-                f'title="{escaped_feed_title}" href="{escaped_href}">'
-            )
-            noscript_items.append(
-                f'      <li>[{html.escape(group_label)}] '
-                f'<a href="{escaped_href}">{escaped_feed_title}</a></li>'
-            )
+    noscript_items: list[str] = []
+    for region_name, region_slug, province_groups in group_feeds_by_region(included_feeds):
+        reg_count = sum(len(items) for _, items in province_groups)
+        opml_href = f"./{OPML_DIR}/{region_slug}{OPML_EXTENSION}"
+        noscript_items.append(
+            f'      <li><a href="{html.escape(opml_href)}">{html.escape(region_name)} OPML</a> '
+            f'({reg_count} feeds)</li>'
+        )
 
     discovery_block = "\n".join(discovery_links)
     noscript_block = "\n".join(noscript_items)
@@ -550,14 +718,16 @@ def render_index_html(
         <p id="catalog-summary" class="topbar-sub">Loading catalog...</p>
       </div>
       <div class="topbar-actions">
-        <a class="btn btn-primary" href="./{OPML_FILENAME}">Download all ({OPML_FILENAME})</a>
+        <a id="opml-region-link" class="btn" href="./{OPML_FILENAME}" hidden></a>
+        <a id="opml-all-link" class="btn btn-primary" href="./{OPML_FILENAME}">Download all ({OPML_FILENAME})</a>
       </div>
     </div>
   </header>
 
   <div class="app-layout">
     <aside class="sidebar" aria-label="Municipalities and feeds">
-      <input id="feed-filter" class="search-input" type="search" placeholder="Filter by municipality or province..." aria-label="Filter feeds">
+      <select id="region-filter" class="region-select" aria-label="Filter by region"></select>
+      <input id="feed-filter" class="search-input" type="search" placeholder="Filter by municipality, province, or region..." aria-label="Filter feeds">
       <div id="sidebar-feeds" class="sidebar-scroll"></div>
     </aside>
 
@@ -568,8 +738,9 @@ def render_index_html(
 
   <noscript>
     <div style="max-width: 54rem; margin: 1.5rem auto; padding: 0 1.25rem;">
-      <p>JavaScript is disabled. Direct RSS links (updated {html.escape(generated_at_utc)}):</p>
+      <p>JavaScript is disabled. Subscribe via OPML bundles (updated {html.escape(generated_at_utc)}):</p>
       <ul>
+        <li><a href="./{OPML_FILENAME}">All regions ({OPML_FILENAME})</a></li>
 {noscript_block}
       </ul>
     </div>
@@ -579,20 +750,15 @@ def render_index_html(
 """
 
 
-def render_opml(
-    spec: SiteSpec,
-    included_feeds: tuple[FeedConfig, ...],
+def populate_province_outlines(
+    parent_el: ET.Element,
+    province_groups: list[tuple[str, list[FeedConfig]]],
     base_url: str | None,
-) -> str:
-    """Serialize all feeds grouped by province into an OPML 2.0 bundle."""
-    opml = ET.Element("opml", {"version": OPML_VERSION})
-    head = ET.SubElement(opml, "head")
-    ET.SubElement(head, "title").text = spec.site_title
-    body = ET.SubElement(opml, "body")
-
-    for group_label, group_items in group_feeds_by_province(included_feeds):
+) -> None:
+    """Append province/category <outline> folders and RSS outlines under parent_el."""
+    for group_label, group_items in province_groups:
         folder = ET.SubElement(
-            body,
+            parent_el,
             "outline",
             {"text": group_label, "title": group_label},
         )
@@ -610,6 +776,47 @@ def render_opml(
                 },
             )
 
+
+def render_opml(
+    spec: SiteSpec,
+    included_feeds: tuple[FeedConfig, ...],
+    base_url: str | None,
+) -> str:
+    """Serialize all feeds grouped by region and province into an OPML 2.0 bundle."""
+    opml = ET.Element("opml", {"version": OPML_VERSION})
+    head = ET.SubElement(opml, "head")
+    ET.SubElement(head, "title").text = spec.site_title
+    body = ET.SubElement(opml, "body")
+
+    region_groups = group_feeds_by_region(included_feeds)
+    if len(region_groups) == 1:
+        _, _, province_groups = region_groups[0]
+        populate_province_outlines(body, province_groups, base_url)
+    else:
+        for region_name, _, province_groups in region_groups:
+            reg_folder = ET.SubElement(
+                body,
+                "outline",
+                {"text": region_name, "title": region_name},
+            )
+            populate_province_outlines(reg_folder, province_groups, base_url)
+
+    ET.indent(opml, space="  ")
+    return XML_DECLARATION + ET.tostring(opml, encoding="unicode") + "\n"
+
+
+def render_region_opml(
+    region_name: str,
+    province_groups: list[tuple[str, list[FeedConfig]]],
+    base_url: str | None,
+) -> str:
+    """Serialize one region's feeds grouped by province into its own OPML 2.0 file."""
+    opml = ET.Element("opml", {"version": OPML_VERSION})
+    head = ET.SubElement(opml, "head")
+    ET.SubElement(head, "title").text = f"{region_name} Local Government RSS Feeds"
+    body = ET.SubElement(opml, "body")
+
+    populate_province_outlines(body, province_groups, base_url)
     ET.indent(opml, space="  ")
     return XML_DECLARATION + ET.tostring(opml, encoding="unicode") + "\n"
 
@@ -686,32 +893,54 @@ def write_viewer_bundle(
     viewer_data_dir: Path,
     generated_at_utc: str,
 ) -> None:
-    """Write catalog.json, latest.json, and copy static viewer CSS/JS into output_dir."""
+    """Write catalog.json, national/regional latest.json, and static viewer assets."""
     outcome_by_slug = {outcome.feed.slug: outcome for outcome in included_outcomes}
     included_feeds = tuple(outcome.feed for outcome in included_outcomes)
+    region_groups = group_feeds_by_region(included_feeds)
 
+    catalog_regions: list[dict[str, object]] = []
     catalog_feeds: list[dict[str, object]] = []
-    for group_label, group_items in group_feeds_by_province(included_feeds):
-        for feed in group_items:
-            outcome = outcome_by_slug[feed.slug]
-            catalog_feeds.append(
-                {
-                    KEY_SLUG: feed.slug,
-                    KEY_TITLE: feed.default_feed_title,
-                    KEY_PROVINCE: feed.province,
-                    "province_label": group_label,
-                    KEY_URL: feed.default_url,
-                    "rss_url": resolve_feed_href(feed, base_url=None),
-                    KEY_MODE: feed.mode.value,
-                    "item_count": len(outcome.items),
-                    "has_preview": outcome.has_preview,
-                }
-            )
+
+    for region_name, region_slug, province_groups in region_groups:
+        reg_feed_count = 0
+        reg_preview_count = 0
+        for group_label, group_items in province_groups:
+            for feed in group_items:
+                outcome = outcome_by_slug[feed.slug]
+                reg_feed_count += 1
+                if outcome.has_preview:
+                    reg_preview_count += 1
+                catalog_feeds.append(
+                    {
+                        KEY_SLUG: feed.slug,
+                        KEY_TITLE: feed.default_feed_title,
+                        KEY_REGION: region_name,
+                        KEY_REGION_SLUG: region_slug,
+                        KEY_PROVINCE: feed.province,
+                        "province_label": group_label,
+                        KEY_URL: feed.default_url,
+                        "rss_url": resolve_feed_href(feed, base_url=None),
+                        KEY_MODE: feed.mode.value,
+                        "item_count": len(outcome.items),
+                        "has_preview": outcome.has_preview,
+                    }
+                )
+
+        catalog_regions.append(
+            {
+                "name": region_name,
+                KEY_SLUG: region_slug,
+                "feed_count": reg_feed_count,
+                "preview_count": reg_preview_count,
+                "opml_url": f"./{OPML_DIR}/{region_slug}{OPML_EXTENSION}",
+            }
+        )
 
     catalog_payload = {
         KEY_SITE_TITLE: spec.site_title,
         KEY_SITE_DESCRIPTION: spec.site_description,
         "generated_at_utc": generated_at_utc,
+        "regions": catalog_regions,
         KEY_FEEDS: catalog_feeds,
     }
     (viewer_data_dir / CATALOG_FILENAME).write_text(
@@ -720,16 +949,24 @@ def write_viewer_bundle(
     )
 
     dated_entries: list[tuple[datetime, dict[str, object]]] = []
+    entries_by_region: dict[str, list[tuple[datetime, dict[str, object]]]] = defaultdict(list)
+
     for outcome in included_outcomes:
         feed = outcome.feed
+        region_name = feed.region or DEFAULT_REGION
+        region_slug = to_region_slug(region_name)
         for item in outcome.items:
             if item.pub_date is None:
                 continue
             entry = serialize_item_dict(item)
             entry["feed_slug"] = feed.slug
             entry["feed_title"] = feed.default_feed_title
+            entry[KEY_REGION] = region_name
+            entry[KEY_REGION_SLUG] = region_slug
             entry[KEY_PROVINCE] = feed.province
-            dated_entries.append((item.pub_date, entry))
+            pair = (item.pub_date, entry)
+            dated_entries.append(pair)
+            entries_by_region[region_slug].append(pair)
 
     dated_entries.sort(key=lambda pair: pair[0], reverse=True)
     latest_payload = {
@@ -740,6 +977,18 @@ def write_viewer_bundle(
         json.dumps(latest_payload, ensure_ascii=False),
         encoding=OUTPUT_ENCODING,
     )
+
+    for _, region_slug, _ in region_groups:
+        reg_entries = entries_by_region.get(region_slug, [])
+        reg_entries.sort(key=lambda pair: pair[0], reverse=True)
+        reg_payload = {
+            "generated_at_utc": generated_at_utc,
+            KEY_ITEMS_JSON: [entry for _, entry in reg_entries[:REGION_LATEST_ITEM_LIMIT]],
+        }
+        (viewer_data_dir / f"{LATEST_REGION_PREFIX}{region_slug}{JSON_EXTENSION}").write_text(
+            json.dumps(reg_payload, ensure_ascii=False),
+            encoding=OUTPUT_ENCODING,
+        )
 
     for asset_name in (VIEWER_CSS_FILENAME, VIEWER_JS_FILENAME):
         shutil.copy2(WEB_ASSETS_DIR / asset_name, output_dir / asset_name)
@@ -814,6 +1063,13 @@ def build_site(
         render_opml(spec, included_feeds, fallback_base_url),
         encoding=OUTPUT_ENCODING,
     )
+    opml_dir = output_dir / OPML_DIR
+    opml_dir.mkdir(parents=True, exist_ok=True)
+    for region_name, region_slug, province_groups in group_feeds_by_region(included_feeds):
+        (opml_dir / f"{region_slug}{OPML_EXTENSION}").write_text(
+            render_region_opml(region_name, province_groups, fallback_base_url),
+            encoding=OUTPUT_ENCODING,
+        )
     preview_count = sum(1 for outcome in included_outcomes if outcome.has_preview)
     print(
         f"Built {len(included_feeds)}/{len(spec.feeds)} feeds "

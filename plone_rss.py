@@ -42,6 +42,7 @@ class NonRetryableHttpError(RuntimeError):
 
 FEED_TITLE_PREFIX = "Novità"
 FEED_LANGUAGE = "it"
+DEFAULT_REGION = "Emilia-Romagna"
 OUTPUT_ENCODING = "utf-8"
 HTML_PARSER = "html.parser"
 
@@ -208,6 +209,7 @@ class FeedConfig:
     default_feed_title: str
     slug: str = EMPTY_STRING
     province: str = EMPTY_STRING
+    region: str = DEFAULT_REGION
     language: str = FEED_LANGUAGE
     portal_types: tuple[str, ...] = DEFAULT_PORTAL_TYPES
     api_prefix_order: tuple[ApiPrefix, ...] = DEFAULT_API_PREFIX_ORDER

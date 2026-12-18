@@ -5,6 +5,7 @@ from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 import csv
 from dataclasses import dataclass
+from enum import Enum
 import io
 import json
 from pathlib import Path
@@ -49,15 +50,51 @@ INDICEPA_AMMINISTRAZIONI_URL = (
     "resource/3ed63523-ff9c-41f6-a6fe-980f3d9e501f/download/amministrazioni.txt"
 )
 ISTAT_COMUNI_CATEGORY = "Comuni e loro Consorzi e Associazioni"
+ISTAT_REGIONE_CATEGORY = "Regioni, Province Autonome e loro Consorzi e Associazioni"
+ISTAT_PROVINCE_CATEGORY = "Province e loro Consorzi e Associazioni"
+ISTAT_CITTA_METROPOLITANE_CATEGORY = "Citta' Metropolitane"
+ISTAT_UNIVERSITA_CATEGORY = "Universita' e Istituti di Istruzione Universitaria Pubblici"
+ISTAT_DSU_CATEGORY = "Agenzie, Enti e Consorzi Pubblici per il Diritto allo Studio Universitario"
+
 COMUNE_NAME_PREFIX = "comune di "
+REGIONE_NAME_PREFIXES = (
+    "regione ",
+    "provincia autonoma ",
+    "consiglio regionale ",
+    "assemblea legislativa",
+    "assemblea regionale",
+)
+PROVINCE_NAME_PREFIXES = ("provincia ", "libero consorzio ")
+
+GROUP_REGIONE = "Regione"
+GROUP_PROVINCE = "Province"
+GROUP_UNIVERSITA = "Università"
+INSTITUTIONAL_GROUPS = frozenset({GROUP_REGIONE, GROUP_PROVINCE, GROUP_UNIVERSITA})
+
+
+class EntityScope(str, Enum):
+    """Which administrative entity tiers to discover in each region."""
+
+    FULL_REGION = "full_region"
+    COMUNI_ONLY = "comuni_only"
+
 
 DEFAULT_REGION = "Emilia-Romagna"
 DEFAULT_OUTPUT_PATH = Path("feeds.json")
-DEFAULT_WORKERS = 24
+DEFAULT_WORKERS = 32
 DISCOVERY_TIMEOUT_SECONDS = 8
+INDICEPA_TIMEOUT_SECONDS = 30
 MIN_HTML_CARD_COUNT = 2
 SAMPLE_BATCH_SIZE = 2
 JSON_INDENT = 2
+MAX_SLUG_LENGTH = 64
+DUPLICATE_SLUG_START = 2
+REGION_SEPARATOR = ","
+MULTI_REGION_SITE_TITLE = "Italian Local Government RSS Feeds"
+MULTI_REGION_SITE_DESCRIPTION = (
+    "RSS 2.0 feeds for Italian Regions, Provinces, Universities, and Municipalities "
+    "— built via GitHub Actions and GitHub Pages."
+)
 
 USER_AGENT = "pyRSS-RegionDiscovery/2.0"
 HEADER_USER_AGENT = "User-Agent"
@@ -122,16 +159,17 @@ EMPTY_STRING = ""
 
 @dataclass(frozen=True)
 class MunicipalityRow:
-    """One municipality entry filtered from the IndicePA dataset."""
+    """One public entity entry filtered from the IndicePA dataset."""
 
     name: str
     province: str
     website: str
+    region: str = DEFAULT_REGION
 
 
 @dataclass(frozen=True)
 class DiscoveryOutcome:
-    """Outcome of probing a single municipality portal."""
+    """Outcome of probing a single municipality or institution portal."""
 
     municipality: MunicipalityRow
     status: str
@@ -139,49 +177,104 @@ class DiscoveryOutcome:
     detail: str = EMPTY_STRING
 
 
-def fetch_indicepa_municipalities(region: str, province_filter: str | None) -> list[MunicipalityRow]:
-    """Download IndicePA amministrazioni.txt and filter municipalities in the target region."""
+def classify_entity_group(
+    category: str,
+    name: str,
+    province_code: str,
+    scope: EntityScope,
+) -> str | None:
+    """Map an IndicePA row to its feed group code, or None to exclude."""
+    lower_name = name.lower()
+    if category == ISTAT_COMUNI_CATEGORY:
+        return province_code if lower_name.startswith(COMUNE_NAME_PREFIX) else None
+
+    if scope != EntityScope.FULL_REGION:
+        return None
+
+    if category == ISTAT_REGIONE_CATEGORY:
+        return GROUP_REGIONE if lower_name.startswith(REGIONE_NAME_PREFIXES) else None
+
+    if category == ISTAT_CITTA_METROPOLITANE_CATEGORY:
+        return GROUP_PROVINCE
+
+    if category == ISTAT_PROVINCE_CATEGORY:
+        return GROUP_PROVINCE if lower_name.startswith(PROVINCE_NAME_PREFIXES) else None
+
+    if category in (ISTAT_UNIVERSITA_CATEGORY, ISTAT_DSU_CATEGORY):
+        return GROUP_UNIVERSITA
+
+    return None
+
+
+def fetch_indicepa_entities(
+    regions: tuple[str, ...],
+    province_filter: str | None,
+    scope: EntityScope,
+) -> list[MunicipalityRow]:
+    """Download IndicePA amministrazioni.txt and filter target entities by region."""
     response = requests.get(
         INDICEPA_AMMINISTRAZIONI_URL,
         headers={HEADER_USER_AGENT: USER_AGENT},
-        timeout=30,
+        timeout=INDICEPA_TIMEOUT_SECONDS,
     )
     response.raise_for_status()
     raw_text = response.content.decode("utf-8-sig", errors="replace")
 
     reader = csv.DictReader(io.StringIO(raw_text), delimiter="\t")
-    target_region = region.strip().lower()
+    target_regions = {region.strip().lower() for region in regions if region.strip()}
     target_province = province_filter.strip().upper() if province_filter else None
 
     rows: list[MunicipalityRow] = []
     for row in reader:
-        if (row.get(COL_REGION) or EMPTY_STRING).strip().lower() != target_region:
-            continue
-        if (row.get(COL_ISTAT_TYPE) or EMPTY_STRING).strip() != ISTAT_COMUNI_CATEGORY:
+        region_name = (row.get(COL_REGION) or EMPTY_STRING).strip()
+        if region_name.lower() not in target_regions:
             continue
 
         name = (row.get(COL_DES_AMM) or EMPTY_STRING).strip()
-        if not name.lower().startswith(COMUNE_NAME_PREFIX):
+        province_code = (row.get(COL_PROVINCE) or EMPTY_STRING).strip().upper()
+        category = (row.get(COL_ISTAT_TYPE) or EMPTY_STRING).strip()
+
+        # When filtering by a 2-letter province code, restrict to that province's comuni.
+        active_scope = EntityScope.COMUNI_ONLY if target_province else scope
+        group = classify_entity_group(category, name, province_code, active_scope)
+        if not group:
             continue
 
-        province = (row.get(COL_PROVINCE) or EMPTY_STRING).strip().upper()
-        if target_province and province != target_province:
+        if target_province and group != target_province:
             continue
 
         website = (row.get(COL_WEBSITE) or EMPTY_STRING).strip()
-        rows.append(MunicipalityRow(name=name, province=province, website=website))
+        rows.append(
+            MunicipalityRow(
+                name=name,
+                province=group,
+                website=website,
+                region=region_name,
+            )
+        )
 
     return rows
 
 
-def to_ascii_slug(municipality_name: str) -> str:
-    """Convert a municipality name like 'Comune di Sant'Ilario d'Enza' to an ASCII slug."""
-    stripped = municipality_name.strip()
+def fetch_indicepa_municipalities(region: str, province_filter: str | None) -> list[MunicipalityRow]:
+    """Compatibility wrapper returning municipalities for a single region."""
+    return fetch_indicepa_entities((region,), province_filter, EntityScope.COMUNI_ONLY)
+
+
+def to_ascii_slug(entity_name: str) -> str:
+    """Convert an entity or municipality name into a bounded ASCII slug."""
+    stripped = entity_name.strip()
     if stripped.lower().startswith(COMUNE_NAME_PREFIX):
         stripped = stripped[len(COMUNE_NAME_PREFIX):]
 
     normalized = unicodedata.normalize("NFKD", stripped).encode("ascii", "ignore").decode("ascii")
     slug = SLUG_CLEAN_PATTERN.sub(HYPHEN, normalized.lower()).strip(HYPHEN)
+    if len(slug) > MAX_SLUG_LENGTH:
+        # Trim at a word boundary so institutional slugs stay readable.
+        trimmed = slug[:MAX_SLUG_LENGTH]
+        slug = trimmed.rsplit(HYPHEN, 1)[0] if HYPHEN in trimmed else trimmed
+        slug = slug.strip(HYPHEN)
+
     return slug or "comune"
 
 
@@ -517,6 +610,7 @@ def probe_municipality(
             {
                 "slug": base_slug,
                 "title": title,
+                "region": row.region,
                 "province": row.province,
                 "url": origin,
                 "mode": SourceMode.NATIVE_RSS.value,
@@ -534,6 +628,7 @@ def probe_municipality(
             {
                 "slug": base_slug,
                 "title": title,
+                "region": row.region,
                 "province": row.province,
                 "url": origin,
                 "portal_types": list(DEFAULT_PORTAL_TYPES),
@@ -551,6 +646,7 @@ def probe_municipality(
             {
                 "slug": base_slug,
                 "title": title,
+                "region": row.region,
                 "province": row.province,
                 "url": origin,
                 "max_items": DEFAULT_MAX_ITEMS,
@@ -568,6 +664,7 @@ def probe_municipality(
             {
                 "slug": base_slug,
                 "title": title,
+                "region": row.region,
                 "province": row.province,
                 "url": origin,
                 "tenant": tenant,
@@ -586,6 +683,7 @@ def probe_municipality(
             {
                 "slug": base_slug,
                 "title": title,
+                "region": row.region,
                 "province": row.province,
                 "url": origin,
                 "wp_endpoint": wp_endpoint,
@@ -603,6 +701,7 @@ def probe_municipality(
             {
                 "slug": base_slug,
                 "title": title,
+                "region": row.region,
                 "province": row.province,
                 "url": html_news_url,
                 "max_items": DEFAULT_MAX_ITEMS,
@@ -614,44 +713,75 @@ def probe_municipality(
 
 
 CURATED_SLUGS = frozenset({"comune", "comune-eventi", "regione", "reggio", "solignano"})
-CURATED_GROUPS = frozenset({"Regione", "Province", "Università"})
+CURATED_GROUPS = frozenset({GROUP_REGIONE, GROUP_PROVINCE, GROUP_UNIVERSITA})
 
 
-def load_pinned_entries(preserve_path: Path | None) -> tuple[list[dict], set[str], set[str]]:
-    """Load curated Regione, Province, University, and pinned municipal entries verbatim."""
+def should_preserve_entry(entry: dict[str, object], target_regions: set[str]) -> bool:
+    """Return True if an existing feeds.json entry should be kept verbatim."""
+    entry_region = str(entry.get("region") or DEFAULT_REGION).strip().lower()
+    if entry_region not in target_regions:
+        return True
+
+    if entry.get("slug") in CURATED_SLUGS:
+        return True
+
+    return entry_region == DEFAULT_REGION.lower() and entry.get("province") in CURATED_GROUPS
+
+
+def load_preserved_entries(
+    preserve_path: Path | None,
+    target_regions: set[str],
+) -> tuple[list[dict], set[str], set[str]]:
+    """Keep untouched regions and curated core entries verbatim across incremental runs."""
     if preserve_path is None or not preserve_path.exists():
         return [], set(), set()
 
     data = json.loads(preserve_path.read_text(encoding=OUTPUT_ENCODING))
-    entries = [
-        entry
-        for entry in data.get("feeds", [])
-        if isinstance(entry, dict)
-        and (
-            entry.get("slug") in CURATED_SLUGS
-            or entry.get("province") in CURATED_GROUPS
-        )
-    ]
-    pinned_slugs = {str(entry["slug"]) for entry in entries}
-    pinned_hosts = {normalize_host(str(entry["url"])) for entry in entries if entry.get("url")}
-    return entries, pinned_slugs, pinned_hosts
+    kept_entries: list[dict] = []
+    reserved_hosts: set[str] = set()
+
+    for raw_entry in data.get("feeds", []):
+        if not isinstance(raw_entry, dict):
+            continue
+        if not should_preserve_entry(raw_entry, target_regions):
+            continue
+
+        normalized = dict(raw_entry)
+        normalized.setdefault("region", DEFAULT_REGION)
+        kept_entries.append(normalized)
+
+        entry_region = str(normalized["region"]).strip().lower()
+        if entry_region in target_regions and normalized.get("url"):
+            reserved_hosts.add(normalize_host(str(normalized["url"])))
+
+    reserved_slugs = {str(entry["slug"]) for entry in kept_entries if entry.get("slug")}
+    return kept_entries, reserved_slugs, reserved_hosts
 
 
 def assign_unique_slugs(
     entries: list[dict[str, object]],
     reserved_slugs: set[str],
 ) -> list[dict[str, object]]:
-    """Ensure every discovered entry has a unique slug, appending province on collisions."""
+    """Ensure every discovered entry has a unique ASCII slug, disambiguating collisions."""
     used = set(reserved_slugs)
     result: list[dict[str, object]] = []
 
     for entry in entries:
         candidate = str(entry["slug"])
-        province = str(entry.get("province") or EMPTY_STRING).lower()
-        if candidate in used and province:
-            candidate = f"{candidate}-{province}"
+        raw_province = str(entry.get("province") or EMPTY_STRING)
+        province_suffix = (
+            SLUG_CLEAN_PATTERN.sub(
+                HYPHEN,
+                unicodedata.normalize("NFKD", raw_province)
+                .encode("ascii", "ignore")
+                .decode("ascii")
+                .lower(),
+            ).strip(HYPHEN)
+        )
+        if candidate in used and province_suffix:
+            candidate = f"{candidate}-{province_suffix}"
 
-        suffix = 2
+        suffix = DUPLICATE_SLUG_START
         unique_slug = candidate
         while unique_slug in used:
             unique_slug = f"{candidate}-{suffix}"
@@ -665,20 +795,51 @@ def assign_unique_slugs(
     return result
 
 
+def parse_region_list(raw_region: str) -> tuple[str, ...]:
+    """Parse one or more comma-separated IndicePA region names."""
+    regions = tuple(part.strip() for part in raw_region.split(REGION_SEPARATOR) if part.strip())
+    return regions or (DEFAULT_REGION,)
+
+
+def entity_sort_key(entry: dict[str, object]) -> tuple[str, int, str, str]:
+    """Order newly discovered feeds by region, tier (Regione/Province/Univ/Comuni), title."""
+    region_name = str(entry.get("region") or DEFAULT_REGION).lower()
+    province = str(entry.get("province") or EMPTY_STRING)
+    if province == GROUP_REGIONE:
+        rank = 0
+    elif province == GROUP_PROVINCE:
+        rank = 1
+    elif province == GROUP_UNIVERSITA:
+        rank = 2
+    else:
+        rank = 3
+
+    return (region_name, rank, province, str(entry.get("title") or EMPTY_STRING).lower())
+
+
 def parse_args() -> argparse.Namespace:
     """Parse CLI arguments for regional feed discovery."""
     parser = argparse.ArgumentParser(
-        description="Discover compatible municipal RSS feeds across an Italian region via IndicePA."
+        description="Discover compatible municipal and regional RSS feeds via IndicePA."
     )
     parser.add_argument(
         "--region",
         default=DEFAULT_REGION,
-        help="Target Italian region name as listed in IndicePA (default: Emilia-Romagna).",
+        help=(
+            "Target IndicePA region name or comma-separated list "
+            "(default: Emilia-Romagna)."
+        ),
     )
     parser.add_argument(
         "--province",
         default=None,
         help="Optional 2-letter province filter (e.g. PR, BO, RE).",
+    )
+    parser.add_argument(
+        "--scope",
+        choices=[scope.value for scope in EntityScope],
+        default=EntityScope.FULL_REGION.value,
+        help="Whether to include Region/Province/University portals plus Comuni, or Comuni only.",
     )
     parser.add_argument(
         "--output",
@@ -690,49 +851,68 @@ def parse_args() -> argparse.Namespace:
         "--preserve-config",
         type=Path,
         default=None,
-        help="Existing feeds.json whose core pinned entries should be kept at the top.",
+        help="Existing feeds.json whose untouched regions and curated entries are kept.",
     )
     parser.add_argument(
         "--workers",
         type=int,
         default=DEFAULT_WORKERS,
-        help="Number of concurrent threads for probing municipal websites.",
+        help="Number of concurrent threads for probing entity websites.",
     )
     return parser.parse_args()
 
 
 def main() -> None:
-    """Fetch IndicePA municipalities, probe portals in parallel, and write feeds.json."""
+    """Fetch IndicePA entities, probe portals in parallel, and write feeds.json."""
     args = parse_args()
-    municipalities = fetch_indicepa_municipalities(args.region, args.province)
-    print(f"Found {len(municipalities)} municipalities in IndicePA for {args.region}")
+    target_regions = parse_region_list(args.region)
+    scope = EntityScope(args.scope)
 
-    pinned_entries, pinned_slugs, pinned_hosts = load_pinned_entries(args.preserve_config)
+    entities = fetch_indicepa_entities(target_regions, args.province, scope)
+    region_label = ", ".join(target_regions)
+    print(f"Found {len(entities)} entities in IndicePA for {region_label} ({scope.value})")
+
+    preserved_entries, reserved_slugs, reserved_hosts = load_preserved_entries(
+        args.preserve_config,
+        {region.lower() for region in target_regions},
+    )
 
     with ThreadPoolExecutor(max_workers=args.workers) as executor:
         outcomes = list(
             executor.map(
-                lambda row: probe_municipality(row, pinned_hosts),
-                municipalities,
+                lambda row: probe_municipality(row, reserved_hosts),
+                entities,
             )
         )
 
     counts = Counter(outcome.status for outcome in outcomes)
-    discovered = [
-        outcome.entry for outcome in outcomes if outcome.entry is not None
-    ]
-    discovered.sort(
-        key=lambda e: (str(e.get("province", EMPTY_STRING)), str(e.get("title", EMPTY_STRING)).lower())
-    )
-    unique_discovered = assign_unique_slugs(discovered, pinned_slugs)
+    by_region_counts: dict[str, Counter[str]] = {}
+    discovered: list[dict[str, object]] = []
+    for outcome in outcomes:
+        reg = outcome.municipality.region
+        by_region_counts.setdefault(reg, Counter())[outcome.status] += 1
+        if outcome.entry is not None:
+            discovered.append(outcome.entry)
 
-    all_feeds = [*pinned_entries, *unique_discovered]
-    payload = {
-        "site_title": f"{args.region} Local Government RSS Feeds",
-        "site_description": (
-            f"RSS 2.0 feeds automatically discovered and generated for {args.region} "
+    discovered.sort(key=entity_sort_key)
+    unique_discovered = assign_unique_slugs(discovered, reserved_slugs)
+
+    all_feeds = [*preserved_entries, *unique_discovered]
+    present_regions = {str(entry.get("region") or DEFAULT_REGION) for entry in all_feeds}
+    if len(present_regions) > 1:
+        site_title = MULTI_REGION_SITE_TITLE
+        site_description = MULTI_REGION_SITE_DESCRIPTION
+    else:
+        only_region = next(iter(present_regions), region_label)
+        site_title = f"{only_region} Local Government RSS Feeds"
+        site_description = (
+            f"RSS 2.0 feeds automatically discovered and generated for {only_region} "
             "municipal and regional portals via GitHub Actions and GitHub Pages."
-        ),
+        )
+
+    payload = {
+        "site_title": site_title,
+        "site_description": site_description,
         "feeds": all_feeds,
     }
     args.output.write_text(
@@ -743,6 +923,12 @@ def main() -> None:
     print(f"\nDiscovery summary ({len(all_feeds)} total feeds written to {args.output}):")
     for status, count in sorted(counts.items()):
         print(f"  {status:18s}: {count}")
+
+    if len(by_region_counts) > 1:
+        print("\nPer-region discovery breakdown:")
+        for reg in sorted(by_region_counts):
+            summary = ", ".join(f"{k}={v}" for k, v in sorted(by_region_counts[reg].items()))
+            print(f"  {reg}: {summary}")
 
 
 if __name__ == "__main__":

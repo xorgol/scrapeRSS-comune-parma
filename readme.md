@@ -1,24 +1,37 @@
-# Emilia-Romagna Local Government RSS Feeds
+# Italian Local Government RSS Feeds (Phase 1: 5 Regions)
 
-Config-driven RSS 2.0 feed aggregator and generator for Italian municipal and regional portals, built and published automatically with **GitHub Actions + GitHub Pages** (free, no VPS or headless Chrome needed).
+Config-driven RSS 2.0 feed aggregator and generator for Italian regional, provincial, university, and municipal portals, built and published automatically with **GitHub Actions + GitHub Pages** (free, no VPS or headless Chrome needed).
 
 ## Coverage & live feeds
 
-- Interactive news viewer (browse items by entity, filter by keyword/group, copy RSS URLs, or deep-link via `?feed=<slug>`): https://xorgol.github.io/scrapeRSS-comune-parma/
-- One-click OPML subscription bundle (all 344 feeds): https://xorgol.github.io/scrapeRSS-comune-parma/feeds.opml
+- Interactive multi-region news viewer (filter by region/entity/keyword, copy RSS URLs, or deep-link via `?region=<slug>` / `?feed=<slug>`): https://xorgol.github.io/scrapeRSS-comune-parma/
+- One-click nationwide OPML subscription bundle (all **918** configured feeds): https://xorgol.github.io/scrapeRSS-comune-parma/feeds.opml
 
-**344** feeds are currently configured across Regione Emilia-Romagna (**12**), Provinces & Città Metropolitana (**8**), Universities & ER.GO (**4**), and **320** municipal feeds across all 9 provinces (out of **330** Emilia-Romagna municipalities in IndicePA, including all **21/21** in Provincia di Ferrara):
+**918** feeds are currently configured across **5** regions (covering **Regioni**, **Province & Città Metropolitane**, **Università & DSU**, and **Comuni** from IndicePA):
 
-- **167** official native RSS feeds linked directly in `index.html` and `feeds.opml` (`native_rss`)
-- **85** server-rendered Bootstrap Italia / Design Comuni Italia HTML feeds (`bootstrap_html`)
+| Region | Feeds | Regione | Province / CM | Università / DSU | Comuni | Per-region OPML |
+| --- | ---: | ---: | ---: | ---: | ---: | --- |
+| Emilia-Romagna | 344 | 12 | 8 | 4 | 320 | [emilia-romagna.opml](https://xorgol.github.io/scrapeRSS-comune-parma/opml/emilia-romagna.opml) |
+| Toscana | 241 | 0 | 7 | 6 | 228 | [toscana.opml](https://xorgol.github.io/scrapeRSS-comune-parma/opml/toscana.opml) |
+| Marche | 188 | 0 | 1 | 4 | 183 | [marche.opml](https://xorgol.github.io/scrapeRSS-comune-parma/opml/marche.opml) |
+| Umbria | 75 | 1 | 1 | 0 | 73 | [umbria.opml](https://xorgol.github.io/scrapeRSS-comune-parma/opml/umbria.opml) |
+| Valle d'Aosta/Vallée d'Aoste | 70 | 0 | 0 | 0 | 70 | [valle-d-aosta-vallee-d-aoste.opml](https://xorgol.github.io/scrapeRSS-comune-parma/opml/valle-d-aosta-vallee-d-aoste.opml) |
+| **Total configured** | **918** | **13** | **17** | **14** | **874** | [feeds.opml](https://xorgol.github.io/scrapeRSS-comune-parma/feeds.opml) |
+
+*(Note: During the latest full test build, `917/918` feeds succeeded; `provincia-di-lucca` timed out transiently and is tolerated automatically by the build.)*
+
+Breakdown across all **918** configured feeds by extraction mode:
+
+- **412** server-rendered Bootstrap Italia / Design Comuni Italia HTML feeds (`bootstrap_html`)
+- **399** official native RSS feeds linked directly in the viewer and OPML bundles (`native_rss`)
 - **71** Lepida MyPortal REST API feeds (`myportal_api`)
-- **12** OpenCity Italia / OpenPA API feeds (`opencity_api`)
+- **23** OpenCity Italia / OpenPA API feeds (`opencity_api`)
+- **7** WordPress REST API feeds (`wp_api`)
 - **6** Plone / Volto REST API feeds (`plone_api`)
-- **3** WordPress REST API feeds (`wp_api`)
 
-> **Why are a few municipalities still omitted?** `discover_region.py` found only **6** unsupported portals (closed legacy CMSs without public RSS, REST JSON, or standard Bootstrap Italia cards) and **5** unreachable hosts during discovery. Similarly, Provincia di Piacenza and UniMoRe do not currently expose compatible public news feeds and are excluded.
+> **Why are some entities still omitted?** Closed legacy CMS portals without public RSS, REST JSON, or standard Bootstrap Italia cards (`6` in Emilia-Romagna, `64` across the 4 newly added regions) and unreachable hosts (`5` in Emilia-Romagna, `65` across the 4 newly added regions) are skipped during discovery.
 
-### Curated regional, provincial, and university highlights
+### Curated Emilia-Romagna highlights
 
 - **Regione Emilia-Romagna (`Regione`, 12 feeds)**: Patrimonio Culturale (`regione.rss`) plus 11 official thematic feeds (`regione-notizie`, `regione-portale`, `regione-ambiente`, `regione-salute`, `regione-mobilita`, `regione-agricoltura`, `regione-scuola`, `regione-lavoro`, `regione-imprese`, `regione-sociale`, `regione-protezione-civile`).
 - **Province & Città Metropolitana (`Province`, 8 feeds)**: Città Metropolitana di Bologna and the provinces of Ferrara, Forlì-Cesena, Modena, Parma, Ravenna, Reggio Emilia, and Rimini.
@@ -47,13 +60,15 @@ You can discover and publish feeds for any Italian region (or a single province)
    cd scrapeRSS-comune-parma
    pip install -r requirements.txt
    ```
-3. Run `discover_region.py` for your region (or filter to one province with `--province`):
+3. Run `discover_region.py` for one or more comma-separated regions (use `--scope comuni_only` to skip Region/Province/University portals, `--province` for a single province, or `--preserve-config feeds.json` to merge incrementally):
    ```bash
    python3 discover_region.py --region "Toscana" --output feeds.json
+   # Incremental multi-region merge:
+   python3 discover_region.py --region "Umbria,Marche,Toscana" --preserve-config feeds.json --output feeds.json
    # Or a single province:
    python3 discover_region.py --region "Toscana" --province FI --output feeds.json
    ```
-4. Commit and push `feeds.json` to `main` — GitHub Actions builds `*.rss`, `index.html`, and `feeds.opml` hourly and publishes them at `https://<your-username>.github.io/<your-repo>/`.
+4. Commit and push `feeds.json` to `main` — GitHub Actions builds `*.rss`, `index.html`, `feeds.opml`, and per-region `opml/*.opml` bundles hourly and publishes them at `https://<your-username>.github.io/<your-repo>/`.
 
 ---
 
@@ -67,9 +82,9 @@ You can discover and publish feeds for any Italian region (or a single province)
    ```bash
    python3 build_feeds.py --test-url https://www.comune.parma.it/it/vivere-parma/eventi --portal-type Event
    ```
-2. Build a full local preview (`_site/*.rss`, `_site/index.html`, `_site/feeds.opml`, `_site/viewer-data/*.json`):
+2. Build a full local preview (`_site/*.rss`, `_site/index.html`, `_site/feeds.opml`, `_site/opml/*.opml`, `_site/viewer-data/*.json`):
    ```bash
-   python3 build_feeds.py --output-dir _site --workers 20
+   python3 build_feeds.py --output-dir _site --workers 40
    ```
 3. The original single-feed CLI entry points still work too:
    ```bash
@@ -86,6 +101,7 @@ Required per feed: `slug` (filename stem, `a-zA-Z0-9_-`), `title`, and `url`. Op
 | `mode` | `"auto"` | `"native_rss"`, `"plone_api"`, `"opencity_api"`, `"myportal_api"`, `"wp_api"`, `"bootstrap_html"`, or `"auto"`. |
 | `feed_url` | `null` | Required when `mode` is `"native_rss"`; linked directly without scraping. |
 | `province` | `""` | Two-letter province code (e.g. `"PR"`, `"RE"`) or curated group (`"Regione"`, `"Province"`, `"Università"`) in HTML/OPML. |
+| `region` | `"Emilia-Romagna"` | Region name used for top-level viewer filtering, regional `latest-<slug>.json`, and `opml/<slug>.opml`. |
 | `portal_types` | `["News Item"]` | Plone content types to query (e.g. `["Event"]`, `["News Item", "ExternalNews"]`). |
 | `api_prefixes` | `["/++api++", "/api"]` | Order of Plone REST API prefixes to probe. |
 | `path_query` | `null` | Optional Plone path filter (e.g. `"/it/novita"`). |
@@ -104,4 +120,4 @@ Required per feed: `slug` (filename stem, `a-zA-Z0-9_-`), `title`, and `url`. Op
 - **OpenCity Italia / OpenPA (`opencity_api`)**: Portals built on OpenCity expose recent articles via `/api/opendata/v2/content/search/...`.
 - **WordPress REST API (`wp_api`)**: WordPress sites (such as Provincia di Modena and Provincia di Reggio Emilia) expose JSON posts/custom post types under `/wp-json/wp/v2/<endpoint>`.
 - **Bootstrap Italia HTML fallback (`bootstrap_html`)**: Server-rendered `.card` pages (standard `.card-title` / `<a><h3 class="card-title">` wrappers, `<a class="card-title">`, Design Comuni Italia WordPress `h3/h4.title-small-semi-bold-big`, Kibernetes `.cmp-list-card-img__body-title`, and `.card-calendar` / Italian month dates) are parsed via BeautifulSoup with `?tipo=` taxonomy filters excluded and dated cards sorted newest-first (no Selenium or Chrome needed).
-- **Resilient parallel builds**: `.github/workflows/publish-feeds.yml` runs hourly (`15 * * * *`) using `--workers 20` and `--fallback-base-url`, preserving previously published feeds on transient upstream errors and tolerating single-site outages.
+- **Resilient parallel builds**: `.github/workflows/publish-feeds.yml` runs hourly (`15 * * * *`) using `--workers 40` and `--fallback-base-url`, preserving previously published feeds on transient upstream errors and tolerating single-site outages.
