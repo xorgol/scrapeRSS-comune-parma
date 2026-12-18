@@ -43,6 +43,32 @@ class FailurePolicy(str, Enum):
     STRICT = "strict"
 
 
+class FeedStatus(str, Enum):
+    """Operational build/preview status of a feed."""
+
+    OK = "ok"
+    NO_PREVIEW = "no_preview"
+    FAILED = "failed"
+
+
+class FeedKind(str, Enum):
+    """Whether a feed is linked natively or generated from API/HTML."""
+
+    NATIVE = "native"
+    GENERATED = "generated"
+
+
+class UpdateFrequency(str, Enum):
+    """Estimated posting cadence derived from recent dated items."""
+
+    DAILY = "daily"
+    FEW_TIMES_WEEK = "few_times_week"
+    WEEKLY = "weekly"
+    MONTHLY = "monthly"
+    RARE = "rare"
+    UNKNOWN = "unknown"
+
+
 DEFAULT_CONFIG_PATH = Path("feeds.json")
 DEFAULT_OUTPUT_DIR = Path("_site")
 DEFAULT_WORKERS = 40
@@ -77,21 +103,35 @@ RSS_EXTENSION = ".rss"
 OPML_EXTENSION = ".opml"
 JSON_EXTENSION = ".json"
 INDEX_FILENAME = "index.html"
+DASHBOARD_FILENAME = "dashboard.html"
 OPML_FILENAME = "feeds.opml"
 OPML_DIR = "opml"
 VIEWER_DATA_DIR = "viewer-data"
 CATALOG_FILENAME = "catalog.json"
+DASHBOARD_JSON_FILENAME = "dashboard.json"
 LATEST_FILENAME = "latest.json"
 LATEST_REGION_PREFIX = "latest-"
 LATEST_GROUP_PREFIX = "latest-group-"
 VIEWER_CSS_FILENAME = "viewer.css"
 VIEWER_JS_FILENAME = "viewer.js"
+DASHBOARD_JS_FILENAME = "dashboard.js"
 WEB_ASSETS_DIR = Path(__file__).resolve().parent / "web"
+INDICEPA_COUNTS_PATH = Path(__file__).resolve().parent / "indicepa_counts.json"
+BUILD_CRON_LABEL = "Every 3 hours (15 */3 * * *)"
 
 LATEST_ITEM_LIMIT = 120
 REGION_LATEST_ITEM_LIMIT = 60
 GROUP_LATEST_ITEM_LIMIT = 60
 FUTURE_DATE_GRACE_DAYS = 1
+SECONDS_PER_DAY = 86400
+FRESH_24H_DAYS = 1
+FRESH_7D_DAYS = 7
+FRESH_30D_DAYS = 30
+FREQ_DAILY_MAX_DAYS = 1.5
+FREQ_FEW_WEEK_MAX_DAYS = 4.0
+FREQ_WEEKLY_MAX_DAYS = 10.0
+FREQ_MONTHLY_MAX_DAYS = 40.0
+PERCENT_SCALE = 100.0
 MAX_HEAD_DISCOVERY_LINKS = 40
 NATIVE_PREVIEW_TIMEOUT_SECONDS = 8
 OPML_VERSION = "2.0"
@@ -723,6 +763,7 @@ def render_index_html(
       </div>
       <div class="topbar-actions">
         <a id="opml-region-link" class="btn" href="./{OPML_FILENAME}" hidden></a>
+        <a class="btn" href="./{DASHBOARD_FILENAME}">Coverage Dashboard</a>
         <a id="opml-all-link" class="btn btn-primary" href="./{OPML_FILENAME}">Download all ({OPML_FILENAME})</a>
       </div>
     </div>
@@ -1030,8 +1071,268 @@ def write_viewer_bundle(
             encoding=OUTPUT_ENCODING,
         )
 
-    for asset_name in (VIEWER_CSS_FILENAME, VIEWER_JS_FILENAME):
+    for asset_name in (VIEWER_CSS_FILENAME, VIEWER_JS_FILENAME, DASHBOARD_JS_FILENAME):
         shutil.copy2(WEB_ASSETS_DIR / asset_name, output_dir / asset_name)
+
+
+def load_indicepa_counts() -> dict[str, dict[str, object]]:
+    """Load cached official IndicePA municipality counts per 2-letter province."""
+    if not INDICEPA_COUNTS_PATH.exists():
+        return {}
+    raw = json.loads(INDICEPA_COUNTS_PATH.read_text(encoding=OUTPUT_ENCODING))
+    provinces = raw.get("provinces")
+    return provinces if isinstance(provinces, dict) else {}
+
+
+def normalize_host_for_count(raw_url: str) -> str:
+    """Return lowercase host without leading www. for counting unique comuni."""
+    host = urlparse(raw_url).netloc.lower()
+    return host[len(TEST_HOST_PREFIX_WWW):] if host.startswith(TEST_HOST_PREFIX_WWW) else host
+
+
+def compute_feed_timing(
+    items: tuple[NormalizedItem, ...],
+    max_latest_date: datetime,
+) -> tuple[datetime | None, UpdateFrequency, float | None]:
+    """Compute most recent valid post timestamp and estimated posting frequency."""
+    valid_dates = sorted(
+        (
+            item.pub_date
+            for item in items
+            if item.pub_date is not None and item.pub_date <= max_latest_date
+        ),
+        reverse=True,
+    )
+    if not valid_dates:
+        return None, UpdateFrequency.UNKNOWN, None
+
+    last_updated = valid_dates[0]
+    if len(valid_dates) < 2:
+        return last_updated, UpdateFrequency.UNKNOWN, None
+
+    span_days = (valid_dates[0] - valid_dates[-1]).total_seconds() / SECONDS_PER_DAY
+    avg_days = round(span_days / (len(valid_dates) - 1), 1)
+    if avg_days <= FREQ_DAILY_MAX_DAYS:
+        freq = UpdateFrequency.DAILY
+    elif avg_days <= FREQ_FEW_WEEK_MAX_DAYS:
+        freq = UpdateFrequency.FEW_TIMES_WEEK
+    elif avg_days <= FREQ_WEEKLY_MAX_DAYS:
+        freq = UpdateFrequency.WEEKLY
+    elif avg_days <= FREQ_MONTHLY_MAX_DAYS:
+        freq = UpdateFrequency.MONTHLY
+    else:
+        freq = UpdateFrequency.RARE
+
+    return last_updated, freq, avg_days
+
+
+def classify_freshness_bucket(last_updated: datetime | None, now_utc: datetime) -> str:
+    """Bucket a feed's most recent post date into a freshness window."""
+    if last_updated is None:
+        return "undated"
+
+    age_days = (now_utc - last_updated).total_seconds() / SECONDS_PER_DAY
+    if age_days <= FRESH_24H_DAYS:
+        return "last_24h"
+    if age_days <= FRESH_7D_DAYS:
+        return "last_7d"
+    if age_days <= FRESH_30D_DAYS:
+        return "last_30d"
+    return "older"
+
+
+def render_dashboard_html(spec: SiteSpec, generated_at_utc: str) -> str:
+    """Render the static coverage and feed-health dashboard shell."""
+    escaped_title = html.escape(spec.site_title)
+    return f"""<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Coverage Dashboard · {escaped_title}</title>
+  <link rel="stylesheet" href="./{VIEWER_CSS_FILENAME}">
+  <script defer src="./{DASHBOARD_JS_FILENAME}"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div>
+        <h1>Coverage &amp; Feed Health Dashboard</h1>
+        <p id="dash-summary" class="topbar-sub">Loading dashboard metrics (updated {html.escape(generated_at_utc)})...</p>
+      </div>
+      <div class="topbar-actions">
+        <a class="btn" href="./{INDEX_FILENAME}">Back to News Viewer</a>
+        <a class="btn btn-primary" href="./{OPML_FILENAME}">Download all ({OPML_FILENAME})</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="dashboard-root" class="dash-main">
+    <p class="empty-state">Loading dashboard data...</p>
+  </main>
+</body>
+</html>
+"""
+
+
+def write_dashboard_bundle(
+    spec: SiteSpec,
+    all_outcomes: list[FeedBuildOutcome],
+    output_dir: Path,
+    viewer_data_dir: Path,
+    generated_at_utc: str,
+) -> None:
+    """Write viewer-data/dashboard.json and dashboard.html with province and feed metrics."""
+    now_utc = datetime.now(timezone.utc)
+    max_latest_date = now_utc + timedelta(days=FUTURE_DATE_GRACE_DAYS)
+    official_provinces = load_indicepa_counts()
+    institutional_groups = {GROUP_REGIONE, GROUP_PROVINCE, GROUP_UNIVERSITA}
+
+    mode_counts: dict[str, int] = defaultdict(int)
+    freshness_counts: dict[str, int] = defaultdict(int)
+    frequency_counts: dict[str, int] = defaultdict(int)
+
+    native_total = 0
+    generated_total = 0
+    ok_total = 0
+    no_preview_total = 0
+    failed_total = 0
+    comuni_hosts: set[str] = set()
+
+    province_stats: dict[str, dict[str, object]] = {}
+    for prov_code, info in official_provinces.items():
+        reg_name = str(info.get("region") or DEFAULT_REGION)
+        province_stats[prov_code] = {
+            KEY_PROVINCE: prov_code,
+            "province_label": format_group_label(prov_code, reg_name),
+            "province_slug": to_region_slug(prov_code),
+            KEY_REGION: reg_name,
+            KEY_REGION_SLUG: to_region_slug(reg_name),
+            "official_comuni": int(info.get("official_comuni", 0)),
+            "_hosts": set(),
+            "native_count": 0,
+            "generated_count": 0,
+            "ok_count": 0,
+            "no_preview_count": 0,
+            "failed_count": 0,
+            "_latest_dt": None,
+        }
+
+    feed_rows: list[dict[str, object]] = []
+    for outcome in all_outcomes:
+        feed = outcome.feed
+        region_name = feed.region or DEFAULT_REGION
+        region_slug = to_region_slug(region_name)
+        province_code = feed.province or DEFAULT_GROUP_KEY
+        province_label = format_group_label(province_code, region_name)
+
+        kind = FeedKind.NATIVE if feed.mode == SourceMode.NATIVE_RSS else FeedKind.GENERATED
+        if not outcome.included:
+            status = FeedStatus.FAILED
+            failed_total += 1
+        elif feed.mode == SourceMode.NATIVE_RSS and not outcome.has_preview:
+            status = FeedStatus.NO_PREVIEW
+            no_preview_total += 1
+        else:
+            status = FeedStatus.OK
+            ok_total += 1
+
+        if kind == FeedKind.NATIVE:
+            native_total += 1
+        else:
+            generated_total += 1
+
+        mode_counts[feed.mode.value] += 1
+        last_updated, freq, avg_days = compute_feed_timing(outcome.items, max_latest_date)
+        freshness_counts[classify_freshness_bucket(last_updated, now_utc)] += 1
+        frequency_counts[freq.value] += 1
+
+        host = normalize_host_for_count(feed.default_url)
+        if province_code not in institutional_groups and host:
+            comuni_hosts.add(host)
+
+        if province_code in province_stats:
+            pstat = province_stats[province_code]
+            if host:
+                pstat["_hosts"].add(host)
+            if kind == FeedKind.NATIVE:
+                pstat["native_count"] += 1
+            else:
+                pstat["generated_count"] += 1
+            if status == FeedStatus.OK:
+                pstat["ok_count"] += 1
+            elif status == FeedStatus.NO_PREVIEW:
+                pstat["no_preview_count"] += 1
+            else:
+                pstat["failed_count"] += 1
+            prev_dt = pstat["_latest_dt"]
+            if last_updated is not None and (prev_dt is None or last_updated > prev_dt):
+                pstat["_latest_dt"] = last_updated
+
+        feed_rows.append(
+            {
+                KEY_SLUG: feed.slug,
+                KEY_TITLE: feed.default_feed_title,
+                KEY_REGION: region_name,
+                KEY_REGION_SLUG: region_slug,
+                KEY_PROVINCE: province_code,
+                "province_slug": to_region_slug(province_code),
+                "province_label": province_label,
+                KEY_MODE: feed.mode.value,
+                "kind": kind.value,
+                "status": status.value,
+                "item_count": len(outcome.items),
+                "last_updated": last_updated.isoformat() if last_updated is not None else None,
+                "frequency": freq.value,
+                "avg_interval_days": avg_days,
+                "rss_url": resolve_feed_href(feed, base_url=None),
+                KEY_URL: feed.default_url,
+            }
+        )
+
+    province_rows: list[dict[str, object]] = []
+    for pstat in province_stats.values():
+        official = int(pstat["official_comuni"])
+        configured = len(pstat.pop("_hosts"))
+        latest_dt = pstat.pop("_latest_dt")
+        pstat["configured_comuni"] = configured
+        pstat["coverage_pct"] = (
+            round((configured * PERCENT_SCALE) / official, 1) if official > 0 else 0.0
+        )
+        pstat["latest_post_at"] = latest_dt.isoformat() if latest_dt is not None else None
+        province_rows.append(pstat)
+
+    province_rows.sort(key=lambda row: (str(row[KEY_REGION]).lower(), str(row[KEY_PROVINCE])))
+    feed_rows.sort(key=lambda row: (str(row[KEY_REGION]).lower(), str(row[KEY_TITLE]).lower()))
+
+    official_total = sum(int(row["official_comuni"]) for row in province_rows)
+    dashboard_payload = {
+        "generated_at_utc": generated_at_utc,
+        "summary": {
+            "official_comuni_total": official_total,
+            "configured_comuni_total": len(comuni_hosts),
+            "configured_total": len(all_outcomes),
+            "native_total": native_total,
+            "generated_total": generated_total,
+            "ok_total": ok_total,
+            "no_preview_total": no_preview_total,
+            "failed_total": failed_total,
+            "mode_counts": dict(sorted(mode_counts.items())),
+            "freshness_counts": dict(freshness_counts),
+            "frequency_counts": dict(frequency_counts),
+            "cron_schedule": BUILD_CRON_LABEL,
+        },
+        "provinces": province_rows,
+        KEY_FEEDS: feed_rows,
+    }
+    (viewer_data_dir / DASHBOARD_JSON_FILENAME).write_text(
+        json.dumps(dashboard_payload, ensure_ascii=False),
+        encoding=OUTPUT_ENCODING,
+    )
+    (output_dir / DASHBOARD_FILENAME).write_text(
+        render_dashboard_html(spec, generated_at_utc),
+        encoding=OUTPUT_ENCODING,
+    )
 
 
 def build_site(
@@ -1093,6 +1394,13 @@ def build_site(
     write_viewer_bundle(
         spec,
         included_outcomes,
+        output_dir,
+        viewer_data_dir,
+        timestamp_utc,
+    )
+    write_dashboard_bundle(
+        spec,
+        outcomes,
         output_dir,
         viewer_data_dir,
         timestamp_utc,

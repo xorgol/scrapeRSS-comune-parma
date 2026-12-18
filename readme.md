@@ -5,6 +5,7 @@ Config-driven RSS 2.0 feed aggregator and generator for Italian regional, provin
 ## Coverage & live feeds
 
 - Interactive multi-region & per-province news viewer (filter by region, province, entity, or keyword; browse national, regional, and per-province latest timelines; copy RSS URLs; or deep-link via `?region=<slug>`, `?region=<slug>&province=<prov>`, or `?feed=<slug>`): https://xorgol.github.io/scrapeRSS-comune-parma/
+- Coverage & feed health dashboard (official IndicePA vs covered comuni per province, native vs generated split, build status, last-updated timestamps, and posting frequency): https://xorgol.github.io/scrapeRSS-comune-parma/dashboard.html
 - One-click nationwide OPML subscription bundle (all **6,038** configured feeds): https://xorgol.github.io/scrapeRSS-comune-parma/feeds.opml
 
 **6,038** feeds are currently configured across **all 20 Italian regions** (covering **Regioni**, **Province & Città Metropolitane**, **Università & DSU**, and **Comuni** from IndicePA):

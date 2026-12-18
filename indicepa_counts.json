@@ -1,0 +1,446 @@
+{
+  "source": "IndicePA amministrazioni.txt",
+  "total_comuni": 7888,
+  "provinces": {
+    "AG": {
+      "region": "Sicilia",
+      "official_comuni": 43
+    },
+    "AL": {
+      "region": "Piemonte",
+      "official_comuni": 186
+    },
+    "AN": {
+      "region": "Marche",
+      "official_comuni": 47
+    },
+    "AO": {
+      "region": "Valle d'Aosta/Vallée d'Aoste",
+      "official_comuni": 74
+    },
+    "AP": {
+      "region": "Marche",
+      "official_comuni": 33
+    },
+    "AQ": {
+      "region": "Abruzzo",
+      "official_comuni": 108
+    },
+    "AR": {
+      "region": "Toscana",
+      "official_comuni": 36
+    },
+    "AT": {
+      "region": "Piemonte",
+      "official_comuni": 117
+    },
+    "AV": {
+      "region": "Campania",
+      "official_comuni": 118
+    },
+    "BA": {
+      "region": "Puglia",
+      "official_comuni": 41
+    },
+    "BG": {
+      "region": "Lombardia",
+      "official_comuni": 243
+    },
+    "BI": {
+      "region": "Piemonte",
+      "official_comuni": 74
+    },
+    "BL": {
+      "region": "Veneto",
+      "official_comuni": 60
+    },
+    "BN": {
+      "region": "Campania",
+      "official_comuni": 78
+    },
+    "BO": {
+      "region": "Emilia-Romagna",
+      "official_comuni": 55
+    },
+    "BR": {
+      "region": "Puglia",
+      "official_comuni": 20
+    },
+    "BS": {
+      "region": "Lombardia",
+      "official_comuni": 205
+    },
+    "BT": {
+      "region": "Puglia",
+      "official_comuni": 10
+    },
+    "BZ": {
+      "region": "Trentino-Alto Adige/Südtirol",
+      "official_comuni": 115
+    },
+    "CA": {
+      "region": "Sardegna",
+      "official_comuni": 70
+    },
+    "CB": {
+      "region": "Molise",
+      "official_comuni": 84
+    },
+    "CE": {
+      "region": "Campania",
+      "official_comuni": 104
+    },
+    "CH": {
+      "region": "Abruzzo",
+      "official_comuni": 104
+    },
+    "CI": {
+      "region": "Sardegna",
+      "official_comuni": 24
+    },
+    "CL": {
+      "region": "Sicilia",
+      "official_comuni": 22
+    },
+    "CN": {
+      "region": "Piemonte",
+      "official_comuni": 247
+    },
+    "CO": {
+      "region": "Lombardia",
+      "official_comuni": 147
+    },
+    "CR": {
+      "region": "Lombardia",
+      "official_comuni": 113
+    },
+    "CS": {
+      "region": "Calabria",
+      "official_comuni": 150
+    },
+    "CT": {
+      "region": "Sicilia",
+      "official_comuni": 58
+    },
+    "CZ": {
+      "region": "Calabria",
+      "official_comuni": 80
+    },
+    "EN": {
+      "region": "Sicilia",
+      "official_comuni": 20
+    },
+    "FC": {
+      "region": "Emilia-Romagna",
+      "official_comuni": 30
+    },
+    "FE": {
+      "region": "Emilia-Romagna",
+      "official_comuni": 21
+    },
+    "FG": {
+      "region": "Puglia",
+      "official_comuni": 61
+    },
+    "FI": {
+      "region": "Toscana",
+      "official_comuni": 41
+    },
+    "FM": {
+      "region": "Marche",
+      "official_comuni": 40
+    },
+    "FR": {
+      "region": "Lazio",
+      "official_comuni": 91
+    },
+    "GE": {
+      "region": "Liguria",
+      "official_comuni": 67
+    },
+    "GO": {
+      "region": "Friuli-Venezia Giulia",
+      "official_comuni": 25
+    },
+    "GR": {
+      "region": "Toscana",
+      "official_comuni": 28
+    },
+    "IM": {
+      "region": "Liguria",
+      "official_comuni": 66
+    },
+    "IS": {
+      "region": "Molise",
+      "official_comuni": 52
+    },
+    "KR": {
+      "region": "Calabria",
+      "official_comuni": 27
+    },
+    "LC": {
+      "region": "Lombardia",
+      "official_comuni": 84
+    },
+    "LE": {
+      "region": "Puglia",
+      "official_comuni": 95
+    },
+    "LI": {
+      "region": "Toscana",
+      "official_comuni": 19
+    },
+    "LO": {
+      "region": "Lombardia",
+      "official_comuni": 60
+    },
+    "LT": {
+      "region": "Lazio",
+      "official_comuni": 33
+    },
+    "LU": {
+      "region": "Toscana",
+      "official_comuni": 33
+    },
+    "MB": {
+      "region": "Lombardia",
+      "official_comuni": 55
+    },
+    "MC": {
+      "region": "Marche",
+      "official_comuni": 55
+    },
+    "ME": {
+      "region": "Sicilia",
+      "official_comuni": 108
+    },
+    "MI": {
+      "region": "Lombardia",
+      "official_comuni": 133
+    },
+    "MN": {
+      "region": "Lombardia",
+      "official_comuni": 64
+    },
+    "MO": {
+      "region": "Emilia-Romagna",
+      "official_comuni": 47
+    },
+    "MS": {
+      "region": "Toscana",
+      "official_comuni": 17
+    },
+    "MT": {
+      "region": "Basilicata",
+      "official_comuni": 31
+    },
+    "NA": {
+      "region": "Campania",
+      "official_comuni": 92
+    },
+    "NO": {
+      "region": "Piemonte",
+      "official_comuni": 87
+    },
+    "NU": {
+      "region": "Sardegna",
+      "official_comuni": 53
+    },
+    "OG": {
+      "region": "Sardegna",
+      "official_comuni": 23
+    },
+    "OR": {
+      "region": "Sardegna",
+      "official_comuni": 87
+    },
+    "OT": {
+      "region": "Sardegna",
+      "official_comuni": 26
+    },
+    "PA": {
+      "region": "Sicilia",
+      "official_comuni": 82
+    },
+    "PC": {
+      "region": "Emilia-Romagna",
+      "official_comuni": 46
+    },
+    "PD": {
+      "region": "Veneto",
+      "official_comuni": 101
+    },
+    "PE": {
+      "region": "Abruzzo",
+      "official_comuni": 46
+    },
+    "PG": {
+      "region": "Umbria",
+      "official_comuni": 59
+    },
+    "PI": {
+      "region": "Toscana",
+      "official_comuni": 36
+    },
+    "PN": {
+      "region": "Friuli-Venezia Giulia",
+      "official_comuni": 50
+    },
+    "PO": {
+      "region": "Toscana",
+      "official_comuni": 7
+    },
+    "PR": {
+      "region": "Emilia-Romagna",
+      "official_comuni": 44
+    },
+    "PT": {
+      "region": "Toscana",
+      "official_comuni": 20
+    },
+    "PU": {
+      "region": "Marche",
+      "official_comuni": 50
+    },
+    "PV": {
+      "region": "Lombardia",
+      "official_comuni": 184
+    },
+    "PZ": {
+      "region": "Basilicata",
+      "official_comuni": 100
+    },
+    "RA": {
+      "region": "Emilia-Romagna",
+      "official_comuni": 18
+    },
+    "RC": {
+      "region": "Calabria",
+      "official_comuni": 97
+    },
+    "RE": {
+      "region": "Emilia-Romagna",
+      "official_comuni": 42
+    },
+    "RG": {
+      "region": "Sicilia",
+      "official_comuni": 12
+    },
+    "RI": {
+      "region": "Lazio",
+      "official_comuni": 73
+    },
+    "RM": {
+      "region": "Lazio",
+      "official_comuni": 120
+    },
+    "RN": {
+      "region": "Emilia-Romagna",
+      "official_comuni": 27
+    },
+    "RO": {
+      "region": "Veneto",
+      "official_comuni": 50
+    },
+    "SA": {
+      "region": "Campania",
+      "official_comuni": 158
+    },
+    "SI": {
+      "region": "Toscana",
+      "official_comuni": 35
+    },
+    "SO": {
+      "region": "Lombardia",
+      "official_comuni": 77
+    },
+    "SP": {
+      "region": "Liguria",
+      "official_comuni": 32
+    },
+    "SR": {
+      "region": "Sicilia",
+      "official_comuni": 21
+    },
+    "SS": {
+      "region": "Sardegna",
+      "official_comuni": 66
+    },
+    "SV": {
+      "region": "Liguria",
+      "official_comuni": 69
+    },
+    "TA": {
+      "region": "Puglia",
+      "official_comuni": 29
+    },
+    "TE": {
+      "region": "Abruzzo",
+      "official_comuni": 47
+    },
+    "TN": {
+      "region": "Trentino-Alto Adige/Südtirol",
+      "official_comuni": 165
+    },
+    "TO": {
+      "region": "Piemonte",
+      "official_comuni": 312
+    },
+    "TP": {
+      "region": "Sicilia",
+      "official_comuni": 25
+    },
+    "TR": {
+      "region": "Umbria",
+      "official_comuni": 33
+    },
+    "TS": {
+      "region": "Friuli-Venezia Giulia",
+      "official_comuni": 6
+    },
+    "TV": {
+      "region": "Veneto",
+      "official_comuni": 94
+    },
+    "UD": {
+      "region": "Friuli-Venezia Giulia",
+      "official_comuni": 134
+    },
+    "VA": {
+      "region": "Lombardia",
+      "official_comuni": 136
+    },
+    "VB": {
+      "region": "Piemonte",
+      "official_comuni": 74
+    },
+    "VC": {
+      "region": "Piemonte",
+      "official_comuni": 82
+    },
+    "VE": {
+      "region": "Veneto",
+      "official_comuni": 44
+    },
+    "VI": {
+      "region": "Veneto",
+      "official_comuni": 112
+    },
+    "VR": {
+      "region": "Veneto",
+      "official_comuni": 98
+    },
+    "VS": {
+      "region": "Sardegna",
+      "official_comuni": 28
+    },
+    "VT": {
+      "region": "Lazio",
+      "official_comuni": 60
+    },
+    "VV": {
+      "region": "Calabria",
+      "official_comuni": 50
+    }
+  }
+}
