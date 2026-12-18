@@ -1,16 +1,18 @@
-# Italian Local Government RSS Feeds (Phase 4: 18 Regions)
+# Italian Local Government RSS Feeds (All 20 Regions)
 
 Config-driven RSS 2.0 feed aggregator and generator for Italian regional, provincial, university, and municipal portals, built and published automatically with **GitHub Actions + GitHub Pages** (free, no VPS or headless Chrome needed).
 
 ## Coverage & live feeds
 
 - Interactive multi-region & per-province news viewer (filter by region, province, entity, or keyword; browse national, regional, and per-province latest timelines; copy RSS URLs; or deep-link via `?region=<slug>`, `?region=<slug>&province=<prov>`, or `?feed=<slug>`): https://xorgol.github.io/scrapeRSS-comune-parma/
-- One-click nationwide OPML subscription bundle (all **4,145** configured feeds): https://xorgol.github.io/scrapeRSS-comune-parma/feeds.opml
+- One-click nationwide OPML subscription bundle (all **6,038** configured feeds): https://xorgol.github.io/scrapeRSS-comune-parma/feeds.opml
 
-**4,145** feeds are currently configured across **18** regions (covering **Regioni**, **Province & Città Metropolitane**, **Università & DSU**, and **Comuni** from IndicePA):
+**6,038** feeds are currently configured across **all 20 Italian regions** (covering **Regioni**, **Province & Città Metropolitane**, **Università & DSU**, and **Comuni** from IndicePA):
 
 | Region | Feeds | Regione | Province / CM | Università / DSU | Comuni | Per-region OPML |
 | --- | ---: | ---: | ---: | ---: | ---: | --- |
+| Lombardia | 1,255 | 0 | 7 | 6 | 1,242 | [lombardia.opml](https://xorgol.github.io/scrapeRSS-comune-parma/opml/lombardia.opml) |
+| Piemonte | 638 | 0 | 6 | 2 | 630 | [piemonte.opml](https://xorgol.github.io/scrapeRSS-comune-parma/opml/piemonte.opml) |
 | Veneto | 428 | 0 | 3 | 3 | 422 | [veneto.opml](https://xorgol.github.io/scrapeRSS-comune-parma/opml/veneto.opml) |
 | Campania | 401 | 2 | 1 | 5 | 393 | [campania.opml](https://xorgol.github.io/scrapeRSS-comune-parma/opml/campania.opml) |
 | Sicilia | 358 | 1 | 5 | 5 | 347 | [sicilia.opml](https://xorgol.github.io/scrapeRSS-comune-parma/opml/sicilia.opml) |
@@ -29,20 +31,20 @@ Config-driven RSS 2.0 feed aggregator and generator for Italian regional, provin
 | Umbria | 75 | 1 | 1 | 0 | 73 | [umbria.opml](https://xorgol.github.io/scrapeRSS-comune-parma/opml/umbria.opml) |
 | Valle d'Aosta/Vallée d'Aoste | 70 | 0 | 0 | 0 | 70 | [valle-d-aosta-vallee-d-aoste.opml](https://xorgol.github.io/scrapeRSS-comune-parma/opml/valle-d-aosta-vallee-d-aoste.opml) |
 | Basilicata | 35 | 1 | 0 | 0 | 34 | [basilicata.opml](https://xorgol.github.io/scrapeRSS-comune-parma/opml/basilicata.opml) |
-| **Total configured** | **4,145** | **25** | **40** | **47** | **4,033** | [feeds.opml](https://xorgol.github.io/scrapeRSS-comune-parma/feeds.opml) |
+| **Total configured** | **6,038** | **25** | **53** | **55** | **5,905** | [feeds.opml](https://xorgol.github.io/scrapeRSS-comune-parma/feeds.opml) |
 
-*(Note: During the Phase 4 full local build, `4,145/4,145` feeds succeeded in `7m37s` with `0` omitted.)*
+*(Note: During the Phase 5 full local build, `6,038/6,038` feeds succeeded in `9m29s` with `0` omitted across `47.41 MB` of generated static site output.)*
 
-Breakdown across all **4,145** configured feeds by extraction mode:
+Breakdown across all **6,038** configured feeds by extraction mode:
 
-- **2,149** server-rendered Bootstrap Italia / Design Comuni Italia HTML feeds (`bootstrap_html`)
-- **1,610** official native RSS feeds linked directly in the viewer and OPML bundles (`native_rss`)
-- **271** OpenCity Italia / OpenPA API feeds (`opencity_api`)
+- **2,875** server-rendered Bootstrap Italia / Design Comuni Italia HTML feeds (`bootstrap_html`)
+- **2,710** official native RSS feeds linked directly in the viewer and OPML bundles (`native_rss`)
+- **335** OpenCity Italia / OpenPA API feeds (`opencity_api`)
 - **71** Lepida MyPortal REST API feeds (`myportal_api`)
-- **36** WordPress REST API feeds (`wp_api`)
+- **39** WordPress REST API feeds (`wp_api`)
 - **8** Plone / Volto REST API feeds (`plone_api`)
 
-> **Why are some entities still omitted?** Closed legacy CMS portals without public RSS, REST JSON, or standard Bootstrap Italia cards (`357` in Phase 4, `243` in Phase 3, `136` in Phase 2 excluding FVG, `17` in FVG, `64` in Phase 1, `6` in Emilia-Romagna) and unreachable hosts during discovery (`126` in Phase 4, `146` in Phase 3, `106` in Phase 2, `65` in Phase 1, `5` in Emilia-Romagna) are skipped.
+> **Why are some entities still omitted?** Closed legacy CMS portals without public RSS, REST JSON, or standard Bootstrap Italia cards (`212` in Phase 5, `357` in Phase 4, `243` in Phase 3, `136` in Phase 2 excluding FVG, `17` in FVG, `64` in Phase 1, `6` in Emilia-Romagna) and unreachable hosts during discovery (`607` in Phase 5, `126` in Phase 4, `146` in Phase 3, `106` in Phase 2, `65` in Phase 1, `5` in Emilia-Romagna) are skipped.
 
 ### Curated Emilia-Romagna highlights
 
@@ -133,4 +135,4 @@ Required per feed: `slug` (filename stem, `a-zA-Z0-9_-`), `title`, and `url`. Op
 - **OpenCity Italia / OpenPA (`opencity_api`)**: Portals built on OpenCity expose recent articles via `/api/opendata/v2/content/search/...`.
 - **WordPress REST API (`wp_api`)**: WordPress sites (such as Provincia di Modena and Provincia di Reggio Emilia) expose JSON posts/custom post types under `/wp-json/wp/v2/<endpoint>`.
 - **Bootstrap Italia HTML fallback (`bootstrap_html`)**: Server-rendered `.card` pages (standard `.card-title` / `<a><h3 class="card-title">` wrappers, `<a class="card-title">`, Design Comuni Italia WordPress `h3/h4.title-small-semi-bold-big`, Kibernetes `.cmp-list-card-img__body-title`, and `.card-calendar` / Italian month dates) are parsed via BeautifulSoup with `?tipo=` taxonomy filters excluded and dated cards sorted newest-first (no Selenium or Chrome needed).
-- **Resilient parallel builds**: `.github/workflows/publish-feeds.yml` runs hourly (`15 * * * *`) using `--workers 40` and `--fallback-base-url`, preserving previously published feeds on transient upstream errors and tolerating single-site outages.
+- **Resilient parallel builds**: `.github/workflows/publish-feeds.yml` runs every 3 hours (`15 */3 * * *`) using `--workers 40` and `--fallback-base-url`, preserving previously published feeds on transient upstream errors and tolerating single-site outages.
