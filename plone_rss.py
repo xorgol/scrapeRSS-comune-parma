@@ -6,6 +6,7 @@ from datetime import datetime, timedelta, timezone
 from email.utils import parsedate_to_datetime
 from enum import Enum
 import html
+import os
 from pathlib import Path
 import re
 import sys
@@ -47,6 +48,8 @@ OUTPUT_ENCODING = "utf-8"
 HTML_PARSER = "html.parser"
 
 REQUEST_TIMEOUT_SECONDS = 30
+# Fail fast on hosts that silently drop connections (e.g. geo-blocked portals).
+CONNECT_TIMEOUT_SECONDS = 6
 MAX_FETCH_ATTEMPTS = 3
 RETRY_BACKOFF_SECONDS = 2
 DEFAULT_MAX_ITEMS = 30
@@ -70,7 +73,7 @@ OPENCITY_QUERY_TEMPLATE = "classes [article] sort [published=>desc] limit {limit
 MYPORTAL_TENANT_PATTERN = re.compile(r"/tenants/([A-Za-z0-9_-]+)/")
 MYPORTAL_PREFIX = "/myportal/"
 MYPORTAL_CONTENT_SUFFIX = "/api/content"
-MYPORTAL_DEFAULT_TYPES = ("rer_news", "rve_news")
+MYPORTAL_DEFAULT_TYPES = ("rer_news", "rve_news", "pnrr_news")
 MYPORTAL_PARAM_TYPE = "type"
 MYPORTAL_PARAM_PAGE = "pageIndex"
 MYPORTAL_PARAM_NOT_HIDDEN = "onlyNotHidden"
@@ -121,10 +124,10 @@ SELECTOR_CARD = ".card"
 SELECTOR_CARD_TITLE = ".card-title"
 SELECTOR_DESIGN_COMUNI_TITLE = (
     "h3.title-small-semi-bold-big, h4.title-small-semi-bold-big, "
-    ".cmp-list-card-img__body-title, .card__title"
+    ".cmp-list-card-img__body-title, .card__title, h3.text-break"
 )
 SELECTOR_CARD_TEXT = ".card-text"
-SELECTOR_CARD_DESCRIPTION = ".card-description"
+SELECTOR_CARD_DESCRIPTION = ".card-description, .cmp-list-card-img__body-description"
 SELECTOR_CARD_DATE = ".data"
 SELECTOR_CARD_CALENDAR = ".card-calendar"
 SELECTOR_CATEGORY_TOP = ".category-top"
@@ -220,6 +223,7 @@ class FeedConfig:
     feed_url: str | None = None
     tenant: str | None = None
     wp_endpoint: str | None = None
+    geo_restricted: bool = False
 
 
 @dataclass(frozen=True)
@@ -357,6 +361,45 @@ def is_retryable_status(status_code: int) -> bool:
     return status_code >= HTTP_SERVER_ERROR_MIN
 
 
+GEO_PROXY_ENV = "EU_PROXY_URL"
+_GEO_RESTRICTED_HOSTS: set[str] = set()
+
+
+class GeoRestrictedError(NonRetryableHttpError):
+    """Raised when a geo-restricted host is requested without a proxy configured."""
+
+
+def register_geo_restricted_urls(urls: list[str]) -> None:
+    """Mark the hosts of these URLs as reachable only through the EU proxy."""
+    for url in urls:
+        host = (urlparse(url).hostname or EMPTY_STRING).lower()
+        if host:
+            _GEO_RESTRICTED_HOSTS.add(host)
+
+
+def is_geo_restricted_url(url: str) -> bool:
+    """Return True when the URL's host was registered as geo-restricted."""
+    return (urlparse(url).hostname or EMPTY_STRING).lower() in _GEO_RESTRICTED_HOSTS
+
+
+def geo_proxies_for_url(url: str) -> dict[str, str] | None:
+    """Return requests proxies for geo-restricted hosts, or None for direct access.
+
+    Raises GeoRestrictedError when the host is restricted but no proxy is set,
+    so the caller skips straight to its fallback instead of waiting on timeouts.
+    """
+    if not is_geo_restricted_url(url):
+        return None
+
+    proxy_url = os.environ.get(GEO_PROXY_ENV, EMPTY_STRING).strip()
+    if not proxy_url:
+        raise GeoRestrictedError(
+            f"Geo-restricted host and {GEO_PROXY_ENV} is not set: {url}"
+        )
+
+    return {"http": proxy_url, "https": proxy_url}
+
+
 def request_with_retries(
     url: str,
     headers: dict[str, str],
@@ -365,6 +408,7 @@ def request_with_retries(
 ) -> requests.Response:
     """Perform a GET request, retrying only transient network, 429, or 5xx errors."""
     last_error: requests.RequestException | None = None
+    proxies = geo_proxies_for_url(url)
 
     for attempt in range(1, MAX_FETCH_ATTEMPTS + 1):
         try:
@@ -372,7 +416,8 @@ def request_with_retries(
                 url,
                 params=params,
                 headers=headers,
-                timeout=timeout_seconds,
+                timeout=(min(CONNECT_TIMEOUT_SECONDS, timeout_seconds), timeout_seconds),
+                proxies=proxies,
             )
             if response.ok:
                 return response
@@ -665,6 +710,47 @@ def build_card_item(
     )
 
 
+HALLEY_NEWS_LINK_SELECTOR = 'a[href*="mostra_news.php"]'
+
+
+def parse_halley_news_html(soup, page_url: str, max_items: int) -> list[rfeed.Item]:
+    """Parse Halley Informatica elenco_news.php pages into RSS items."""
+    items: list[rfeed.Item] = []
+    seen_links: set[str] = set()
+
+    for anchor in soup.select(HALLEY_NEWS_LINK_SELECTOR):
+        href = anchor.get(ATTR_HREF)
+        title_text = sanitize_xml_text(anchor.get_text(" ", strip=True))
+        if not href or not title_text:
+            continue
+
+        full_link = urljoin(page_url, href)
+        if full_link in seen_links:
+            continue
+
+        container = anchor.find_parent(["div", "article", "li"])
+        time_node = None
+        if container is not None:
+            time_node = container.find(TAG_TIME)
+            if time_node is None and container.parent is not None:
+                time_node = container.parent.find(TAG_TIME)
+
+        raw_date = time_node.get(ATTR_DATETIME) if time_node is not None else None
+        pub_date = parse_pub_date(raw_date)
+        seen_links.add(full_link)
+        items.append(
+            rfeed.Item(
+                title=title_text,
+                link=full_link,
+                description=EMPTY_STRING,
+                guid=rfeed.Guid(full_link),
+                pubDate=pub_date,
+            )
+        )
+
+    return sort_items_newest_first(items)[:max_items]
+
+
 def parse_bootstrap_html(html_text: str, page_url: str, max_items: int) -> list[rfeed.Item]:
     """Parse server-rendered Bootstrap Italia cards into RSS items."""
     # Lazy import keeps Plone-only environments functional without BeautifulSoup installed.
@@ -719,7 +805,10 @@ def parse_bootstrap_html(html_text: str, page_url: str, max_items: int) -> list[
         if len(items) >= max_items:
             return items
 
-    return items
+    if items:
+        return items
+
+    return parse_halley_news_html(soup, page_url, max_items)
 
 
 def fetch_bootstrap_html_items(page_url: str, config: FeedConfig) -> list[rfeed.Item]:

@@ -137,3 +137,26 @@ Required per feed: `slug` (filename stem, `a-zA-Z0-9_-`), `title`, and `url`. Op
 - **WordPress REST API (`wp_api`)**: WordPress sites (such as Provincia di Modena and Provincia di Reggio Emilia) expose JSON posts/custom post types under `/wp-json/wp/v2/<endpoint>`.
 - **Bootstrap Italia HTML fallback (`bootstrap_html`)**: Server-rendered `.card` pages (standard `.card-title` / `<a><h3 class="card-title">` wrappers, `<a class="card-title">`, Design Comuni Italia WordPress `h3/h4.title-small-semi-bold-big`, Kibernetes `.cmp-list-card-img__body-title`, and `.card-calendar` / Italian month dates) are parsed via BeautifulSoup with `?tipo=` taxonomy filters excluded and dated cards sorted newest-first (no Selenium or Chrome needed).
 - **Resilient parallel builds**: `.github/workflows/publish-feeds.yml` runs every 3 hours (`15 */3 * * *`) using `--workers 40` and `--fallback-base-url`, preserving previously published feeds on transient upstream errors and tolerating single-site outages.
+
+---
+
+## Geo-restricted portals (`EU_PROXY_URL`)
+
+About 500 municipal portals (mostly one Fastweb hosting network, `93.56.55.0/24`, used by many Veneto, Ferrara, Vibo Valentia, and Lecce comuni, plus a few smaller hosts) drop connections from outside Italy or Europe. GitHub-hosted runners are in the US, so these feeds time out in CI while working fine from an Italian connection. Some of them (e.g. Catania, Zagarolo) accept **Italian IPs only**.
+
+- Such feeds carry `"geo_restricted": true` in `feeds.json`. Discovery sets the flag automatically from `GEO_RESTRICTED_NETWORKS` in `discover_region.py`; re-flag an existing config without probing with:
+  ```bash
+  python3 discover_region.py --retag-geo feeds.json
+  ```
+- When the `EU_PROXY_URL` environment variable is set (`http://user:password@host:port`), all requests to flagged hosts go through that proxy; every other feed is fetched directly.
+- Without `EU_PROXY_URL`, flagged feeds skip the network entirely and use the last published copy (`--fallback-base-url`), so CI no longer waits on their timeouts.
+- Connections now give up after 6 seconds (`CONNECT_TIMEOUT_SECONDS`) instead of 30, while slow responses still get the full 30-second read timeout.
+
+### Setting up the proxy
+
+1. Create a small Linux VM **located in Italy** (for example Oracle Cloud Always Free in the Milan region, or an Aruba Cloud VPS). Traffic is well under 1 GB per month.
+2. Install tinyproxy and copy [`deploy/tinyproxy.conf`](deploy/tinyproxy.conf) and [`deploy/tinyproxy-filter`](deploy/tinyproxy-filter), replacing `CHANGE_ME` with a long random password. The config only relays to `.it` hosts and requires that password, so it is not an open proxy.
+3. Open TCP port 8888 in the VM's firewall/security list.
+4. Add the repository secret **Settings → Secrets and variables → Actions → `EU_PROXY_URL`** = `http://feeds:<password>@<vm-ip>:8888`.
+5. Run the workflow manually; the build log prints `N geo-restricted feeds: via proxy`.
+

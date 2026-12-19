@@ -47,6 +47,8 @@ jobs:
       - name: Build RSS feeds, index page, and OPML bundle
         env:
           PAGES_BASE_URL: ${{ steps.pages.outputs.base_url }}
+          # Italian HTTP(S) proxy for feeds flagged geo_restricted (see readme). Optional.
+          EU_PROXY_URL: ${{ secrets.EU_PROXY_URL }}
         run: |
           python3 build_feeds.py --config feeds.json --output-dir _site --fallback-base-url "${PAGES_BASE_URL}" --workers 40
 

@@ -7,12 +7,15 @@ import csv
 from dataclasses import dataclass
 from enum import Enum
 import io
+import ipaddress
 import json
 from pathlib import Path
 import re
+import socket
 import unicodedata
 from urllib.parse import urljoin, urlparse
 import xml.etree.ElementTree as ET
+import zlib
 
 from bs4 import BeautifulSoup
 import requests
@@ -79,10 +82,17 @@ class EntityScope(str, Enum):
     COMUNI_ONLY = "comuni_only"
 
 
+class PreserveMode(str, Enum):
+    """Whether to re-probe target regions fully or keep all existing entries."""
+
+    REPLACE_REGION = "replace_region"
+    MISSING_ONLY = "missing_only"
+
+
 DEFAULT_REGION = "Emilia-Romagna"
 DEFAULT_OUTPUT_PATH = Path("feeds.json")
 DEFAULT_WORKERS = 32
-DISCOVERY_TIMEOUT_SECONDS = 8
+DISCOVERY_TIMEOUT_SECONDS = 10
 INDICEPA_TIMEOUT_SECONDS = 30
 MIN_HTML_CARD_COUNT = 2
 SAMPLE_BATCH_SIZE = 2
@@ -102,6 +112,7 @@ HEADER_ACCEPT = "Accept"
 ACCEPT_JSON = "application/json"
 ACCEPT_XML = "application/rss+xml, application/atom+xml, application/xml, text/xml"
 
+COL_COD_AMM = "cod_amm"
 COL_DES_AMM = "des_amm"
 COL_PROVINCE = "Provincia"
 COL_REGION = "Regione"
@@ -119,6 +130,7 @@ COMMON_NATIVE_RSS_PATHS = (
     "/novita/notizie/RSS",
     "/notizie/RSS",
     "/files/rss/notizie.xml",
+    "/RSSNews",
     "/rss.xml",
     "/?type=100",
 )
@@ -137,6 +149,7 @@ BOOTSTRAP_NEWS_PATHS = (
     "/novita/",
 )
 BOOTSTRAP_LINK_HREF_HINT = "egschtst6.hbl"
+BOOTSTRAP_HALLEY_HREF_HINT = "elenco_news.php"
 BOOTSTRAP_LINK_TEXT_HINT = "tutte le novità"
 BOOTSTRAP_EXACT_LINK_TEXTS = frozenset(
     {"novità", "novita", "notizie", "tutte le novità", "tutte le notizie", "news"}
@@ -153,6 +166,24 @@ BOOTSTRAP_LINK_PATH_SUFFIXES = (
     "/novita.html",
     "/notizie.html",
 )
+ALL_REGIONS_TOKEN = "all"
+
+# Hosting networks that drop connections from outside Italy/Europe (verified with
+# check-host.net, December 2026: HTTP 200 from Italy, timeouts from US nodes).
+# Feeds hosted here get "geo_restricted": true and are fetched via EU_PROXY_URL in CI.
+GEO_RESTRICTED_NETWORKS = tuple(
+    ipaddress.ip_network(cidr)
+    for cidr in (
+        "93.56.55.0/24",  # Fastweb: ~370 Design Comuni portals (Veneto, FE, VV, LE, ...)
+        "92.223.222.0/24",  # Italy-only: Zagarolo, Bronte, Licata, Naro, ...
+        "195.231.87.0/24",  # Vobbia, Arquata Scrivia
+        "217.147.144.0/22",  # Valle d'Aosta comuni (Courmayeur, Charvensod, ...)
+        "81.126.137.47/32",  # Comune di Catania (Italy-only)
+        "95.157.78.56/32",  # Comune di Lago (Italy-only)
+        "193.43.173.250/32",  # Comune di Lignano Sabbiadoro
+    )
+)
+KEY_GEO_RESTRICTED = "geo_restricted"
 PLONE_PREFIX_ORDER = (ApiPrefix.PLUS_API, ApiPrefix.API)
 
 SLUG_CLEAN_PATTERN = re.compile(r"[^a-z0-9]+")
@@ -169,6 +200,7 @@ class MunicipalityRow:
     province: str
     website: str
     region: str = DEFAULT_REGION
+    cod_amm: str = EMPTY_STRING
 
 
 @dataclass(frozen=True)
@@ -225,13 +257,14 @@ def fetch_indicepa_entities(
     raw_text = response.content.decode("utf-8-sig", errors="replace")
 
     reader = csv.DictReader(io.StringIO(raw_text), delimiter="\t")
+    include_all = len(regions) == 1 and regions[0].strip().lower() == ALL_REGIONS_TOKEN
     target_regions = {region.strip().lower() for region in regions if region.strip()}
     target_province = province_filter.strip().upper() if province_filter else None
 
     rows: list[MunicipalityRow] = []
     for row in reader:
         region_name = (row.get(COL_REGION) or EMPTY_STRING).strip()
-        if region_name.lower() not in target_regions:
+        if not include_all and region_name.lower() not in target_regions:
             continue
 
         name = (row.get(COL_DES_AMM) or EMPTY_STRING).strip()
@@ -248,12 +281,14 @@ def fetch_indicepa_entities(
             continue
 
         website = (row.get(COL_WEBSITE) or EMPTY_STRING).strip()
+        cod_amm = (row.get(COL_COD_AMM) or EMPTY_STRING).strip()
         rows.append(
             MunicipalityRow(
                 name=name,
                 province=group,
                 website=website,
                 region=region_name,
+                cod_amm=cod_amm,
             )
         )
 
@@ -488,13 +523,17 @@ def detect_myportal_api(
     origin: str,
     home_html: str,
     session: requests.Session,
+    fallback_tenant: str = EMPTY_STRING,
 ) -> tuple[str, str] | None:
-    """Return (tenant, content_type) if the portal runs Lepida MyPortal with news."""
+    """Return (tenant, content_type) if the portal runs Lepida/Veneto MyPortal with news."""
     match = MYPORTAL_TENANT_PATTERN.search(home_html)
-    if match is None:
+    if match is not None:
+        tenant = match.group(1)
+    elif fallback_tenant and "myportal" in home_html.lower():
+        tenant = fallback_tenant.upper()
+    else:
         return None
 
-    tenant = match.group(1)
     api_url = f"{origin}{MYPORTAL_PREFIX}{tenant}{MYPORTAL_CONTENT_SUFFIX}"
 
     for content_type in MYPORTAL_DEFAULT_TYPES:
@@ -565,7 +604,11 @@ def detect_bootstrap_html(
 
         text = anchor.get_text(" ", strip=True).lower()
         full_url = urljoin(home_url, href).split("#")[0]
-        if BOOTSTRAP_LINK_HREF_HINT in href.lower() or BOOTSTRAP_LINK_TEXT_HINT in text:
+        if (
+            BOOTSTRAP_LINK_HREF_HINT in href.lower()
+            or BOOTSTRAP_HALLEY_HREF_HINT in href.lower()
+            or BOOTSTRAP_LINK_TEXT_HINT in text
+        ):
             if full_url not in seen_urls:
                 seen_urls.add(full_url)
                 candidate_urls.append(full_url)
@@ -683,8 +726,13 @@ def probe_municipality(
             },
         )
 
-    # 4. Check Lepida MyPortal API.
-    myportal_match = detect_myportal_api(origin, home_html, session)
+    # 4. Check Lepida / Veneto MyPortal API.
+    myportal_match = detect_myportal_api(
+        origin,
+        home_html,
+        session,
+        fallback_tenant=row.cod_amm,
+    )
     if myportal_match is not None:
         tenant, content_type = myportal_match
         return DiscoveryOutcome(
@@ -745,6 +793,50 @@ CURATED_SLUGS = frozenset({"comune", "comune-eventi", "regione", "reggio", "soli
 CURATED_GROUPS = frozenset({GROUP_REGIONE, GROUP_PROVINCE, GROUP_UNIVERSITA})
 
 
+def resolve_geo_restricted(host: str) -> bool | None:
+    """Return whether a host resolves into GEO_RESTRICTED_NETWORKS (None if DNS fails)."""
+    try:
+        address = ipaddress.ip_address(socket.gethostbyname(host))
+    except (OSError, ValueError):
+        return None
+
+    return any(address in network for network in GEO_RESTRICTED_NETWORKS)
+
+
+def tag_geo_restricted(entries: list[dict[str, object]], workers: int) -> int:
+    """Set or clear "geo_restricted" on each entry from its hosts; return the flagged count.
+
+    Entries whose hosts all fail DNS keep their current flag.
+    """
+    def hosts_of(entry: dict[str, object]) -> set[str]:
+        urls = (entry.get("url"), entry.get("feed_url"))
+        return {urlparse(str(url)).hostname or EMPTY_STRING for url in urls if url} - {EMPTY_STRING}
+
+    all_hosts = sorted({host for entry in entries for host in hosts_of(entry)})
+    with ThreadPoolExecutor(max_workers=workers) as executor:
+        verdicts = dict(zip(all_hosts, executor.map(resolve_geo_restricted, all_hosts)))
+
+    for entry in entries:
+        results = [verdicts[host] for host in hosts_of(entry)]
+        if any(result is True for result in results):
+            entry[KEY_GEO_RESTRICTED] = True
+        elif any(result is False for result in results):
+            entry.pop(KEY_GEO_RESTRICTED, None)
+
+    return sum(1 for entry in entries if entry.get(KEY_GEO_RESTRICTED) is True)
+
+
+def retag_geo_config(config_path: Path, workers: int) -> None:
+    """Re-flag geo-restricted feeds in an existing feeds.json without probing portals."""
+    data = json.loads(config_path.read_text(encoding=OUTPUT_ENCODING))
+    flagged = tag_geo_restricted(data["feeds"], workers)
+    config_path.write_text(
+        json.dumps(data, indent=JSON_INDENT, ensure_ascii=False) + "\n",
+        encoding=OUTPUT_ENCODING,
+    )
+    print(f"{flagged} of {len(data['feeds'])} feeds flagged {KEY_GEO_RESTRICTED} in {config_path}")
+
+
 def should_preserve_entry(entry: dict[str, object], target_regions: set[str]) -> bool:
     """Return True if an existing feeds.json entry should be kept verbatim."""
     entry_region = str(entry.get("region") or DEFAULT_REGION).strip().lower()
@@ -760,19 +852,25 @@ def should_preserve_entry(entry: dict[str, object], target_regions: set[str]) ->
 def load_preserved_entries(
     preserve_path: Path | None,
     target_regions: set[str],
+    preserve_mode: PreserveMode,
 ) -> tuple[list[dict], set[str], set[str]]:
-    """Keep untouched regions and curated core entries verbatim across incremental runs."""
+    """Keep untouched regions/curated entries (or all existing entries in MISSING_ONLY mode)."""
     if preserve_path is None or not preserve_path.exists():
         return [], set(), set()
 
     data = json.loads(preserve_path.read_text(encoding=OUTPUT_ENCODING))
     kept_entries: list[dict] = []
     reserved_hosts: set[str] = set()
+    include_all = ALL_REGIONS_TOKEN in target_regions
 
     for raw_entry in data.get("feeds", []):
         if not isinstance(raw_entry, dict):
             continue
-        if not should_preserve_entry(raw_entry, target_regions):
+        keep = (
+            preserve_mode == PreserveMode.MISSING_ONLY
+            or should_preserve_entry(raw_entry, target_regions)
+        )
+        if not keep:
             continue
 
         normalized = dict(raw_entry)
@@ -780,7 +878,7 @@ def load_preserved_entries(
         kept_entries.append(normalized)
 
         entry_region = str(normalized["region"]).strip().lower()
-        if entry_region in target_regions and normalized.get("url"):
+        if (include_all or entry_region in target_regions) and normalized.get("url"):
             reserved_hosts.add(normalize_host(str(normalized["url"])))
 
     reserved_slugs = {str(entry["slug"]) for entry in kept_entries if entry.get("slug")}
@@ -852,6 +950,13 @@ def parse_args() -> argparse.Namespace:
         description="Discover compatible municipal and regional RSS feeds via IndicePA."
     )
     parser.add_argument(
+        "--retag-geo",
+        type=Path,
+        default=None,
+        metavar="FEEDS_JSON",
+        help="Only re-flag geo_restricted feeds in this feeds.json (no discovery).",
+    )
+    parser.add_argument(
         "--region",
         default=DEFAULT_REGION,
         help=(
@@ -883,6 +988,12 @@ def parse_args() -> argparse.Namespace:
         help="Existing feeds.json whose untouched regions and curated entries are kept.",
     )
     parser.add_argument(
+        "--preserve-mode",
+        choices=[mode.value for mode in PreserveMode],
+        default=PreserveMode.REPLACE_REGION.value,
+        help="Whether to replace target regions or only probe missing entities.",
+    )
+    parser.add_argument(
         "--workers",
         type=int,
         default=DEFAULT_WORKERS,
@@ -894,8 +1005,13 @@ def parse_args() -> argparse.Namespace:
 def main() -> None:
     """Fetch IndicePA entities, probe portals in parallel, and write feeds.json."""
     args = parse_args()
+    if args.retag_geo is not None:
+        retag_geo_config(args.retag_geo, args.workers)
+        return
+
     target_regions = parse_region_list(args.region)
     scope = EntityScope(args.scope)
+    preserve_mode = PreserveMode(args.preserve_mode)
 
     entities = fetch_indicepa_entities(target_regions, args.province, scope)
     region_label = ", ".join(target_regions)
@@ -904,7 +1020,17 @@ def main() -> None:
     preserved_entries, reserved_slugs, reserved_hosts = load_preserved_entries(
         args.preserve_config,
         {region.lower() for region in target_regions},
+        preserve_mode,
     )
+
+    if preserve_mode == PreserveMode.MISSING_ONLY:
+        entities = [
+            row for row in entities if row.website and normalize_host(row.website) not in reserved_hosts
+        ]
+        print(f"Probing {len(entities)} missing entities (keeping {len(preserved_entries)} existing feeds)")
+
+    # Distribute probing order across hosts/consortia to avoid burst timeouts (e.g. Siscom).
+    entities.sort(key=lambda row: zlib.crc32((row.website or row.name).encode(OUTPUT_ENCODING)))
 
     with ThreadPoolExecutor(max_workers=args.workers) as executor:
         outcomes = list(
@@ -927,6 +1053,8 @@ def main() -> None:
     unique_discovered = assign_unique_slugs(discovered, reserved_slugs)
 
     all_feeds = [*preserved_entries, *unique_discovered]
+    geo_flagged = tag_geo_restricted(all_feeds, args.workers)
+    print(f"{geo_flagged} feeds flagged {KEY_GEO_RESTRICTED} (fetched via EU_PROXY_URL in CI)")
     present_regions = {str(entry.get("region") or DEFAULT_REGION) for entry in all_feeds}
     if len(present_regions) > 1:
         site_title = MULTI_REGION_SITE_TITLE

@@ -8,6 +8,7 @@ from datetime import datetime, timedelta, timezone
 from enum import Enum
 import html
 import json
+import os
 from pathlib import Path
 import re
 import shutil
@@ -26,12 +27,15 @@ from plone_rss import (
     DEFAULT_PORTAL_TYPES,
     DEFAULT_REGION,
     FEED_LANGUAGE,
+    GEO_PROXY_ENV,
     FeedConfig,
     NormalizedItem,
     OUTPUT_ENCODING,
     SourceMode,
     generate_feed_result,
+    geo_proxies_for_url,
     parse_xml_feed_items,
+    register_geo_restricted_urls,
     request_with_retries,
 )
 
@@ -95,6 +99,7 @@ KEY_MODE = "mode"
 KEY_FEED_URL = "feed_url"
 KEY_TENANT = "tenant"
 KEY_WP_ENDPOINT = "wp_endpoint"
+KEY_GEO_RESTRICTED = "geo_restricted"
 KEY_ITEMS_JSON = "items"
 
 SLUG_PATTERN = re.compile(r"^[a-zA-Z0-9_-]+$")
@@ -385,6 +390,9 @@ def parse_feed_entry(raw_entry: object, seen_slugs: set[str]) -> FeedConfig:
     language = str(raw_entry.get(KEY_LANGUAGE, FEED_LANGUAGE)).strip() or FEED_LANGUAGE
     province = str(raw_entry.get(KEY_PROVINCE, EMPTY_STRING)).strip()
     region = str(raw_entry.get(KEY_REGION, DEFAULT_REGION)).strip() or DEFAULT_REGION
+    raw_geo_restricted = raw_entry.get(KEY_GEO_RESTRICTED, False)
+    if not isinstance(raw_geo_restricted, bool):
+        raise ValueError(f"Feed '{slug}': {KEY_GEO_RESTRICTED} must be true or false")
 
     return FeedConfig(
         default_url=url,
@@ -401,6 +409,7 @@ def parse_feed_entry(raw_entry: object, seen_slugs: set[str]) -> FeedConfig:
         feed_url=feed_url,
         tenant=tenant,
         wp_endpoint=wp_endpoint,
+        geo_restricted=raw_geo_restricted,
     )
 
 
@@ -416,6 +425,15 @@ def load_site_spec(config_path: Path) -> SiteSpec:
 
     seen_slugs: set[str] = set()
     feeds = tuple(parse_feed_entry(entry, seen_slugs) for entry in raw_feeds)
+    register_geo_restricted_urls(
+        [
+            url
+            for feed in feeds
+            if feed.geo_restricted
+            for url in (feed.default_url, feed.feed_url)
+            if url
+        ]
+    )
 
     site_title = str(raw_data.get(KEY_SITE_TITLE, DEFAULT_SITE_TITLE)).strip()
     site_description = str(
@@ -500,6 +518,7 @@ def fetch_native_preview_items(
             feed.feed_url,
             headers=headers,
             timeout=NATIVE_PREVIEW_TIMEOUT_SECONDS,
+            proxies=geo_proxies_for_url(feed.feed_url),
         )
         if resp.ok and resp.content.strip():
             parsed = parse_xml_feed_items(resp.content, feed.max_items)
@@ -1344,6 +1363,12 @@ def build_site(
 ) -> None:
     """Generate all RSS feeds in parallel, then emit viewer assets, index.html, and feeds.opml."""
     spec = load_site_spec(config_path)
+    geo_count = sum(1 for feed in spec.feeds if feed.geo_restricted)
+    if geo_count:
+        proxy_state = "via proxy" if os.environ.get(GEO_PROXY_ENV, "").strip() else (
+            f"{GEO_PROXY_ENV} not set, using fallbacks only"
+        )
+        print(f"{geo_count} geo-restricted feeds: {proxy_state}")
     output_dir.mkdir(parents=True, exist_ok=True)
     viewer_data_dir = output_dir / VIEWER_DATA_DIR
     viewer_data_dir.mkdir(parents=True, exist_ok=True)
