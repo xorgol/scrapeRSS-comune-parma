@@ -140,23 +140,190 @@ Required per feed: `slug` (filename stem, `a-zA-Z0-9_-`), `title`, and `url`. Op
 
 ---
 
-## Geo-restricted portals (`EU_PROXY_URL`)
+## Geo-blocked public portals (`EU_PROXY_URL`)
 
-About 500 municipal portals (mostly one Fastweb hosting network, `93.56.55.0/24`, used by many Veneto, Ferrara, Vibo Valentia, and Lecce comuni, plus a few smaller hosts) drop connections from outside Italy or Europe. GitHub-hosted runners are in the US, so these feeds time out in CI while working fine from an Italian connection. Some of them (e.g. Catania, Zagarolo) accept **Italian IPs only**.
+### The problem
 
-- Such feeds carry `"geo_restricted": true` in `feeds.json`. Discovery sets the flag automatically from `GEO_RESTRICTED_NETWORKS` in `discover_region.py`; re-flag an existing config without probing with:
+**503 Italian public administrations** (as of December 2026) run official websites that refuse connections from outside Italy or Europe. From an Italian connection they load instantly. From the United States, Canada, or Asia, which includes GitHub's hosted CI runners, the connection simply times out.
+
+These are public information sites: news, notices, deadlines, and events that residents are entitled to read. Geo-blocking them locks out Italian citizens living abroad (AIRE), anyone travelling, foreign residents and researchers, and the feed readers, archives, and aggregators people use to follow them. It does little against attackers, who can rent an Italian server or VPN for a few euros a month. If you run, commission, or administer one of these sites, please remove the country filter.
+
+### Who blocks
+
+Measured with [check-host.net](https://check-host.net) probes from Italy, the Netherlands, and the US, and confirmed by every GitHub Actions build failing on exactly the same sites.
+
+| Hosting network | Registered as (RIPE whois) | Portals | Reachable from | Notes |
+| --- | --- | ---: | --- | --- |
+| `93.56.55.0/24` | FASTWEB-Boxxapps, "Boxxapps public subnet" | 391 | Europe only | WordPress "Design Comuni" sites. In a sample of 40, the footer **Credits** link points to Halley Veneto (28), Halley Sardegna (4), Immedia S.p.A. (4), and SVIC (4). Tresignana is one of these. |
+| `92.223.222.0/24` | FASTWEB-WE-COM, "WE-COM public subnet" | 73 | **Italy only** | Zagarolo, Bronte, Licata, Naro, Pontinia, … (WordPress on Plesk) |
+| `217.147.144.0/22` | INVA-NET, IN.VA. S.p.A. (Valle d'Aosta in-house IT company) | 30 | Europe only | Valle d'Aosta comuni (Courmayeur, Charvensod, Champdepraz, …) |
+| `195.231.87.0/24` | ARUBA-NET, Aruba S.p.A. Cloud Services | 5 | Europe only | Vobbia, Arquata Scrivia, … |
+| `95.157.78.56` | CDLAN SpA | 2 | **Italy only** | Comune di Lago (Drupal, BBS srl) |
+| `81.126.137.47` | INTERBUSINESS datacenter (TIM) | 1 | **Italy only** | Comune di Catania |
+| `193.43.173.250` | RAFVG-NET, Regione Autonoma Friuli Venezia Giulia | 1 | Europe only | Comune di Lignano Sabbiadoro (Plone) |
+
+"Europe only" means that Italian and Dutch probes loaded the page while US probes timed out (or, for Vobbia, got `403 Forbidden`). "Italy only" means the Dutch probe timed out too. Other networks were checked from a single sample site each.
+
+A few portals also fail in CI but are **not** geo-blocked, so they are not listed here: Bari and Rimini were unreachable or returned 403 everywhere, and Lodi, Lissone, and Ivrea block automated clients at random from every country (CloudFront).
+
+The full list of geo-blocking administrations, by region and province:
+
+<details><summary><b>Veneto</b> (237)</summary>
+
+- **BL** (6): Alpago, Arsie', La Valle Agordina, Lamon, Ospitale di Cadore, Ponte nelle Alpi
+- **PD** (57): Agna, Anguillara Veneta, Arqua Petrarca, Baone, Barbona, Battaglia Terme, Borgoricco, Brugine, Campo San Martino, Campodoro, Camposampiero, Candiana, Casale di Scodosia, Casalserugo, Castelbaldo, Cinto Euganeo, Curtarolo, Due Carrare, Fontaniva, Galliera Veneta, Galzignano Terme, Gazzo, Grantorto, Legnaro, Limena, Lozzo Atestino, Masera' di Padova, Masi, Massanzago, Megliadino San Vitale, Merlara, Monselice, Montegrotto Terme, Pernumia, Piacenza D'Adige, Ponso, Ponte San Nicolo', Rovolon, Saccolongo, San Giorgio In Bosco, San Martino di Lupari, San Pietro In Gu, San Pietro Viminario, Sant'Elena, Sant'Urbano, Santa Caterina d'Este, Saonara, Selvazzano Dentro, Teolo, Torreglia, Tribano, Veggiano, Villa del Conte, Villa Estense, Villafranca Padovana, Villanova di Camposampiero, Vo'
+- **RO** (22): Badia Polesine, Bergantino, Bosaro, Calto, Castelmassa, Castelnovo Bariano, Ceneselli, Costa di Rovigo, Ficarolo, Fiesso Umbertiano, Frassinelle Polesine, Fratta Polesine, Gaiba, Giacciano Con Baruchella, Lusia, Pettorazza Grimani, Pincara, Porto Tolle, Salara, Stienta, Taglio di Po, Villanova Marchesana
+- **TV** (38): Borso del Grappa, Casale sul Sile, Casier, Castelcucco, Castello di Godego, Cavaso del Tomba, Cessalto, Codogne', Colle Umberto, Cordignano, Crocetta del Montello, Farra di Soligo, Fonte, Giavera del Montello, Gorgo al Monticano, Istrana, Monfumo, Moriago della Battaglia, Nervesa della Battaglia, Pederobba, Pieve del Grappa, Pieve di Soligo, Possagno, Preganziol, Quinto di Treviso, Refrontolo, Riese Pio X, Salgareda, San Biagio di Callalta, San Fior, San Pietro di Feletto, San Zenone degli Ezzelini, Segusino, Sernaglia della Battaglia, Valdobbiadene, Vedelago, Volpago del Montello, Zero Branco
+- **VE** (16): Campagna Lupia, Campolongo Maggiore, Camponogara, Caorle, Ceggia, Cinto Caomaggiore, Fossalta di Piave, Fossalta di Portogruaro, Gruaro, Marcon, Meolo, Musile di Piave, Noale, San Stino di Livenza, Teglio Veneto, Torre di Mosto
+- **VI** (57): Agugliaro, Albettone, Alonte, Arsiero, Asiago, Bolzano Vicentino, Brendola, Brogliano, Caldogno, Caltrano, Calvene, Camisano Vicentino, Carre', Chiuppano, Cogollo del Cengio, Cornedo Vicentino, Creazzo, Crespadoro, Dueville, Fara Vicentino, Foza, Gallio, Grumolo delle Abbadesse, Isola Vicentina, Laghi, Lastebasse, Lonigo, Lugo di Vicenza, Lusiana Conco, Marano Vicentino, Montegalda, Montegaldella, Montorso Vicentino, Nogarole Vicentino, Nove, Pedemonte, Pianezze, Pove del Grappa, Pozzoleone, Roana, Rossano Veneto, Rotzo, Salcedo, Sandrigo, Sarcedo, Sarego, Solagna, Sovizzo, Tonezza del Cimone, Torri di Quartesolo, Trissino, Val Liona, Valbrenta, Valdastico, Zermeghedo, Zovencedo, Zugliano
+- **VR** (41): Albaredo D'Adige, Belfiore, Bevilacqua, Buttapietra, Caldiero, Castel D'Azzano, Castelnuovo del Garda, Colognola ai Colli, Concamarise, Erbe', Erbezzo, Ferrara di Monte Baldo, Gazzo Veronese, Illasi, Lazise, Legnago, Mezzane di Sotto, Minerbe, Negrar di Valpolicella, Nogara, Oppeano, Pastrengo, Pescantina, Povegliano Veronese, Pressana, Rivoli Veronese, Ronco all'Adige, Rovere Veronese, Roveredo di Gua', Salizzole, San Mauro di Saline, San Pietro di Morubio, San Pietro In Cariano, Sanguinetto, Sant'anna D'Alfaedo, Soave, Sona, Terrazzo, Veronella, Zevio, Zimella
+
+</details>
+
+<details><summary><b>Sardegna</b> (50)</summary>
+
+- **CA** (17): Armungia, Decimoputzu, Elmas, Gesico, Goni, Monastir, Nuraminis, Samatzai, Sant'Andrea Frius, Selegas, Senorbi', Serdiana, Serri, Siurgus Donigala, Suelli, Villa San Pietro, Villasimius
+- **CI** (7): Domusnovas, Musei, Nuxis, Perdaxius, Piscinas, Sant'Anna Arresi, Villamassargia
+- **NU** (1): Ottana
+- **OG** (1): Ilbono
+- **OR** (8): Ales, Asuni, Morgongiori, Narbolia, Norbello, Nurachi, Paulilatino, Seneghe
+- **OT** (2): Aggius, Badesi
+- **SS** (7): Bono, Bulzi, Cheremule, Codrongianos, Nulvi, Tergu, Tula
+- **VS** (7): Barumini, Collinas, Gesturi, Samassi, San Gavino Monreale, Siddi, Villanovaforru
+
+</details>
+
+<details><summary><b>Sicilia</b> (49)</summary>
+
+- **AG** (4): Favara, Licata, Naro, Villafranca Sicula
+- **CL** (7): Marianopoli, Milena, Montedoro, Sommatino, Sutera, Vallelunga Pratameno, Villalba
+- **CT** (9): Aci Bonaccorsi, Adrano, Bronte, Camporotondo Etneo, Catania, Linguaglossa, Raddusa, Riposto, Santa Venerina
+- **EN** (1): Villarosa
+- **ME** (9): Cesaro', Ficarra, Francavilla di Sicilia, Montagnareale, Roccella Valdemone, San Marco d'Alunzio, San Teodoro, Sant'Agata di Militello, Tortorici
+- **PA** (14): Balestrate, Bolognetta, Casteldaccia, Castellana Sicula, Cefala' Diana, Cerda, Chiusa Sclafani, Contessa Entellina, Corleone, Godrano, Isola delle Femmine, Marineo, San Mauro Castelverde, Ventimiglia di Sicilia
+- **SR** (3): Carlentini, Ferla, Priolo Gargallo
+- **TP** (2): Castellammare del Golfo, Santa Ninfa
+
+</details>
+
+<details><summary><b>Lazio</b> (40)</summary>
+
+- **FR** (6): Castelnuovo Parano, Colle San Magno, Filettino, Ripi, Serrone, Vico nel Lazio
+- **LT** (4): Bassiano, Fondi, Pontinia, Sonnino
+- **RI** (6): Contigliano, Morro Reatino, Orvinio, Poggio Moiano, Pozzaglia Sabina, Rieti
+- **RM** (13): Campagnano di Roma, Capranica Prenestina, Casape, Licenza, Mandela, Montelibretti, Morlupo, Nerola, Palombara Sabina, Rocca di Cave, San Gregorio da Sassola, Santa Marinella, Zagarolo
+- **VT** (11): Caprarola, Castel Sant'Elia, Civita Castellana, Corchiano, Gallese, Montalto di Castro, Monte Romano, Soriano nel Cimino, Sutri, Vejano, Viterbo
+
+</details>
+
+<details><summary><b>Valle d'Aosta/Vallée d'Aoste</b> (30)</summary>
+
+- **AO** (29): Allein, Aymavilles, Brissogne, Champdepraz, Charvensod, Cogne, Courmayeur, Donnas, Emarese, Fenis, Gignod, Gressan, Introd, Jovencan, Montjovet, Morgex, Nus, Pollein, Pont, Pre', Quart, Saint, Sarre, Valgrisenche, Valpelline, Valsavarenche, Valtournenche, Verres, Villeneuve
+
+</details>
+
+<details><summary><b>Friuli-Venezia Giulia</b> (26)</summary>
+
+- **PN** (2): Fontanafredda, Sesto al Reghena
+- **UD** (24): Amaro, Bagnaria Arsa, Bertiolo, Castions di Strada, Cavazzo Carnico, Coseano, Flaibano, Lignano Sabbiadoro, Lusevera, Magnano In Riviera, Manzano, Moruzzo, Nimis, Porpetto, Povoletto, Pulfero, Reana del Rojale, Remanzacco, Rive D'Arcano, San Leonardo, Taipana, Talmassons, Tolmezzo, Verzegnis
+
+</details>
+
+<details><summary><b>Puglia</b> (25)</summary>
+
+- **BA** (1): Alberobello
+- **BR** (1): Torchiarolo
+- **LE** (23): Alessano, Aradeo, Calimera, Cannole, Casarano, Castrignano Del Capo, Copertino, Corigliano d'otranto, Diso, Galatone, Giuggianello, Lizzanello, Maglie, Matino, Melpignano, Miggiano, Montesano Salentino, Muro Leccese, Sanarica, Sannicola, Secli', Spongano, Supersano
+
+</details>
+
+<details><summary><b>Calabria</b> (15)</summary>
+
+- **CS** (3): Amantea, Castrolibero, Lago
+- **CZ** (1): Botricello
+- **KR** (2): Melissa, Petilia Policastro
+- **RC** (3): Bianco, Calanna, Laganadi
+- **VV** (6): Francica, Nardodipace, Nicotera, Rombiolo, Serra San Bruno, Zambrone
+
+</details>
+
+<details><summary><b>Emilia-Romagna</b> (11)</summary>
+
+- **FE** (11): Bondeno, Copparo, Goro, Jolanda di Savoia, Lagosanto, Mesola, Poggio Renatico, Riva del Po, Terre del Reno, Tresignana, Vigarano Mainarda
+
+</details>
+
+<details><summary><b>Umbria</b> (9)</summary>
+
+- **PG** (2): Fratta Todina, Tuoro sul Trasimeno
+- **TR** (7): Acquasparta, Baschi, Fabro, Ficulle, Monteleone d'Orvieto, Parrano, Porano
+
+</details>
+
+<details><summary><b>Toscana</b> (4)</summary>
+
+- **FI** (1): Marradi
+- **GR** (1): Orbetello
+- **LI** (1): Capraia Isola
+- **LU** (1): Camporgiano
+
+</details>
+
+<details><summary><b>Liguria</b> (3)</summary>
+
+- **GE** (2): Ronco Scrivia, Vobbia
+- **SV** (1): Carcare
+
+</details>
+
+<details><summary><b>Piemonte</b> (2)</summary>
+
+- **AL** (1): Arquata Scrivia
+- **TO** (1): Burolo
+
+</details>
+
+<details><summary><b>Campania</b> (1)</summary>
+
+- **NA** (1): Torre del Greco
+
+</details>
+
+<details><summary><b>Lombardia</b> (1)</summary>
+
+- **MN** (1): Schivenoglia
+
+</details>
+
+The list is generated from the `"geo_restricted": true` entries in [`feeds.json`](feeds.json). If a portal lifts its block, or moves to another host, remove its network from `GEO_RESTRICTED_NETWORKS` in [`discover_region.py`](discover_region.py) (or re-run `--retag-geo`) so it is fetched directly again.
+
+### How the build handles them
+
+- Affected feeds carry `"geo_restricted": true` in `feeds.json`. Discovery sets the flag automatically when a portal's host resolves into `GEO_RESTRICTED_NETWORKS`. To re-flag an existing config without probing anything:
   ```bash
   python3 discover_region.py --retag-geo feeds.json
   ```
-- When the `EU_PROXY_URL` environment variable is set (`http://user:password@host:port`), all requests to flagged hosts go through that proxy; every other feed is fetched directly.
-- Without `EU_PROXY_URL`, flagged feeds skip the network entirely and use the last published copy (`--fallback-base-url`), so CI no longer waits on their timeouts.
-- Connections now give up after 6 seconds (`CONNECT_TIMEOUT_SECONDS`) instead of 30, while slow responses still get the full 30-second read timeout.
+- When the `EU_PROXY_URL` environment variable is set (`http://user:password@host:port`), every request to a flagged host goes through that proxy. All other feeds are still fetched directly.
+- When `EU_PROXY_URL` is not set, flagged feeds skip the network entirely and reuse their last published copy (`--fallback-base-url`). A flagged feed that has never been published is omitted until a proxy is configured.
+- For every host, connections give up after 6 seconds (`CONNECT_TIMEOUT_SECONDS`) instead of 30, while slow responses still get the full 30-second read timeout.
 
 ### Setting up the proxy
 
-1. Create a small Linux VM **located in Italy** (for example Oracle Cloud Always Free in the Milan region, or an Aruba Cloud VPS). Traffic is well under 1 GB per month.
-2. Install tinyproxy and copy [`deploy/tinyproxy.conf`](deploy/tinyproxy.conf) and [`deploy/tinyproxy-filter`](deploy/tinyproxy-filter), replacing `CHANGE_ME` with a long random password. The config only relays to `.it` hosts and requires that password, so it is not an open proxy.
-3. Open TCP port 8888 in the VM's firewall/security list.
-4. Add the repository secret **Settings → Secrets and variables → Actions → `EU_PROXY_URL`** = `http://feeds:<password>@<vm-ip>:8888`.
-5. Run the workflow manually; the build log prints `N geo-restricted feeds: via proxy`.
+The proxy **must be in Italy**: some of the portals above accept Italian IP addresses only. Traffic is tiny (about 500 pages, 8 builds a day: well under 1 GB per month).
 
+1. **Create a small Linux VM in Italy.** For example, Oracle Cloud Always Free in the Milan region (`eu-milan-1`), or an Aruba Cloud VPS. Ubuntu 22.04 or later ships tinyproxy 1.11, which this config needs.
+2. **Install tinyproxy** and copy the two files from [`deploy/`](deploy/):
+   ```bash
+   sudo apt install -y tinyproxy
+   sudo cp deploy/tinyproxy.conf /etc/tinyproxy/tinyproxy.conf
+   sudo cp deploy/tinyproxy-filter /etc/tinyproxy/filter
+   ```
+3. **Set a password.** Replace `CHANGE_ME` in `/etc/tinyproxy/tinyproxy.conf` with a long random value (`openssl rand -hex 24`), then `sudo systemctl restart tinyproxy`. The config requires this password and only relays to `.it` hosts on ports 80/443, so it cannot be used as an open proxy.
+4. **Open TCP port 8888.** Do this in the provider's firewall (on Oracle Cloud: the subnet's security list *and* the VM's own `iptables` rules). GitHub's runner IPs change constantly, so rely on the password rather than an IP allow-list.
+5. **Test it from a machine outside Italy** (or just from anywhere, to check the password):
+   ```bash
+   curl -sS -o /dev/null -w '%{http_code}\n' -x 'http://feeds:<password>@<vm-ip>:8888' https://www.comune.tresignana.fe.it/novita/
+   ```
+   `200` means it works. `407` means a wrong password. `403` means the target host was refused by the filter.
+6. **Add the repository secret.** Under **Settings → Secrets and variables → Actions**, create `EU_PROXY_URL` = `http://feeds:<password>@<vm-ip>:8888`.
+7. **Run the workflow** (**Actions → Publish RSS feeds to GitHub Pages → Run workflow**). The build log should print `503 geo-restricted feeds: via proxy`, and the formerly missing feeds (such as `tresignana.rss`) should appear on the site.
