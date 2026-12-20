@@ -61168,6 +61168,3245 @@
       "max_items": 30,
       "mode": "bootstrap_html",
       "geo_restricted": true
+    },
+    {
+      "slug": "luco-dei-marsi",
+      "title": "Novità Comune di Luco Dei Marsi",
+      "region": "Abruzzo",
+      "province": "AQ",
+      "url": "https://www.comune.lucodeimarsi.aq.it/jsps/Novita.jsp",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
+      "slug": "massa-d-albe",
+      "title": "Novità Comune di Massa d'Albe",
+      "region": "Abruzzo",
+      "province": "AQ",
+      "url": "https://www.comune.massadalbe.aq.it/jsps/Novita.jsp",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
+      "slug": "morino",
+      "title": "Novità Comune di Morino",
+      "region": "Abruzzo",
+      "province": "AQ",
+      "url": "https://www.comune.morino.aq.it/jsps/Novita.jsp",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
+      "slug": "san-vincenzo-valle-roveto",
+      "title": "Novità Comune di San Vincenzo Valle Roveto",
+      "region": "Abruzzo",
+      "province": "AQ",
+      "url": "https://www.comune.sanvincenzovalleroveto.aq.it/jsps/Novita.jsp",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
+      "slug": "rosciano-pe-2",
+      "title": "Novità Comune di Rosciano",
+      "region": "Abruzzo",
+      "province": "PE",
+      "url": "https://www.comune.rosciano.pe.it/EG0/EGSCHTST6.HBL?en=eg855&MESSA=PUBBLICA",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
+      "slug": "canna",
+      "title": "Novità Comune di Canna",
+      "region": "Calabria",
+      "province": "CS",
+      "url": "https://www.comune.canna.cs.it",
+      "mode": "native_rss",
+      "feed_url": "https://www.comune.canna.cs.it/RSSNews"
+    },
+    {
+      "slug": "lappano-cs-2",
+      "title": "Novità Comune di Lappano",
+      "region": "Calabria",
+      "province": "CS",
+      "url": "https://lappano.halleyegov.it/EG0/EGSCHTST6.HBL?en=e1894&MESSA=PUBBLICA",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
+      "slug": "mondragone",
+      "title": "Novità Comune di Mondragone",
+      "region": "Campania",
+      "province": "CE",
+      "url": "https://comune.mondragone.ce.it",
+      "mode": "native_rss",
+      "feed_url": "https://comune.mondragone.ce.it/feed/"
+    },
+    {
+      "slug": "cervignano-del-friuli",
+      "title": "Novità Comune di Cervignano del Friuli",
+      "region": "Friuli-Venezia Giulia",
+      "province": "UD",
+      "url": "https://www.comune.cervignanodelfriuli.ud.it",
+      "mode": "native_rss",
+      "feed_url": "https://backoffice4-comuni.regione.fvg.it/feed/030023/it/"
+    },
+    {
+      "slug": "sora",
+      "title": "Novità Comune di Sora",
+      "region": "Lazio",
+      "province": "FR",
+      "url": "https://comune.sora.fr.it/novita",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
+      "slug": "norma",
+      "title": "Novità Comune di Norma",
+      "region": "Lazio",
+      "province": "LT",
+      "url": "https://comune.norma.lt.it/novita",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
+      "slug": "terracina",
+      "title": "Novità Comune di Terracina",
+      "region": "Lazio",
+      "province": "LT",
+      "url": "https://comune.terracina.lt.it/novita/1-news",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
+      "slug": "san-vito-romano",
+      "title": "Novità Comune di San Vito Romano",
+      "region": "Lazio",
+      "province": "RM",
+      "url": "https://comune.sanvitoromano.rm.it/novita",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
+      "slug": "caravonica",
+      "title": "Novità Comune di Caravonica",
+      "region": "Liguria",
+      "province": "IM",
+      "url": "https://www.comune.caravonica.im.it",
+      "mode": "native_rss",
+      "feed_url": "https://www.comune.caravonica.im.it/RSSNews"
+    },
+    {
+      "slug": "pietrabruna",
+      "title": "Novità Comune di Pietrabruna",
+      "region": "Liguria",
+      "province": "IM",
+      "url": "https://www.comune.pietrabruna.im.it",
+      "mode": "native_rss",
+      "feed_url": "https://www.comune.pietrabruna.im.it/RSSNews"
+    },
+    {
+      "slug": "san-lorenzo-al-mare",
+      "title": "Novità Comune di San Lorenzo al Mare",
+      "region": "Liguria",
+      "province": "IM",
+      "url": "https://www.comune.sanlorenzoalmare.im.it",
+      "mode": "native_rss",
+      "feed_url": "https://www.comune.sanlorenzoalmare.im.it/RSSNews"
+    },
+    {
+      "slug": "vallebona",
+      "title": "Novità Comune di Vallebona",
+      "region": "Liguria",
+      "province": "IM",
+      "url": "https://www.comune.vallebona.im.it",
+      "mode": "native_rss",
+      "feed_url": "https://www.comune.vallebona.im.it/RSSNews"
+    },
+    {
+      "slug": "massimino",
+      "title": "Novità Comune di Massimino",
+      "region": "Liguria",
+      "province": "SV",
+      "url": "https://www.comune.massimino.sv.it",
+      "mode": "native_rss",
+      "feed_url": "https://www.comune.massimino.sv.it/RSSNews"
+    },
+    {
+      "slug": "pontinvrea",
+      "title": "Novità Comune di Pontinvrea",
+      "region": "Liguria",
+      "province": "SV",
+      "url": "https://www.comune.pontinvrea.sv.it",
+      "mode": "native_rss",
+      "feed_url": "https://www.comune.pontinvrea.sv.it/RSSNews"
+    },
+    {
+      "slug": "oneta",
+      "title": "Novità Comune di Oneta",
+      "region": "Lombardia",
+      "province": "BG",
+      "url": "https://www.comune.oneta.bg.it/novita",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
+      "slug": "songavazzo",
+      "title": "Novità Comune di Songavazzo",
+      "region": "Lombardia",
+      "province": "BG",
+      "url": "https://www.comune.songavazzo.bg.it",
+      "mode": "native_rss",
+      "feed_url": "https://www.comune.songavazzo.bg.it/RSSNews"
+    },
+    {
+      "slug": "alfianello",
+      "title": "Novità Comune di Alfianello",
+      "region": "Lombardia",
+      "province": "BS",
+      "url": "https://comune.alfianello.bs.it/novita",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
+      "slug": "cellatica",
+      "title": "Novità Comune di Cellatica",
+      "region": "Lombardia",
+      "province": "BS",
+      "url": "https://www.comune.cellatica.bs.it/novita",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
+      "slug": "montirone",
+      "title": "Novità Comune di Montirone",
+      "region": "Lombardia",
+      "province": "BS",
+      "url": "https://comune.montirone.bs.it/novita",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
+      "slug": "paderno-franciacorta",
+      "title": "Novità Comune di Paderno Franciacorta",
+      "region": "Lombardia",
+      "province": "BS",
+      "url": "https://www.comune.padernofranciacorta.bs.it",
+      "mode": "native_rss",
+      "feed_url": "https://www.comune.padernofranciacorta.bs.it/RSSNews"
+    },
+    {
+      "slug": "prevalle",
+      "title": "Novità Comune di Prevalle",
+      "region": "Lombardia",
+      "province": "BS",
+      "url": "https://www.comune.prevalle.bs.it/novita",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
+      "slug": "faloppio",
+      "title": "Novità Comune di Faloppio",
+      "region": "Lombardia",
+      "province": "CO",
+      "url": "https://www.comune.faloppio.co.it/novita",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
+      "slug": "lurago-marinone",
+      "title": "Novità Comune di Lurago Marinone",
+      "region": "Lombardia",
+      "province": "CO",
+      "url": "https://www.comune.luragomarinone.co.it/EG0/EGSCHTST6.HBL?en=eg545&MESSA=PUBBLICA",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
+      "slug": "capergnanica",
+      "title": "Novità Comune di Capergnanica",
+      "region": "Lombardia",
+      "province": "CR",
+      "url": "https://comune.capergnanica.cr.it/novita",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
+      "slug": "credera-rubbiano",
+      "title": "Novità Comune di Credera Rubbiano",
+      "region": "Lombardia",
+      "province": "CR",
+      "url": "https://comune.crederarubbiano.cr.it/novita",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
+      "slug": "gombito",
+      "title": "Novità Comune di Gombito",
+      "region": "Lombardia",
+      "province": "CR",
+      "url": "https://comune.gombito.cr.it/novita",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
+      "slug": "pizzighettone",
+      "title": "Novità Comune di Pizzighettone",
+      "region": "Lombardia",
+      "province": "CR",
+      "url": "https://comune.pizzighettone.cr.it/novita",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
+      "slug": "grezzago-mi",
+      "title": "Novità Comune di Grezzago",
+      "region": "Lombardia",
+      "province": "MI",
+      "url": "https://www.halleyweb.com/c015110/po/elenco_news.php?x=&area=&tags=12",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
+      "slug": "robecchetto-con-induno",
+      "title": "Novità Comune di Robecchetto con Induno",
+      "region": "Lombardia",
+      "province": "MI",
+      "url": "https://comune.robecchetto-con-induno.mi.it/novita",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
+      "slug": "dorno",
+      "title": "Novità Comune di Dorno",
+      "region": "Lombardia",
+      "province": "PV",
+      "url": "https://www.comune.dorno.pv.it",
+      "mode": "native_rss",
+      "feed_url": "https://www.comune.dorno.pv.it/RSSNews"
+    },
+    {
+      "slug": "arcisate",
+      "title": "Novità Comune di Arcisate",
+      "region": "Lombardia",
+      "province": "VA",
+      "url": "https://comune.arcisate.va.it/novita",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
+      "slug": "azzate",
+      "title": "Novità Comune di Azzate",
+      "region": "Lombardia",
+      "province": "VA",
+      "url": "https://comune.azzate.va.it/novita",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
+      "slug": "biandronno",
+      "title": "Novità Comune di Biandronno",
+      "region": "Lombardia",
+      "province": "VA",
+      "url": "https://comune.biandronno.va.it/novita",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
+      "slug": "bodio-lomnago",
+      "title": "Novità Comune di Bodio Lomnago",
+      "region": "Lombardia",
+      "province": "VA",
+      "url": "https://comune.bodiolomnago.va.it/novita",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
+      "slug": "cislago",
+      "title": "Novità Comune di Cislago",
+      "region": "Lombardia",
+      "province": "VA",
+      "url": "https://comune.cislago.va.it/novita",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
+      "slug": "cocquio-trevisago",
+      "title": "Novità Comune di Cocquio Trevisago",
+      "region": "Lombardia",
+      "province": "VA",
+      "url": "https://comune.cocquio-trevisago.va.it/novita",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
+      "slug": "gavirate-va",
+      "title": "Novità Comune di Gavirate",
+      "region": "Lombardia",
+      "province": "VA",
+      "url": "http://www.halleyweb.com/c012072/po/elenco_news.php?x=&area=&tags=3",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
+      "slug": "carentino",
+      "title": "Novità Comune di Carentino",
+      "region": "Piemonte",
+      "province": "AL",
+      "url": "https://www.comune.carentino.al.it",
+      "mode": "native_rss",
+      "feed_url": "https://www.comune.carentino.al.it/RSSNews"
+    },
+    {
+      "slug": "grondona",
+      "title": "Novità Comune di Grondona",
+      "region": "Piemonte",
+      "province": "AL",
+      "url": "https://www.comune.grondona.al.it",
+      "mode": "native_rss",
+      "feed_url": "https://www.comune.grondona.al.it/RSSNews"
+    },
+    {
+      "slug": "mombello-monferrato",
+      "title": "Novità Comune di Mombello Monferrato",
+      "region": "Piemonte",
+      "province": "AL",
+      "url": "https://www.comune.mombellomonferrato.al.it",
+      "mode": "native_rss",
+      "feed_url": "https://www.comune.mombellomonferrato.al.it/RSSNews"
+    },
+    {
+      "slug": "occimiano",
+      "title": "Novità Comune di Occimiano",
+      "region": "Piemonte",
+      "province": "AL",
+      "url": "https://www.comune.occimiano.al.it",
+      "mode": "native_rss",
+      "feed_url": "https://www.comune.occimiano.al.it/RSSNews"
+    },
+    {
+      "slug": "odalengo-piccolo",
+      "title": "Novità Comune di Odalengo Piccolo",
+      "region": "Piemonte",
+      "province": "AL",
+      "url": "https://www.comune.odalengopiccolo.al.it",
+      "mode": "native_rss",
+      "feed_url": "https://www.comune.odalengopiccolo.al.it/RSSNews"
+    },
+    {
+      "slug": "ricaldone",
+      "title": "Novità Comune di Ricaldone",
+      "region": "Piemonte",
+      "province": "AL",
+      "url": "https://www.comune.ricaldone.al.it",
+      "mode": "native_rss",
+      "feed_url": "https://www.comune.ricaldone.al.it/RSSNews"
+    },
+    {
+      "slug": "sezzadio",
+      "title": "Novità Comune di Sezzadio",
+      "region": "Piemonte",
+      "province": "AL",
+      "url": "https://www.comune.sezzadio.al.it",
+      "mode": "native_rss",
+      "feed_url": "https://www.comune.sezzadio.al.it/RSSNews"
+    },
+    {
+      "slug": "spineto-scrivia",
+      "title": "Novità Comune di Spineto Scrivia",
+      "region": "Piemonte",
+      "province": "AL",
+      "url": "https://www.comune.spinetoscrivia.al.it",
+      "mode": "native_rss",
+      "feed_url": "https://www.comune.spinetoscrivia.al.it/RSSNews"
+    },
+    {
+      "slug": "mombaldone",
+      "title": "Novità Comune di Mombaldone",
+      "region": "Piemonte",
+      "province": "AT",
+      "url": "https://www.comune.mombaldone.at.it",
+      "mode": "native_rss",
+      "feed_url": "https://www.comune.mombaldone.at.it/RSSNews"
+    },
+    {
+      "slug": "mombaruzzo",
+      "title": "Novità Comune di Mombaruzzo",
+      "region": "Piemonte",
+      "province": "AT",
+      "url": "https://www.comune.mombaruzzo.at.it",
+      "mode": "native_rss",
+      "feed_url": "https://www.comune.mombaruzzo.at.it/RSSNews"
+    },
+    {
+      "slug": "moransengo-tonengo",
+      "title": "Novità COMUNE DI MORANSENGO-TONENGO",
+      "region": "Piemonte",
+      "province": "AT",
+      "url": "https://www.comune.moransengotonengo.at.it",
+      "mode": "native_rss",
+      "feed_url": "https://www.comune.moransengotonengo.at.it/RSSNews"
+    },
+    {
+      "slug": "olmo-gentile",
+      "title": "Novità Comune di Olmo Gentile",
+      "region": "Piemonte",
+      "province": "AT",
+      "url": "https://www.comune.olmogentile.at.it",
+      "mode": "native_rss",
+      "feed_url": "https://www.comune.olmogentile.at.it/RSSNews"
+    },
+    {
+      "slug": "ailoche",
+      "title": "Novità Comune di Ailoche",
+      "region": "Piemonte",
+      "province": "BI",
+      "url": "https://www.comune.ailoche.bi.it",
+      "mode": "native_rss",
+      "feed_url": "https://www.comune.ailoche.bi.it/RSSNews"
+    },
+    {
+      "slug": "campiglia-cervo",
+      "title": "Novità Comune di Campiglia Cervo",
+      "region": "Piemonte",
+      "province": "BI",
+      "url": "https://www.comune.campigliacervo.bi.it",
+      "mode": "native_rss",
+      "feed_url": "https://www.comune.campigliacervo.bi.it/RSSNews"
+    },
+    {
+      "slug": "caprile",
+      "title": "Novità Comune di Caprile",
+      "region": "Piemonte",
+      "province": "BI",
+      "url": "https://www.comune.caprile.bi.it",
+      "mode": "native_rss",
+      "feed_url": "https://www.comune.caprile.bi.it/RSSNews"
+    },
+    {
+      "slug": "curino",
+      "title": "Novità Comune di Curino",
+      "region": "Piemonte",
+      "province": "BI",
+      "url": "https://www.comune.curino.bi.it",
+      "mode": "native_rss",
+      "feed_url": "https://www.comune.curino.bi.it/RSSNews"
+    },
+    {
+      "slug": "portula",
+      "title": "Novità Comune di Portula",
+      "region": "Piemonte",
+      "province": "BI",
+      "url": "https://www.comune.portula.bi.it",
+      "mode": "native_rss",
+      "feed_url": "https://www.comune.portula.bi.it/RSSNews"
+    },
+    {
+      "slug": "rosazza",
+      "title": "Novità Comune di Rosazza",
+      "region": "Piemonte",
+      "province": "BI",
+      "url": "https://www.comune.rosazza.bi.it",
+      "mode": "native_rss",
+      "feed_url": "https://www.comune.rosazza.bi.it/RSSNews"
+    },
+    {
+      "slug": "tavigliano",
+      "title": "Novità Comune di Tavigliano",
+      "region": "Piemonte",
+      "province": "BI",
+      "url": "https://www.comune.tavigliano.bi.it",
+      "mode": "native_rss",
+      "feed_url": "https://www.comune.tavigliano.bi.it/RSSNews"
+    },
+    {
+      "slug": "torrazzo",
+      "title": "Novità Comune di Torrazzo",
+      "region": "Piemonte",
+      "province": "BI",
+      "url": "https://www.comune.torrazzo.bi.it",
+      "mode": "native_rss",
+      "feed_url": "https://www.comune.torrazzo.bi.it/RSSNews"
+    },
+    {
+      "slug": "valle-san-nicolao",
+      "title": "Novità Comune di Valle San Nicolao",
+      "region": "Piemonte",
+      "province": "BI",
+      "url": "https://www.comune.vallesannicolao.bi.it",
+      "mode": "native_rss",
+      "feed_url": "https://www.comune.vallesannicolao.bi.it/RSSNews"
+    },
+    {
+      "slug": "zimone",
+      "title": "Novità Comune di Zimone",
+      "region": "Piemonte",
+      "province": "BI",
+      "url": "https://www.comune.zimone.bi.it",
+      "mode": "native_rss",
+      "feed_url": "https://www.comune.zimone.bi.it/RSSNews"
+    },
+    {
+      "slug": "bagnasco",
+      "title": "Novità Comune di Bagnasco",
+      "region": "Piemonte",
+      "province": "CN",
+      "url": "https://www.comune.bagnasco.cn.it",
+      "mode": "native_rss",
+      "feed_url": "https://www.comune.bagnasco.cn.it/RSSNews"
+    },
+    {
+      "slug": "bergolo",
+      "title": "Novità Comune di Bergolo",
+      "region": "Piemonte",
+      "province": "CN",
+      "url": "https://www.comune.bergolo.cn.it",
+      "mode": "native_rss",
+      "feed_url": "https://www.comune.bergolo.cn.it/RSSNews"
+    },
+    {
+      "slug": "borgomale",
+      "title": "Novità Comune di Borgomale",
+      "region": "Piemonte",
+      "province": "CN",
+      "url": "https://www.comune.borgomale.cn.it",
+      "mode": "native_rss",
+      "feed_url": "https://www.comune.borgomale.cn.it/RSSNews"
+    },
+    {
+      "slug": "castiglione-falletto",
+      "title": "Novità Comune di Castiglione Falletto",
+      "region": "Piemonte",
+      "province": "CN",
+      "url": "https://www.comune.castiglionefalletto.cn.it",
+      "mode": "native_rss",
+      "feed_url": "https://www.comune.castiglionefalletto.cn.it/RSSNews"
+    },
+    {
+      "slug": "clavesana",
+      "title": "Novità Comune di Clavesana",
+      "region": "Piemonte",
+      "province": "CN",
+      "url": "https://www.comune.clavesana.cn.it",
+      "mode": "native_rss",
+      "feed_url": "https://www.comune.clavesana.cn.it/RSSNews"
+    },
+    {
+      "slug": "corneliano-d-alba",
+      "title": "Novità Comune di Corneliano d'Alba",
+      "region": "Piemonte",
+      "province": "CN",
+      "url": "https://www.comunecornelianodalba.it",
+      "mode": "native_rss",
+      "feed_url": "https://www.comunecornelianodalba.it/RSSNews"
+    },
+    {
+      "slug": "feisoglio",
+      "title": "Novità Comune di Feisoglio",
+      "region": "Piemonte",
+      "province": "CN",
+      "url": "https://www.comune.feisoglio.cn.it",
+      "mode": "native_rss",
+      "feed_url": "https://www.comune.feisoglio.cn.it/RSSNews"
+    },
+    {
+      "slug": "frabosa-soprana",
+      "title": "Novità Comune di Frabosa Soprana",
+      "region": "Piemonte",
+      "province": "CN",
+      "url": "https://www.comune.frabosasoprana.cn.it",
+      "mode": "native_rss",
+      "feed_url": "https://www.comune.frabosasoprana.cn.it/RSSNews"
+    },
+    {
+      "slug": "gaiola",
+      "title": "Novità Comune di Gaiola",
+      "region": "Piemonte",
+      "province": "CN",
+      "url": "https://www.comune.gaiola.cn.it",
+      "mode": "native_rss",
+      "feed_url": "https://www.comune.gaiola.cn.it/RSSNews"
+    },
+    {
+      "slug": "lequio-berria",
+      "title": "Novità Comune di Lequio Berria",
+      "region": "Piemonte",
+      "province": "CN",
+      "url": "https://www.comune.lequioberria.cn.it",
+      "mode": "native_rss",
+      "feed_url": "https://www.comune.lequioberria.cn.it/RSSNews"
+    },
+    {
+      "slug": "marmora",
+      "title": "Novità Comune di Marmora",
+      "region": "Piemonte",
+      "province": "CN",
+      "url": "https://www.comune.marmora.cn.it",
+      "mode": "native_rss",
+      "feed_url": "https://www.comune.marmora.cn.it/RSSNews"
+    },
+    {
+      "slug": "marsaglia",
+      "title": "Novità Comune di Marsaglia",
+      "region": "Piemonte",
+      "province": "CN",
+      "url": "https://www.comune.marsaglia.cn.it",
+      "mode": "native_rss",
+      "feed_url": "https://www.comune.marsaglia.cn.it/RSSNews"
+    },
+    {
+      "slug": "rocchetta-belbo",
+      "title": "Novità Comune di Rocchetta Belbo",
+      "region": "Piemonte",
+      "province": "CN",
+      "url": "https://www.comune.rocchetta-belbo.cn.it",
+      "mode": "native_rss",
+      "feed_url": "https://www.comune.rocchetta-belbo.cn.it/RSSNews"
+    },
+    {
+      "slug": "sale-san-giovanni",
+      "title": "Novità Comune di Sale San Giovanni",
+      "region": "Piemonte",
+      "province": "CN",
+      "url": "https://www.comune.salesangiovanni.cn.it",
+      "mode": "native_rss",
+      "feed_url": "https://www.comune.salesangiovanni.cn.it/RSSNews"
+    },
+    {
+      "slug": "santo-stefano-belbo",
+      "title": "Novità Comune di Santo Stefano Belbo",
+      "region": "Piemonte",
+      "province": "CN",
+      "url": "https://www.comune.santostefanobelbo.cn.it",
+      "mode": "native_rss",
+      "feed_url": "https://www.comune.santostefanobelbo.cn.it/RSSNews"
+    },
+    {
+      "slug": "tarantasca",
+      "title": "Novità Comune di Tarantasca",
+      "region": "Piemonte",
+      "province": "CN",
+      "url": "https://www.comune.tarantasca.cn.it",
+      "mode": "native_rss",
+      "feed_url": "https://www.comune.tarantasca.cn.it/RSSNews"
+    },
+    {
+      "slug": "valloriate",
+      "title": "Novità Comune di Valloriate",
+      "region": "Piemonte",
+      "province": "CN",
+      "url": "https://www.comune.valloriate.cn.it",
+      "mode": "native_rss",
+      "feed_url": "https://www.comune.valloriate.cn.it/RSSNews"
+    },
+    {
+      "slug": "villanova-solaro",
+      "title": "Novità Comune di Villanova Solaro",
+      "region": "Piemonte",
+      "province": "CN",
+      "url": "https://www.comune.villanovasolaro.cn.it",
+      "mode": "native_rss",
+      "feed_url": "https://www.comune.villanovasolaro.cn.it/RSSNews"
+    },
+    {
+      "slug": "divignano",
+      "title": "Novità Comune di Divignano",
+      "region": "Piemonte",
+      "province": "NO",
+      "url": "https://www.comune.divignano.no.it",
+      "mode": "native_rss",
+      "feed_url": "https://www.comune.divignano.no.it/RSSNews"
+    },
+    {
+      "slug": "gozzano",
+      "title": "Novità Comune di Gozzano",
+      "region": "Piemonte",
+      "province": "NO",
+      "url": "https://www.comune.gozzano.no.it",
+      "mode": "native_rss",
+      "feed_url": "https://www.comune.gozzano.no.it/RSSNews"
+    },
+    {
+      "slug": "mandello-vitta",
+      "title": "Novità Comune di Mandello Vitta",
+      "region": "Piemonte",
+      "province": "NO",
+      "url": "https://comune.mandellovitta.no.it/novita",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
+      "slug": "pisano",
+      "title": "Novità Comune di Pisano",
+      "region": "Piemonte",
+      "province": "NO",
+      "url": "https://www.comune.pisano.novara.it",
+      "mode": "native_rss",
+      "feed_url": "https://www.comune.pisano.novara.it/RSSNews"
+    },
+    {
+      "slug": "bibiana",
+      "title": "Novità Comune di Bibiana",
+      "region": "Piemonte",
+      "province": "TO",
+      "url": "https://www.comune.bibiana.to.it",
+      "mode": "native_rss",
+      "feed_url": "https://www.comune.bibiana.to.it/RSSNews"
+    },
+    {
+      "slug": "coassolo-torinese",
+      "title": "Novità Comune di Coassolo Torinese",
+      "region": "Piemonte",
+      "province": "TO",
+      "url": "https://www.comune.coassolo.to.it",
+      "mode": "native_rss",
+      "feed_url": "https://www.comune.coassolo.to.it/RSSNews"
+    },
+    {
+      "slug": "robassomero",
+      "title": "Novità Comune di Robassomero",
+      "region": "Piemonte",
+      "province": "TO",
+      "url": "https://www.comune.robassomero.to.it",
+      "mode": "native_rss",
+      "feed_url": "https://www.comune.robassomero.to.it/RSSNews"
+    },
+    {
+      "slug": "san-secondo-di-pinerolo",
+      "title": "Novità Comune di San Secondo di Pinerolo",
+      "region": "Piemonte",
+      "province": "TO",
+      "url": "https://www.comune.sansecondodipinerolo.to.it",
+      "mode": "native_rss",
+      "feed_url": "https://www.comune.sansecondodipinerolo.to.it/RSSNews"
+    },
+    {
+      "slug": "traversella",
+      "title": "Novità Comune di Traversella",
+      "region": "Piemonte",
+      "province": "TO",
+      "url": "https://comune.traversella.to.it/novita",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
+      "slug": "villar-pellice",
+      "title": "Novità Comune di Villar Pellice",
+      "region": "Piemonte",
+      "province": "TO",
+      "url": "https://www.comunevillarpellice.it",
+      "mode": "native_rss",
+      "feed_url": "https://www.comunevillarpellice.it/RSSNews"
+    },
+    {
+      "slug": "quarna-sotto",
+      "title": "Novità Comune di Quarna Sotto",
+      "region": "Piemonte",
+      "province": "VB",
+      "url": "https://www.comune.quarnasotto.vb.it",
+      "mode": "native_rss",
+      "feed_url": "https://www.comune.quarnasotto.vb.it/RSSNews"
+    },
+    {
+      "slug": "arborio",
+      "title": "Novità Comune di Arborio",
+      "region": "Piemonte",
+      "province": "VC",
+      "url": "https://www.comune.arborio.vc.it",
+      "mode": "native_rss",
+      "feed_url": "https://www.comune.arborio.vc.it/RSSNews"
+    },
+    {
+      "slug": "cellioconbreia",
+      "title": "Novità Comune di Cellioconbreia",
+      "region": "Piemonte",
+      "province": "VC",
+      "url": "https://www.comune.cellioconbreia.vc.it",
+      "mode": "native_rss",
+      "feed_url": "https://www.comune.cellioconbreia.vc.it/RSSNews"
+    },
+    {
+      "slug": "formigliana",
+      "title": "Novità Comune di Formigliana",
+      "region": "Piemonte",
+      "province": "VC",
+      "url": "https://www.comune.formigliana.vc.it",
+      "mode": "native_rss",
+      "feed_url": "https://www.comune.formigliana.vc.it/RSSNews"
+    },
+    {
+      "slug": "pezzana",
+      "title": "Novità Comune di Pezzana",
+      "region": "Piemonte",
+      "province": "VC",
+      "url": "https://www.comune.pezzana.vc.it",
+      "mode": "native_rss",
+      "feed_url": "https://www.comune.pezzana.vc.it/RSSNews"
+    },
+    {
+      "slug": "rive",
+      "title": "Novità Comune di Rive",
+      "region": "Piemonte",
+      "province": "VC",
+      "url": "https://www.comune.rive.vc.it/novita",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
+      "slug": "tronzano-vercellese",
+      "title": "Novità Comune di Tronzano Vercellese",
+      "region": "Piemonte",
+      "province": "VC",
+      "url": "https://www.comune.tronzanovercellese.vc.it",
+      "mode": "native_rss",
+      "feed_url": "https://www.comune.tronzanovercellese.vc.it/RSSNews"
+    },
+    {
+      "slug": "carlantino-fg-2",
+      "title": "Novità Comune di Carlantino",
+      "region": "Puglia",
+      "province": "FG",
+      "url": "https://www.comune.carlantino.fg.it/EG0/EGSCHTST6.HBL?en=eg653&MESSA=PUBBLICA",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
+      "slug": "lesina",
+      "title": "Novità Comune di Lesina",
+      "region": "Puglia",
+      "province": "FG",
+      "url": "https://comune.lesina.fg.it/novita/",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
+      "slug": "fonni",
+      "title": "Novità Comune di Fonni",
+      "region": "Sardegna",
+      "province": "NU",
+      "url": "https://comune.fonni.nu.it/novita",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
+      "slug": "suni",
+      "title": "Novità Comune di Suni",
+      "region": "Sardegna",
+      "province": "OR",
+      "url": "https://comune.suni.or.it/novita",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
+      "slug": "castelguglielmo",
+      "title": "Novità Comune di Castelguglielmo",
+      "region": "Veneto",
+      "province": "RO",
+      "url": "https://www.comune.castelguglielmo.ro.it",
+      "mode": "native_rss",
+      "feed_url": "https://www.comune.castelguglielmo.ro.it/RSSNews"
+    },
+    {
+      "slug": "capitignano",
+      "title": "Novità Comune di Capitignano",
+      "region": "Abruzzo",
+      "province": "AQ",
+      "url": "https://comune.capitignano.aq.it/novita",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
+      "slug": "rosciano-pe-3",
+      "title": "Novità Comune di Rosciano",
+      "region": "Abruzzo",
+      "province": "PE",
+      "url": "https://www.comune.rosciano.pe.it/EG0/EGSCHTST6.HBL?en=eg855&MESSA=PUBBLICA",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
+      "slug": "acquappesa",
+      "title": "Novità Comune di Acquappesa",
+      "region": "Calabria",
+      "province": "CS",
+      "url": "https://comune.acquappesa.cs.it/novita/",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
+      "slug": "firmo",
+      "title": "Novità Comune di Firmo",
+      "region": "Calabria",
+      "province": "CS",
+      "url": "https://www.comune.firmo.cs.it",
+      "wp_endpoint": "posts",
+      "max_items": 30,
+      "mode": "wp_api"
+    },
+    {
+      "slug": "lappano-cs-3",
+      "title": "Novità Comune di Lappano",
+      "region": "Calabria",
+      "province": "CS",
+      "url": "https://lappano.halleyegov.it/EG0/EGSCHTST6.HBL?en=e1894&MESSA=PUBBLICA",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
+      "slug": "rovito",
+      "title": "Novità Comune di Rovito",
+      "region": "Calabria",
+      "province": "CS",
+      "url": "https://comune.rovito.cs.it/novita/",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
+      "slug": "martirano-lombardo",
+      "title": "Novità Comune di Martirano Lombardo",
+      "region": "Calabria",
+      "province": "CZ",
+      "url": "https://comune.martiranolombardo.cz.it/novita/",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
+      "slug": "melito-di-porto-salvo",
+      "title": "Novità Comune di Melito di Porto Salvo",
+      "region": "Calabria",
+      "province": "RC",
+      "url": "https://www.comune.melitodiportosalvo.rc.it/EG0/EGSCHTST6.HBL?en=e1095&MESSA=PUBBLICA",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
+      "slug": "placanica",
+      "title": "Novità Comune di Placanica",
+      "region": "Calabria",
+      "province": "RC",
+      "url": "https://www.comune.placanica.rc.it/home/novita.html",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
+      "slug": "santa-cristina-d-aspromonte",
+      "title": "Novità Comune di Santa Cristina D'Aspromonte",
+      "region": "Calabria",
+      "province": "RC",
+      "url": "https://comune.santacristinadaspromonte.rc.it/novita/",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
+      "slug": "casamicciola-terme",
+      "title": "Novità Comune di Casamicciola Terme",
+      "region": "Campania",
+      "province": "NA",
+      "url": "https://comune.casamicciolaterme.na.it/novita/",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
+      "slug": "positano",
+      "title": "Novità Comune di Positano",
+      "region": "Campania",
+      "province": "SA",
+      "url": "https://comune.positano.sa.it",
+      "mode": "native_rss",
+      "feed_url": "https://comune.positano.sa.it/rss.xml"
+    },
+    {
+      "slug": "aquino",
+      "title": "Novità Comune di Aquino",
+      "region": "Lazio",
+      "province": "FR",
+      "url": "https://comune.aquino.fr.it",
+      "wp_endpoint": "posts",
+      "max_items": 30,
+      "mode": "wp_api"
+    },
+    {
+      "slug": "prossedi",
+      "title": "Novità Comune di Prossedi",
+      "region": "Lazio",
+      "province": "LT",
+      "url": "https://comune.prossedi.lt.it/novita/",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
+      "slug": "valmontone",
+      "title": "Novità comune di Valmontone",
+      "region": "Lazio",
+      "province": "RM",
+      "url": "https://comune.valmontone.rm.it/novita/",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
+      "slug": "vitorchiano",
+      "title": "Novità Comune di Vitorchiano",
+      "region": "Lazio",
+      "province": "VT",
+      "url": "https://comune.vitorchiano.vt.it/novita",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
+      "slug": "carasco",
+      "title": "Novità Comune di Carasco",
+      "region": "Liguria",
+      "province": "GE",
+      "url": "https://www.comune.carasco.ge.it/EG0/EGSCHTST6.HBL?en=eg296&MESSA=PUBBLICA",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
+      "slug": "aurigo",
+      "title": "Novità Comune di Aurigo",
+      "region": "Liguria",
+      "province": "IM",
+      "url": "https://www.comune.aurigo.im.it",
+      "mode": "native_rss",
+      "feed_url": "https://www.comune.aurigo.im.it/feed/"
+    },
+    {
+      "slug": "cusio",
+      "title": "Novità Comune di Cusio",
+      "region": "Lombardia",
+      "province": "BG",
+      "url": "https://comune.cusio.bg.it/novita",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
+      "slug": "pozzolengo",
+      "title": "Novità Comune di Pozzolengo",
+      "region": "Lombardia",
+      "province": "BS",
+      "url": "https://comune.pozzolengo.bs.it/novita",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
+      "slug": "zelbio",
+      "title": "Novità Comune di Zelbio",
+      "region": "Lombardia",
+      "province": "CO",
+      "url": "https://comune.zelbio.co.it/novita/",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
+      "slug": "dovera",
+      "title": "Novità Comune di Dovera",
+      "region": "Lombardia",
+      "province": "CR",
+      "url": "https://comune.dovera.cr.it/novita/",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
+      "slug": "motta-baluffi",
+      "title": "Novità Comune di Motta Baluffi",
+      "region": "Lombardia",
+      "province": "CR",
+      "url": "https://comune.mottabaluffi.cr.it/novita",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
+      "slug": "vailate",
+      "title": "Novità Comune di Vailate",
+      "region": "Lombardia",
+      "province": "CR",
+      "url": "https://comune.vailate.cr.it/novita",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
+      "slug": "grezzago-mi-2",
+      "title": "Novità Comune di Grezzago",
+      "region": "Lombardia",
+      "province": "MI",
+      "url": "https://www.halleyweb.com/c015110/po/elenco_news.php?x=&area=&tags=12",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
+      "slug": "san-giacomo-delle-segnate",
+      "title": "Novità Comune di San Giacomo delle Segnate",
+      "region": "Lombardia",
+      "province": "MN",
+      "url": "https://www.comune.san-giacomo-delle-segnate.mn.it/novita",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
+      "slug": "comerio",
+      "title": "Novità Comune di Comerio",
+      "region": "Lombardia",
+      "province": "VA",
+      "url": "https://comune.comerio.va.it/novita",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
+      "slug": "gavirate-va-2",
+      "title": "Novità Comune di Gavirate",
+      "region": "Lombardia",
+      "province": "VA",
+      "url": "http://www.halleyweb.com/c012072/po/elenco_news.php?x=&area=&tags=3",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
+      "slug": "silvano-d-orba",
+      "title": "Novità Comune di Silvano D'Orba",
+      "region": "Piemonte",
+      "province": "AL",
+      "url": "https://comune.silvanodorba.al.it",
+      "wp_endpoint": "posts",
+      "max_items": 30,
+      "mode": "wp_api"
+    },
+    {
+      "slug": "savigliano",
+      "title": "Novità Comune di Savigliano",
+      "region": "Piemonte",
+      "province": "CN",
+      "url": "https://comune.savigliano.cn.it",
+      "mode": "native_rss",
+      "feed_url": "https://comune.savigliano.cn.it/feed/"
+    },
+    {
+      "slug": "treiso",
+      "title": "Novità Comune di Treiso",
+      "region": "Piemonte",
+      "province": "CN",
+      "url": "https://comune.treiso.cn.it/novita",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
+      "slug": "sant-antonino-di-susa",
+      "title": "Novità Comune di Sant'Antonino di Susa",
+      "region": "Piemonte",
+      "province": "TO",
+      "url": "https://www.comune.santantoninodisusa.to.it",
+      "mode": "native_rss",
+      "feed_url": "https://www.comune.santantoninodisusa.to.it/it-it/feed-rss/determine-sindacali"
+    },
+    {
+      "slug": "cellino-san-marco",
+      "title": "Novità Comune di Cellino San Marco",
+      "region": "Puglia",
+      "province": "BR",
+      "url": "https://www.comune.cellinosanmarco.br.it/notizie/",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
+      "slug": "carlantino-fg-3",
+      "title": "Novità Comune di Carlantino",
+      "region": "Puglia",
+      "province": "FG",
+      "url": "https://www.comune.carlantino.fg.it/EG0/EGSCHTST6.HBL?en=eg653&MESSA=PUBBLICA",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
+      "slug": "vico-del-gargano",
+      "title": "Novità Comune di Vico del Gargano",
+      "region": "Puglia",
+      "province": "FG",
+      "url": "https://www.comune.vicodelgargano.fg.it",
+      "mode": "native_rss",
+      "feed_url": "https://www.comune.vicodelgargano.fg.it/it/news/feed"
+    },
+    {
+      "slug": "domus-de-maria",
+      "title": "Novità Comune di Domus De Maria",
+      "region": "Sardegna",
+      "province": "CA",
+      "url": "https://www.comune.domusdemaria.ca.it",
+      "mode": "native_rss",
+      "feed_url": "https://www.comune.domusdemaria.ca.it/it/news/feed"
+    },
+    {
+      "slug": "golfo-aranci",
+      "title": "Novità Comune di Golfo Aranci",
+      "region": "Sardegna",
+      "province": "OT",
+      "url": "https://comune.golfoaranci.ss.it/novita/",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
+      "slug": "segariu",
+      "title": "Novità Comune di Segariu",
+      "region": "Sardegna",
+      "province": "VS",
+      "url": "https://www.comune.segariu.su.it/novita/",
+      "max_items": 30,
+      "mode": "bootstrap_html",
+      "geo_restricted": true
+    },
+    {
+      "slug": "santa-elisabetta",
+      "title": "Novità Comune di Santa Elisabetta",
+      "region": "Sicilia",
+      "province": "AG",
+      "url": "https://comune.santaelisabetta.ag.it/novita/",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
+      "slug": "delia",
+      "title": "Novità Comune di Delia",
+      "region": "Sicilia",
+      "province": "CL",
+      "url": "https://comune.delia.cl.it/novita/",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
+      "slug": "riesi",
+      "title": "Novità Comune di Riesi",
+      "region": "Sicilia",
+      "province": "CL",
+      "url": "https://comune.riesi.cl.it/novita/",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
+      "slug": "serradifalco",
+      "title": "Novità Comune di Serradifalco",
+      "region": "Sicilia",
+      "province": "CL",
+      "url": "https://comune.serradifalco.cl.it",
+      "mode": "native_rss",
+      "feed_url": "https://comune.serradifalco.cl.it/feed/"
+    },
+    {
+      "slug": "moio-alcantara",
+      "title": "Novità Comune di Moio Alcantara",
+      "region": "Sicilia",
+      "province": "ME",
+      "url": "https://comune.moioalcantara.me.it/novita/",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
+      "slug": "buseto-palizzolo",
+      "title": "Novità Comune di Buseto Palizzolo",
+      "region": "Sicilia",
+      "province": "TP",
+      "url": "https://www.comune.busetopalizzolo.tp.it",
+      "mode": "native_rss",
+      "feed_url": "https://www.comune.busetopalizzolo.tp.it/it/news/feed"
+    },
+    {
+      "slug": "trapani",
+      "title": "Novità Comune di Trapani",
+      "region": "Sicilia",
+      "province": "TP",
+      "url": "https://comune.trapani.it/novita/",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
+      "slug": "montemignaio",
+      "title": "Novità Comune di Montemignaio",
+      "region": "Toscana",
+      "province": "AR",
+      "url": "https://comune.montemignaio.ar.it/novita/",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
+      "slug": "borgo-a-mozzano",
+      "title": "Novità Comune di Borgo a Mozzano",
+      "region": "Toscana",
+      "province": "LU",
+      "url": "https://www.comune.borgoamozzano.lu.it",
+      "mode": "native_rss",
+      "feed_url": "https://www.comune.borgoamozzano.lu.it/feed/",
+      "geo_restricted": true
+    },
+    {
+      "slug": "castiglione-di-garfagnana",
+      "title": "Novità Comune di Castiglione di Garfagnana",
+      "region": "Toscana",
+      "province": "LU",
+      "url": "https://comune.castiglionedigarfagnana.lu.it/novita/",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
+      "slug": "sant-anatolia-di-narco",
+      "title": "Novità Comune di Sant'Anatolia di Narco",
+      "region": "Umbria",
+      "province": "PG",
+      "url": "https://www.comune.santanatoliadinarco.pg.it/c054045/po/elenco_news.php?&area=H",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
+      "slug": "attigliano",
+      "title": "Novità Comune di Attigliano",
+      "region": "Umbria",
+      "province": "TR",
+      "url": "https://www.comune.attigliano.tr.it/EG0/EGSCHTST6.HBL?en=eg707&MESSA=PUBBLICA",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
+      "slug": "fonzaso",
+      "title": "Novità Comune di Fonzaso",
+      "region": "Veneto",
+      "province": "BL",
+      "url": "https://www.comune.fonzaso.bl.it/novita/",
+      "max_items": 30,
+      "mode": "bootstrap_html",
+      "geo_restricted": true
+    },
+    {
+      "slug": "borgo-veneto",
+      "title": "Novità Comune di Borgo Veneto",
+      "region": "Veneto",
+      "province": "PD",
+      "url": "https://www.comune.borgoveneto.pd.it/novita/",
+      "max_items": 30,
+      "mode": "bootstrap_html",
+      "geo_restricted": true
+    },
+    {
+      "slug": "trecenta",
+      "title": "Novità Comune di Trecenta",
+      "region": "Veneto",
+      "province": "RO",
+      "url": "https://www.comune.trecenta.ro.it/novita/",
+      "max_items": 30,
+      "mode": "bootstrap_html",
+      "geo_restricted": true
+    },
+    {
+      "slug": "asigliano-veneto",
+      "title": "Novità Comune di Asigliano Veneto",
+      "region": "Veneto",
+      "province": "VI",
+      "url": "https://www.comune.asiglianoveneto.vi.it",
+      "mode": "native_rss",
+      "feed_url": "https://www.comune.asiglianoveneto.vi.it/it/news/feed"
+    },
+    {
+      "slug": "ortona",
+      "title": "Novità Comune di Ortona",
+      "region": "Abruzzo",
+      "province": "CH",
+      "url": "https://www.comune.ortona.ch.it/it/novita",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
+      "slug": "vacri",
+      "title": "Novità Comune di Vacri",
+      "region": "Abruzzo",
+      "province": "CH",
+      "url": "https://www.comune.vacri.ch.it/pageicardext/novit%C3%A0",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
+      "slug": "colonnella",
+      "title": "Novità Comune di Colonnella",
+      "region": "Abruzzo",
+      "province": "TE",
+      "url": "https://www.comune.colonnella.te.it/pageicardext/novit%C3%A0",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
+      "slug": "accettura",
+      "title": "Novità Comune di Accettura",
+      "region": "Basilicata",
+      "province": "MT",
+      "url": "https://www.comune.accettura.mt.it/it/novita",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
+      "slug": "bernalda",
+      "title": "Novità Comune di Bernalda",
+      "region": "Basilicata",
+      "province": "MT",
+      "url": "https://www.comune.bernalda.matera.it/pageicardext/novit%C3%A0",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
+      "slug": "cirigliano",
+      "title": "Novità Comune di Cirigliano",
+      "region": "Basilicata",
+      "province": "MT",
+      "url": "https://www.comune.cirigliano.mt.it/pageicardext/novit%C3%A0",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
+      "slug": "miglionico",
+      "title": "Novità Comune di Miglionico",
+      "region": "Basilicata",
+      "province": "MT",
+      "url": "https://www.comune.miglionico.mt.it/it/novita",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
+      "slug": "oliveto-lucano",
+      "title": "Novità Comune di Oliveto Lucano",
+      "region": "Basilicata",
+      "province": "MT",
+      "url": "https://www.comune.olivetolucano.mt.it/pageicardext/novit%C3%A0",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
+      "slug": "pisticci",
+      "title": "Novità Comune di Pisticci",
+      "region": "Basilicata",
+      "province": "MT",
+      "url": "https://www.comune.pisticci.mt.it/it/novita",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
+      "slug": "rotondella",
+      "title": "Novità Comune di Rotondella",
+      "region": "Basilicata",
+      "province": "MT",
+      "url": "https://www.comune.rotondella.mt.it/pageicardext/novit%C3%A0",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
+      "slug": "san-giorgio-lucano",
+      "title": "Novità Comune di San Giorgio Lucano",
+      "region": "Basilicata",
+      "province": "MT",
+      "url": "https://www.comune.sangiorgiolucano.mt.it/it/novita",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
+      "slug": "stigliano",
+      "title": "Novità Comune di Stigliano",
+      "region": "Basilicata",
+      "province": "MT",
+      "url": "https://www.comune.stigliano.mt.it/pageicardext/novit%C3%A0",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
+      "slug": "tricarico",
+      "title": "Novità Comune di Tricarico",
+      "region": "Basilicata",
+      "province": "MT",
+      "url": "https://www.comune.tricarico.mt.it/pageicardext/novit%C3%A0",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
+      "slug": "tursi",
+      "title": "Novità Comune di Tursi",
+      "region": "Basilicata",
+      "province": "MT",
+      "url": "https://www.comune.tursi.mt.it/pageicardext/novit%C3%A0",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
+      "slug": "valsinni",
+      "title": "Novità Comune di Valsinni",
+      "region": "Basilicata",
+      "province": "MT",
+      "url": "https://www.comune.valsinni.mt.it/it/novita",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
+      "slug": "abriola",
+      "title": "Novità Comune di Abriola",
+      "region": "Basilicata",
+      "province": "PZ",
+      "url": "https://www.comune.abriola.pz.it/it/novita",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
+      "slug": "acerenza",
+      "title": "Novità Comune di Acerenza",
+      "region": "Basilicata",
+      "province": "PZ",
+      "url": "https://www.comune.acerenza.pz.it/pageicardext/novit%C3%A0",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
+      "slug": "albano-di-lucania",
+      "title": "Novità Comune di Albano di Lucania",
+      "region": "Basilicata",
+      "province": "PZ",
+      "url": "https://www.comune.albanodilucania.pz.it/it/novita",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
+      "slug": "atella",
+      "title": "Novità Comune di Atella",
+      "region": "Basilicata",
+      "province": "PZ",
+      "url": "https://www.comune.atella.pz.it/pageicardext/novit%C3%A0",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
+      "slug": "avigliano",
+      "title": "Novità Comune di Avigliano",
+      "region": "Basilicata",
+      "province": "PZ",
+      "url": "https://www.comune.avigliano.pz.it/pageicardext/novit%C3%A0",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
+      "slug": "balvano",
+      "title": "Novità Comune di Balvano",
+      "region": "Basilicata",
+      "province": "PZ",
+      "url": "https://www.comune.balvano.pz.it/it/novita",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
+      "slug": "banzi",
+      "title": "Novità Comune di Banzi",
+      "region": "Basilicata",
+      "province": "PZ",
+      "url": "https://www.comune.banzi.pz.it/pageicardext/novit%C3%A0",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
+      "slug": "bella",
+      "title": "Novità Comune di Bella",
+      "region": "Basilicata",
+      "province": "PZ",
+      "url": "https://www.comune.bella.pz.it/it/novita",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
+      "slug": "brindisi-montagna",
+      "title": "Novità Comune di Brindisi Montagna",
+      "region": "Basilicata",
+      "province": "PZ",
+      "url": "https://www.comune.brindisimontagna.pz.it/pageicardext/novit%C3%A0",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
+      "slug": "calvello",
+      "title": "Novità Comune di Calvello",
+      "region": "Basilicata",
+      "province": "PZ",
+      "url": "https://www.comune.calvello.pz.it/pageicardext/novit%C3%A0",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
+      "slug": "calvera",
+      "title": "Novità Comune di Calvera",
+      "region": "Basilicata",
+      "province": "PZ",
+      "url": "https://www.comune.calvera.pz.it/it/novita",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
+      "slug": "castelluccio-superiore",
+      "title": "Novità Comune di Castelluccio Superiore",
+      "region": "Basilicata",
+      "province": "PZ",
+      "url": "https://www.comune.castellucciosuperiore.pz.it/pageicardext/novit%C3%A0",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
+      "slug": "castelmezzano",
+      "title": "Novità Comune di Castelmezzano",
+      "region": "Basilicata",
+      "province": "PZ",
+      "url": "https://comune.castelmezzano.pz.it/pageicardext/novit%C3%A0",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
+      "slug": "cersosimo",
+      "title": "Novità Comune di Cersosimo",
+      "region": "Basilicata",
+      "province": "PZ",
+      "url": "https://www.comune.cersosimo.pz.it/it/novita",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
+      "slug": "episcopia",
+      "title": "Novità Comune di Episcopia",
+      "region": "Basilicata",
+      "province": "PZ",
+      "url": "https://www.comune.episcopia.pz.it/pageicardext/novit%C3%A0",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
+      "slug": "fardella",
+      "title": "Novità Comune di Fardella",
+      "region": "Basilicata",
+      "province": "PZ",
+      "url": "https://www.comune.fardella.pz.it/pageicardext/novit%C3%A0",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
+      "slug": "forenza",
+      "title": "Novità Comune di Forenza",
+      "region": "Basilicata",
+      "province": "PZ",
+      "url": "https://www.comune.forenza.pz.it/pageicardext/novit%C3%A0",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
+      "slug": "gallicchio",
+      "title": "Novità Comune di Gallicchio",
+      "region": "Basilicata",
+      "province": "PZ",
+      "url": "https://www.comune.gallicchio.pz.it/pageicardext/novit%C3%A0",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
+      "slug": "genzano-di-lucania",
+      "title": "Novità Comune di Genzano di Lucania",
+      "region": "Basilicata",
+      "province": "PZ",
+      "url": "https://www.comune.genzano.pz.it/pageicardext/novit%C3%A0",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
+      "slug": "ginestra",
+      "title": "Novità Comune di Ginestra",
+      "region": "Basilicata",
+      "province": "PZ",
+      "url": "https://www.comune.ginestra.pz.it/it/novita",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
+      "slug": "lagonegro",
+      "title": "Novità Comune di Lagonegro",
+      "region": "Basilicata",
+      "province": "PZ",
+      "url": "https://www.comune.lagonegro.pz.it/pageicardext/novit%C3%A0",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
+      "slug": "latronico",
+      "title": "Novità Comune di Latronico",
+      "region": "Basilicata",
+      "province": "PZ",
+      "url": "https://www.comune.latronico.pz.it/pageicardext/novit%C3%A0",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
+      "slug": "lavello",
+      "title": "Novità Comune di Lavello",
+      "region": "Basilicata",
+      "province": "PZ",
+      "url": "https://www.comune.lavello.pz.it/pageicardext/novit%C3%A0",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
+      "slug": "marsico-nuovo",
+      "title": "Novità Comune di Marsico Nuovo",
+      "region": "Basilicata",
+      "province": "PZ",
+      "url": "https://www.comune.marsiconuovo.pz.it/pageicardext/novit%C3%A0",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
+      "slug": "marsicovetere",
+      "title": "Novità Comune di Marsicovetere",
+      "region": "Basilicata",
+      "province": "PZ",
+      "url": "https://www.comune.marsicovetere.pz.it/it/novita",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
+      "slug": "maschito",
+      "title": "Novità Comune di Maschito",
+      "region": "Basilicata",
+      "province": "PZ",
+      "url": "https://www.comune.maschito.pz.it/pageicardext/novit%C3%A0",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
+      "slug": "melfi",
+      "title": "Novità Comune di Melfi",
+      "region": "Basilicata",
+      "province": "PZ",
+      "url": "https://www.comune.melfi.pz.it/pageicardext/novit%C3%A0",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
+      "slug": "montemurro",
+      "title": "Novità Comune di Montemurro",
+      "region": "Basilicata",
+      "province": "PZ",
+      "url": "https://www.comune.montemurro.pz.it/it/novita",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
+      "slug": "nemoli",
+      "title": "Novità Comune di Nemoli",
+      "region": "Basilicata",
+      "province": "PZ",
+      "url": "https://www.comune.nemoli.pz.it/pageicardext/novit%C3%A0",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
+      "slug": "oppido-lucano",
+      "title": "Novità Comune di Oppido Lucano",
+      "region": "Basilicata",
+      "province": "PZ",
+      "url": "https://www.comune.oppidolucano.pz.it/pageicardext/novit%C3%A0",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
+      "slug": "palazzo-san-gervasio",
+      "title": "Novità Comune di Palazzo San Gervasio",
+      "region": "Basilicata",
+      "province": "PZ",
+      "url": "https://www.comune.palazzo.pz.it/pageicardext/novit%C3%A0",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
+      "slug": "paterno-pz",
+      "title": "Novità Comune di Paterno",
+      "region": "Basilicata",
+      "province": "PZ",
+      "url": "https://www.comune.paterno.pz.it/pageicardext/novit%C3%A0",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
+      "slug": "pietrapertosa",
+      "title": "Novità Comune di Pietrapertosa",
+      "region": "Basilicata",
+      "province": "PZ",
+      "url": "https://www.comune.pietrapertosa.pz.it/it/novita",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
+      "slug": "rapolla",
+      "title": "Novità Comune di Rapolla",
+      "region": "Basilicata",
+      "province": "PZ",
+      "url": "https://www.comune.rapolla.pz.it/it/novita",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
+      "slug": "ripacandida",
+      "title": "Novità Comune di Ripacandida",
+      "region": "Basilicata",
+      "province": "PZ",
+      "url": "https://www.comune.ripacandida.pz.it/it/novita",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
+      "slug": "ruoti",
+      "title": "Novità Comune di Ruoti",
+      "region": "Basilicata",
+      "province": "PZ",
+      "url": "http://www.comune.ruoti.pz.it/pageicardext/novit%C3%A0",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
+      "slug": "ruvo-del-monte",
+      "title": "Novità Comune di Ruvo del Monte",
+      "region": "Basilicata",
+      "province": "PZ",
+      "url": "https://www.comune.ruvodelmonte.pz.it/pageicardext/novit%C3%A0",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
+      "slug": "san-chirico-nuovo",
+      "title": "Novità Comune di San Chirico Nuovo",
+      "region": "Basilicata",
+      "province": "PZ",
+      "url": "https://www.comune.sanchiriconuovo.pz.it/pageicardext/novit%C3%A0",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
+      "slug": "san-chirico-raparo",
+      "title": "Novità Comune di San Chirico Raparo",
+      "region": "Basilicata",
+      "province": "PZ",
+      "url": "https://www.comune.sanchiricoraparo.pz.it/it/novita",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
+      "slug": "san-fele",
+      "title": "Novità Comune di San Fele",
+      "region": "Basilicata",
+      "province": "PZ",
+      "url": "https://www.comune.sanfele.pz.it/pageicardext/novit%C3%A0",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
+      "slug": "san-martino-d-agri",
+      "title": "Novità Comune di San Martino D'Agri",
+      "region": "Basilicata",
+      "province": "PZ",
+      "url": "https://www.comune.sanmartinodagri.pz.it/it/novita",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
+      "slug": "sant-angelo-le-fratte",
+      "title": "Novità Comune di Sant'Angelo Le Fratte",
+      "region": "Basilicata",
+      "province": "PZ",
+      "url": "https://www.comune.santangelolefratte.pz.it/it/novita",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
+      "slug": "sant-arcangelo",
+      "title": "Novità Comune di Sant'Arcangelo",
+      "region": "Basilicata",
+      "province": "PZ",
+      "url": "https://www.comune.santarcangelo.pz.it/pageicardext/novit%C3%A0",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
+      "slug": "sasso-di-castalda",
+      "title": "Novità Comune di Sasso di Castalda",
+      "region": "Basilicata",
+      "province": "PZ",
+      "url": "https://www.comune.sassodicastalda.pz.it/it/novita",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
+      "slug": "savoia-di-lucania",
+      "title": "Novità Comune di Savoia di Lucania",
+      "region": "Basilicata",
+      "province": "PZ",
+      "url": "https://www.comune.savoia.pz.it/pageicardext/novit%C3%A0",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
+      "slug": "teana",
+      "title": "Novità Comune di Teana",
+      "region": "Basilicata",
+      "province": "PZ",
+      "url": "https://comune.teana.pz.it/it/novita",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
+      "slug": "trivigno",
+      "title": "Novità Comune di Trivigno",
+      "region": "Basilicata",
+      "province": "PZ",
+      "url": "https://www.comune.trivigno.pz.it/pageicardext/novit%C3%A0",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
+      "slug": "vaglio-basilicata",
+      "title": "Novità Comune di Vaglio Basilicata",
+      "region": "Basilicata",
+      "province": "PZ",
+      "url": "https://www.comune.vagliobasilicata.pz.it/pageicardext/novit%C3%A0",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
+      "slug": "venosa",
+      "title": "Novità Comune di Venosa",
+      "region": "Basilicata",
+      "province": "PZ",
+      "url": "https://www.comune.venosa.pz.it/pageicardext/novit%C3%A0",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
+      "slug": "viggiano",
+      "title": "Novità Comune di Viggiano",
+      "region": "Basilicata",
+      "province": "PZ",
+      "url": "https://www.comune.viggiano.pz.it/pageicardext/novit%C3%A0",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
+      "slug": "acri",
+      "title": "Novità Comune di Acri",
+      "region": "Calabria",
+      "province": "CS",
+      "url": "https://www.comune.acri.cs.it/it/novita",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
+      "slug": "cosenza",
+      "title": "Novità Comune di Cosenza",
+      "region": "Calabria",
+      "province": "CS",
+      "url": "https://www.comune.cosenza.it/it/novita",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
+      "slug": "panettieri",
+      "title": "Novità Comune di Panettieri",
+      "region": "Calabria",
+      "province": "CS",
+      "url": "https://www.comune.panettieri.cs.it/pageicardext/novit%C3%A0",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
+      "slug": "tarsia",
+      "title": "Novità Comune di Tarsia",
+      "region": "Calabria",
+      "province": "CS",
+      "url": "https://www.comune.tarsia.cs.it/it/novita",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
+      "slug": "settingiano",
+      "title": "Novità Comune di Settingiano",
+      "region": "Calabria",
+      "province": "CZ",
+      "url": "https://www.comune.settingiano.cz.it/pageicardext/novit%C3%A0",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
+      "slug": "gioiosa-jonica",
+      "title": "Novità Comune di Gioiosa Jonica",
+      "region": "Calabria",
+      "province": "RC",
+      "url": "https://www.comune.gioiosaionica.rc.it/it/novita",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
+      "slug": "pizzo",
+      "title": "Novità Comune di Pizzo",
+      "region": "Calabria",
+      "province": "VV",
+      "url": "https://www.comune.pizzo.vv.it/it/novita",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
+      "slug": "atripalda",
+      "title": "Novità Comune di Atripalda",
+      "region": "Campania",
+      "province": "AV",
+      "url": "https://www.comune.atripalda.av.it/it/novita",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
+      "slug": "calitri",
+      "title": "Novità Comune di Calitri",
+      "region": "Campania",
+      "province": "AV",
+      "url": "https://www.comune.calitri.av.it/pageicardext/novit%C3%A0",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
+      "slug": "caposele",
+      "title": "Novità Comune di Caposele",
+      "region": "Campania",
+      "province": "AV",
+      "url": "https://comune.caposele.av.it/pageicardext/novit%C3%A0",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
+      "slug": "castelvetere-sul-calore",
+      "title": "Novità Comune di Castelvetere Sul Calore",
+      "region": "Campania",
+      "province": "AV",
+      "url": "https://www.comune.castelveteresulcalore.av.it/pageicardext/novit%C3%A0",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
+      "slug": "mugnano-del-cardinale",
+      "title": "Novità Comune di Mugnano del Cardinale",
+      "region": "Campania",
+      "province": "AV",
+      "url": "https://www.comune.mugnanodelcardinale.av.it/it/novita",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
+      "slug": "sant-angelo-dei-lombardi",
+      "title": "Novità Comune di Sant'Angelo Dei Lombardi",
+      "region": "Campania",
+      "province": "AV",
+      "url": "https://www.comune.santangelodeilombardi.av.it/pageicardext/novit%C3%A0",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
+      "slug": "arpaia",
+      "title": "Novità Comune di Arpaia",
+      "region": "Campania",
+      "province": "BN",
+      "url": "https://www.comune.arpaia.bn.it/it/novita",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
+      "slug": "cerreto-sannita",
+      "title": "Novità Comune di Cerreto Sannita",
+      "region": "Campania",
+      "province": "BN",
+      "url": "https://www.comune.cerretosannita.bn.it/it/novita",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
+      "slug": "cusano-mutri",
+      "title": "Novità Comune di Cusano Mutri",
+      "region": "Campania",
+      "province": "BN",
+      "url": "https://www.comune.cusanomutri.bn.it/it/novita",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
+      "slug": "montesarchio",
+      "title": "Novità Comune di Montesarchio",
+      "region": "Campania",
+      "province": "BN",
+      "url": "https://www.comune.montesarchio.bn.it/it/novita",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
+      "slug": "san-lorenzello",
+      "title": "Novità Comune di San Lorenzello",
+      "region": "Campania",
+      "province": "BN",
+      "url": "https://comune.sanlorenzello.bn.it/it/novita",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
+      "slug": "telese-terme",
+      "title": "Novità Comune di Telese Terme",
+      "region": "Campania",
+      "province": "BN",
+      "url": "https://www.comune.teleseterme.bn.it/it/novita",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
+      "slug": "capua",
+      "title": "Novità Comune di Capua",
+      "region": "Campania",
+      "province": "CE",
+      "url": "https://www.comune.capua.ce.it/it/novita",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
+      "slug": "gioia-sannitica",
+      "title": "Novità Comune di Gioia Sannitica",
+      "region": "Campania",
+      "province": "CE",
+      "url": "https://www.comune.gioiasannitica.ce.it/it/novita",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
+      "slug": "recale",
+      "title": "Novità Comune di Recale",
+      "region": "Campania",
+      "province": "CE",
+      "url": "https://www.comune.recale.ce.it/pageicardext/novit%C3%A0",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
+      "slug": "san-nicola-la-strada",
+      "title": "Novità Comune di San Nicola La Strada",
+      "region": "Campania",
+      "province": "CE",
+      "url": "https://www.comune.sannicolalastrada.ce.it/it/novita",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
+      "slug": "boscotrecase",
+      "title": "Novità Comune di Boscotrecase",
+      "region": "Campania",
+      "province": "NA",
+      "url": "https://www.comune.boscotrecase.na.it/it/novita",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
+      "slug": "cimitile",
+      "title": "Novità Comune di Cimitile",
+      "region": "Campania",
+      "province": "NA",
+      "url": "https://www.comune.cimitile.na.it/it/novita",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
+      "slug": "gragnano",
+      "title": "Novità Comune di Gragnano",
+      "region": "Campania",
+      "province": "NA",
+      "url": "https://www.comune.gragnano.na.it/it/novita",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
+      "slug": "massa-di-somma",
+      "title": "Novità Comune di Massa di Somma",
+      "region": "Campania",
+      "province": "NA",
+      "url": "https://www.comune.massadisomma.na.it/it/novita",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
+      "slug": "mugnano-di-napoli",
+      "title": "Novità Comune di Mugnano di Napoli",
+      "region": "Campania",
+      "province": "NA",
+      "url": "https://www.comune.mugnano.na.it/it/novita",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
+      "slug": "palma-campania",
+      "title": "Novità Comune di Palma Campania",
+      "region": "Campania",
+      "province": "NA",
+      "url": "https://www.comune.palmacampania.na.it/it/novita",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
+      "slug": "poggiomarino",
+      "title": "Novità Comune di Poggiomarino",
+      "region": "Campania",
+      "province": "NA",
+      "url": "https://www.comune.poggiomarino.na.it/it/novita",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
+      "slug": "pozzuoli",
+      "title": "Novità Comune di Pozzuoli",
+      "region": "Campania",
+      "province": "NA",
+      "url": "https://www.comune.pozzuoli.na.it/it/novita",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
+      "slug": "somma-vesuviana",
+      "title": "Novità Comune di Somma Vesuviana",
+      "region": "Campania",
+      "province": "NA",
+      "url": "https://www.comune.sommavesuviana.na.it/it/novita",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
+      "slug": "sorrento",
+      "title": "Novità Comune di Sorrento",
+      "region": "Campania",
+      "province": "NA",
+      "url": "https://www.comune.sorrento.na.it/it/novita",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
+      "slug": "atena-lucana",
+      "title": "Novità Comune di Atena Lucana",
+      "region": "Campania",
+      "province": "SA",
+      "url": "https://www.comune.atenalucana.sa.it/it/novita",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
+      "slug": "battipaglia",
+      "title": "Novità Comune di Battipaglia",
+      "region": "Campania",
+      "province": "SA",
+      "url": "https://www.comune.battipaglia.sa.it/it/novita",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
+      "slug": "buccino",
+      "title": "Novità Comune di Buccino",
+      "region": "Campania",
+      "province": "SA",
+      "url": "https://www.comune.buccino.sa.it/pageicardext/novit%C3%A0",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
+      "slug": "cannalonga",
+      "title": "Novità Comune di Cannalonga",
+      "region": "Campania",
+      "province": "SA",
+      "url": "https://www.comune.cannalonga.sa.it/pageicardext/novit%C3%A0",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
+      "slug": "casal-velino",
+      "title": "Novità Comune di Casal Velino",
+      "region": "Campania",
+      "province": "SA",
+      "url": "https://www.comune.casalvelino.sa.it/pageicardext/novit%C3%A0",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
+      "slug": "ispani",
+      "title": "Novità Comune di Ispani",
+      "region": "Campania",
+      "province": "SA",
+      "url": "https://www.comune.ispani.sa.it/pageicardext/novit%C3%A0",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
+      "slug": "nocera-inferiore",
+      "title": "Novità Comune di Nocera Inferiore",
+      "region": "Campania",
+      "province": "SA",
+      "url": "https://www.comune.nocera-inferiore.sa.it/it/novita",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
+      "slug": "palomonte",
+      "title": "Novità Comune di Palomonte",
+      "region": "Campania",
+      "province": "SA",
+      "url": "https://www.comune.palomonte.sa.it/it/novita",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
+      "slug": "pertosa",
+      "title": "Novità Comune di Pertosa",
+      "region": "Campania",
+      "province": "SA",
+      "url": "https://www.comune.pertosa.sa.it/pageicardext/novit%C3%A0",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
+      "slug": "pollica",
+      "title": "Novità Comune di Pollica",
+      "region": "Campania",
+      "province": "SA",
+      "url": "https://www.comune.pollica.sa.it/pageicardext/novit%C3%A0",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
+      "slug": "ravello",
+      "title": "Novità Comune di Ravello",
+      "region": "Campania",
+      "province": "SA",
+      "url": "https://www.comune.ravello.sa.it/it/novita",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
+      "slug": "roccapiemonte",
+      "title": "Novità Comune di Roccapiemonte",
+      "region": "Campania",
+      "province": "SA",
+      "url": "https://www.comune.roccapiemonte.sa.it/it/novita",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
+      "slug": "san-giovanni-a-piro",
+      "title": "Novità Comune di San Giovanni a Piro",
+      "region": "Campania",
+      "province": "SA",
+      "url": "https://www.comune.sangiovanniapiro.sa.it/pageicardext/novit%C3%A0",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
+      "slug": "san-mauro-cilento",
+      "title": "Novità Comune di San Mauro Cilento",
+      "region": "Campania",
+      "province": "SA",
+      "url": "https://www.comune.sanmaurocilento.sa.it/pageicardext/novit%C3%A0",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
+      "slug": "sessa-cilento",
+      "title": "Novità Comune di Sessa Cilento",
+      "region": "Campania",
+      "province": "SA",
+      "url": "https://www.comune.sessacilento.sa.it/pageicardext/novit%C3%A0",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
+      "slug": "tramonti",
+      "title": "Novità Comune di Tramonti",
+      "region": "Campania",
+      "province": "SA",
+      "url": "https://www.comune.tramonti.sa.it/it/novita",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
+      "slug": "vibonati",
+      "title": "Novità Comune di Vibonati",
+      "region": "Campania",
+      "province": "SA",
+      "url": "https://www.comune.vibonati.sa.it/pageicardext/novit%C3%A0",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
+      "slug": "alatri",
+      "title": "Novità Comune di Alatri",
+      "region": "Lazio",
+      "province": "FR",
+      "url": "https://www.comune.alatri.fr.it/it/novita",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
+      "slug": "grottaferrata",
+      "title": "Novità Comune di Grottaferrata",
+      "region": "Lazio",
+      "province": "RM",
+      "url": "https://comune.grottaferrata.roma.it/it/novita",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
+      "slug": "rogeno",
+      "title": "Novità Comune di Rogeno",
+      "region": "Lombardia",
+      "province": "LC",
+      "url": "https://www.comune.rogeno.lc.it/it/novita",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
+      "slug": "locate-di-triulzi",
+      "title": "Novità Comune di Locate di Triulzi",
+      "region": "Lombardia",
+      "province": "MI",
+      "url": "https://www.comune.locateditriulzi.mi.it/it/novita",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
+      "slug": "pozzo-d-adda",
+      "title": "Novità Comune di Pozzo D'Adda",
+      "region": "Lombardia",
+      "province": "MI",
+      "url": "https://www.comune.pozzodadda.mi.it/pageicardext/novit%C3%A0",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
+      "slug": "san-vittore-olona",
+      "title": "Novità Comune di San Vittore Olona",
+      "region": "Lombardia",
+      "province": "MI",
+      "url": "https://www.comune.sanvittoreolona.mi.it/it/novita",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
+      "slug": "venafro",
+      "title": "Novità Comune di Venafro",
+      "region": "Molise",
+      "province": "IS",
+      "url": "https://www.comune.venafro.is.it/it/novita",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
+      "slug": "tortona",
+      "title": "Novità Comune di Tortona",
+      "region": "Piemonte",
+      "province": "AL",
+      "url": "https://www.comune.tortona.al.it/it/novita",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
+      "slug": "albugnano",
+      "title": "Novità Comune di Albugnano",
+      "region": "Piemonte",
+      "province": "AT",
+      "url": "https://www.comune.albugnano.at.it/pageicardext/novit%C3%A0",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
+      "slug": "sava",
+      "title": "Novità Comune di Sava",
+      "region": "Puglia",
+      "province": "TA",
+      "url": "https://www.comune.sava.ta.it/pageicardext/novit%C3%A0",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
+      "slug": "dolianova",
+      "title": "Novità Comune di Dolianova",
+      "region": "Sardegna",
+      "province": "CA",
+      "url": "https://www.comune.dolianova.ca.it/it/novita",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
+      "slug": "guasila",
+      "title": "Novità Comune di Guasila",
+      "region": "Sardegna",
+      "province": "CA",
+      "url": "https://www.comune.guasila.su.it/it/novita",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
+      "slug": "san-basilio",
+      "title": "Novità Comune di San Basilio",
+      "region": "Sardegna",
+      "province": "CA",
+      "url": "https://comune.sanbasilio.su.it/it/novita",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
+      "slug": "settimo-san-pietro",
+      "title": "Novità Comune di Settimo San Pietro",
+      "region": "Sardegna",
+      "province": "CA",
+      "url": "https://www.comune.settimosanpietro.ca.it/it/novita",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
+      "slug": "siliqua",
+      "title": "Novità Comune di Siliqua",
+      "region": "Sardegna",
+      "province": "CA",
+      "url": "https://www.comune.siliqua.ca.it/it/novita",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
+      "slug": "sinnai",
+      "title": "Novità Comune di Sinnai",
+      "region": "Sardegna",
+      "province": "CA",
+      "url": "https://www.comune.sinnai.ca.it/it/novita",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
+      "slug": "villaputzu",
+      "title": "Novità Comune di Villaputzu",
+      "region": "Sardegna",
+      "province": "CA",
+      "url": "https://comune.villaputzu.su.it/it/novita",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
+      "slug": "bitti",
+      "title": "Novità Comune di Bitti",
+      "region": "Sardegna",
+      "province": "NU",
+      "url": "https://www.comune.bitti.nu.it/it/novita",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
+      "slug": "galtelli",
+      "title": "Novità Comune di Galtelli",
+      "region": "Sardegna",
+      "province": "NU",
+      "url": "https://www.comune.galtelli.nu.it/it/novita",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
+      "slug": "gavoi",
+      "title": "Novità Comune di Gavoi",
+      "region": "Sardegna",
+      "province": "NU",
+      "url": "https://www.comune.gavoi.nu.it/it/novita",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
+      "slug": "lode",
+      "title": "Novità Comune di Lode'",
+      "region": "Sardegna",
+      "province": "NU",
+      "url": "https://www.comune.lode.nu.it/it/novita",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
+      "slug": "lodine",
+      "title": "Novità Comune di Lodine",
+      "region": "Sardegna",
+      "province": "NU",
+      "url": "https://comune.lodine.nu.it/it/novita",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
+      "slug": "mamoiada",
+      "title": "Novità Comune di Mamoiada",
+      "region": "Sardegna",
+      "province": "NU",
+      "url": "https://www.comune.mamoiada.nu.it/it/novita",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
+      "slug": "meana-sardo",
+      "title": "Novità Comune di Meana Sardo",
+      "region": "Sardegna",
+      "province": "NU",
+      "url": "https://www.comune.meanasardo.nu.it/it/novita",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
+      "slug": "nuoro",
+      "title": "Novità Comune di Nuoro",
+      "region": "Sardegna",
+      "province": "NU",
+      "url": "https://www.comune.nuoro.it/it/novita",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
+      "slug": "onifai",
+      "title": "Novità Comune di Onifai",
+      "region": "Sardegna",
+      "province": "NU",
+      "url": "https://www.comune.onifai.nu.it/it/novita",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
+      "slug": "oniferi",
+      "title": "Novità Comune di Oniferi",
+      "region": "Sardegna",
+      "province": "NU",
+      "url": "https://www.comune.oniferi.nu.it/it/novita",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
+      "slug": "orani",
+      "title": "Novità Comune di Orani",
+      "region": "Sardegna",
+      "province": "NU",
+      "url": "https://www.comune.orani.nu.it/it/novita",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
+      "slug": "orgosolo",
+      "title": "Novità Comune di Orgosolo",
+      "region": "Sardegna",
+      "province": "NU",
+      "url": "https://www.comune.orgosolo.nu.it/it/novita",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
+      "slug": "orosei",
+      "title": "Novità Comune di Orosei",
+      "region": "Sardegna",
+      "province": "NU",
+      "url": "https://www.comune.orosei.nu.it/it/novita",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
+      "slug": "orotelli",
+      "title": "Novità Comune di Orotelli",
+      "region": "Sardegna",
+      "province": "NU",
+      "url": "https://www.comune.orotelli.nu.it/pageicardext/novit%C3%A0",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
+      "slug": "orune",
+      "title": "Novità Comune di Orune",
+      "region": "Sardegna",
+      "province": "NU",
+      "url": "https://www.comune.orune.nu.it/it/novita",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
+      "slug": "osidda",
+      "title": "Novità Comune di Osidda",
+      "region": "Sardegna",
+      "province": "NU",
+      "url": "https://www.comune.osidda.nu.it/it/novita",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
+      "slug": "ovodda",
+      "title": "Novità Comune di Ovodda",
+      "region": "Sardegna",
+      "province": "NU",
+      "url": "https://www.comune.ovodda.nu.it/it/novita",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
+      "slug": "sarule",
+      "title": "Novità Comune di Sarule",
+      "region": "Sardegna",
+      "province": "NU",
+      "url": "https://www.comune.sarule.nu.it/it/novita",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
+      "slug": "seulo",
+      "title": "Novità Comune di Seulo",
+      "region": "Sardegna",
+      "province": "NU",
+      "url": "https://comune.seulo.nu.it/it/novita",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
+      "slug": "siniscola",
+      "title": "Novità Comune di Siniscola",
+      "region": "Sardegna",
+      "province": "NU",
+      "url": "https://www.comune.siniscola.nu.it/it/novita",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
+      "slug": "torpe",
+      "title": "Novità Comune di Torpe'",
+      "region": "Sardegna",
+      "province": "NU",
+      "url": "https://www.comune.torpe.nu.it/it/novita",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
+      "slug": "arzana",
+      "title": "Novità Comune di Arzana",
+      "region": "Sardegna",
+      "province": "OG",
+      "url": "https://comune.arzana.og.it/it/novita",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
+      "slug": "baunei",
+      "title": "Novità Comune di Baunei",
+      "region": "Sardegna",
+      "province": "OG",
+      "url": "https://www.comunedibaunei.it/it/novita",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
+      "slug": "cardedu",
+      "title": "Novità Comune di Cardedu",
+      "region": "Sardegna",
+      "province": "OG",
+      "url": "https://www.comune.cardedu.nu.it/it/novita",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
+      "slug": "girasole",
+      "title": "Novità Comune di Girasole",
+      "region": "Sardegna",
+      "province": "OG",
+      "url": "https://www.comune.girasole.og.it/it/novita",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
+      "slug": "jerzu",
+      "title": "Novità Comune di Jerzu",
+      "region": "Sardegna",
+      "province": "OG",
+      "url": "https://comune.jerzu.nu.it/it/novita",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
+      "slug": "lanusei",
+      "title": "Novità Comune di Lanusei",
+      "region": "Sardegna",
+      "province": "OG",
+      "url": "https://comune.lanusei.og.it/it/novita",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
+      "slug": "loceri",
+      "title": "Novità Comune di Loceri",
+      "region": "Sardegna",
+      "province": "OG",
+      "url": "https://www.comuneloceri.it/it/novita",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
+      "slug": "lotzorai",
+      "title": "Novità Comune di Lotzorai",
+      "region": "Sardegna",
+      "province": "OG",
+      "url": "https://comune.lotzorai.nu.it/it/novita",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
+      "slug": "talana",
+      "title": "Novità Comune di Talana",
+      "region": "Sardegna",
+      "province": "OG",
+      "url": "https://www.comune.talana.nu.it/it/novita",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
+      "slug": "tertenia",
+      "title": "Novità Comune di Tertenia",
+      "region": "Sardegna",
+      "province": "OG",
+      "url": "https://comune.tertenia.og.it/it/novita",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
+      "slug": "triei",
+      "title": "Novità Comune di Triei",
+      "region": "Sardegna",
+      "province": "OG",
+      "url": "https://www.comune.triei.nu.it/it/novita",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
+      "slug": "ulassai",
+      "title": "Novità Comune di Ulassai",
+      "region": "Sardegna",
+      "province": "OG",
+      "url": "https://www.comune.ulassai.nu.it/it/novita",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
+      "slug": "abbasanta",
+      "title": "Novità Comune di Abbasanta",
+      "region": "Sardegna",
+      "province": "OR",
+      "url": "https://www.comune.abbasanta.or.it/it/novita",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
+      "slug": "aidomaggiore",
+      "title": "Novità Comune di Aidomaggiore",
+      "region": "Sardegna",
+      "province": "OR",
+      "url": "https://www.comuneaidomaggiore.it/it/novita",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
+      "slug": "ardauli",
+      "title": "Novità Comune di Ardauli",
+      "region": "Sardegna",
+      "province": "OR",
+      "url": "https://www.comune.ardauli.or.it/it/novita",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
+      "slug": "boroneddu",
+      "title": "Novità Comune di Boroneddu",
+      "region": "Sardegna",
+      "province": "OR",
+      "url": "https://www.comune.boroneddu.or.it/it/novita",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
+      "slug": "busachi",
+      "title": "Novità Comune di Busachi",
+      "region": "Sardegna",
+      "province": "OR",
+      "url": "https://www.comune.busachi.or.it/it/novita",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
+      "slug": "fordongianus",
+      "title": "Novità Comune di Fordongianus",
+      "region": "Sardegna",
+      "province": "OR",
+      "url": "https://www.comune.fordongianus.or.it/it/novita",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
+      "slug": "ghilarza",
+      "title": "Novità Comune di Ghilarza",
+      "region": "Sardegna",
+      "province": "OR",
+      "url": "https://www.comune.ghilarza.or.it/it/novita",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
+      "slug": "milis",
+      "title": "Novità Comune di Milis",
+      "region": "Sardegna",
+      "province": "OR",
+      "url": "https://www.comune.milis.or.it/it/novita",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
+      "slug": "sedilo",
+      "title": "Novità Comune di Sedilo",
+      "region": "Sardegna",
+      "province": "OR",
+      "url": "https://www.comune.sedilo.or.it/it/novita",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
+      "slug": "siamanna",
+      "title": "Novità Comune di Siamanna",
+      "region": "Sardegna",
+      "province": "OR",
+      "url": "https://www.comune.siamanna.or.it/it/novita",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
+      "slug": "ula-tirso",
+      "title": "Novità Comune di Ula Tirso",
+      "region": "Sardegna",
+      "province": "OR",
+      "url": "https://www.comune.ulatirso.or.it/it/novita",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
+      "slug": "ala-dei-sardi",
+      "title": "Novità Comune di Ala Dei Sardi",
+      "region": "Sardegna",
+      "province": "OT",
+      "url": "https://comune.aladeisardi.ss.it/it/novita",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
+      "slug": "bortigiadas",
+      "title": "Novità Comune di Bortigiadas",
+      "region": "Sardegna",
+      "province": "OT",
+      "url": "https://www.comunebortigiadas.it/it/novita",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
+      "slug": "monti",
+      "title": "Novità Comune di Monti",
+      "region": "Sardegna",
+      "province": "OT",
+      "url": "https://www.comune.monti.ss.it/it/novita",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
+      "slug": "oschiri",
+      "title": "Novità Comune di Oschiri",
+      "region": "Sardegna",
+      "province": "OT",
+      "url": "https://www.comune.oschiri.ss.it/it/novita",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
+      "slug": "benetutti",
+      "title": "Novità Comune di Benetutti",
+      "region": "Sardegna",
+      "province": "SS",
+      "url": "https://www.comune.benetutti.ss.it/it/novita",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
+      "slug": "castelsardo",
+      "title": "Novità Comune di Castelsardo",
+      "region": "Sardegna",
+      "province": "SS",
+      "url": "https://www.comune.castelsardo.ss.it/it/novita",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
+      "slug": "esporlatu",
+      "title": "Novità Comune di Esporlatu",
+      "region": "Sardegna",
+      "province": "SS",
+      "url": "https://comune.esporlatu.ss.it/it/novita",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
+      "slug": "illorai",
+      "title": "Novità Comune di Illorai",
+      "region": "Sardegna",
+      "province": "SS",
+      "url": "https://www.comune.illorai.ss.it/it/novita",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
+      "slug": "martis",
+      "title": "Novità Comune di Martis",
+      "region": "Sardegna",
+      "province": "SS",
+      "url": "https://www.comune.martis.ss.it/it/novita",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
+      "slug": "muros",
+      "title": "Novità Comune di Muros",
+      "region": "Sardegna",
+      "province": "SS",
+      "url": "https://www.comune.muros.ss.it/it/novita",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
+      "slug": "nule",
+      "title": "Novità Comune di Nule",
+      "region": "Sardegna",
+      "province": "SS",
+      "url": "https://www.comune.nule.ss.it/it/novita",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
+      "slug": "ussaramanna",
+      "title": "Novità Comune di Ussaramanna",
+      "region": "Sardegna",
+      "province": "VS",
+      "url": "https://comune.ussaramanna.su.it/it/novita",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
+      "slug": "grotte",
+      "title": "Novità Comune di Grotte",
+      "region": "Sicilia",
+      "province": "AG",
+      "url": "https://www.comune.grotte.ag.it/it/novita",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
+      "slug": "gela",
+      "title": "Novità Comune di Gela",
+      "region": "Sicilia",
+      "province": "CL",
+      "url": "https://comune.gela.cl.it/it/novita",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
+      "slug": "caltagirone",
+      "title": "Novità Comune di Caltagirone",
+      "region": "Sicilia",
+      "province": "CT",
+      "url": "https://www.comune.caltagirone.ct.it/it/novita",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
+      "slug": "piedimonte-etneo",
+      "title": "Novità Comune di Piedimonte Etneo",
+      "region": "Sicilia",
+      "province": "CT",
+      "url": "https://www.comune.piedimonte-etneo.ct.it/it/novita",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
+      "slug": "regalbuto",
+      "title": "Novità Comune di Regalbuto",
+      "region": "Sicilia",
+      "province": "EN",
+      "url": "https://www.comune.regalbuto.en.it/it/novita",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
+      "slug": "roccavaldina",
+      "title": "Novità Comune di Roccavaldina",
+      "region": "Sicilia",
+      "province": "ME",
+      "url": "https://www.comune.roccavaldina.me.it/it/novita",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
+      "slug": "ispica",
+      "title": "Novità Comune di Ispica",
+      "region": "Sicilia",
+      "province": "RG",
+      "url": "https://www.comune.ispica.rg.it/it/novita",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
+      "slug": "monte-san-savino",
+      "title": "Novità Comune di Monte San Savino",
+      "region": "Toscana",
+      "province": "AR",
+      "url": "https://www.comune.montesansavino.ar.it/it/novita",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
+      "slug": "arzergrande",
+      "title": "Novità Comune di Arzergrande",
+      "region": "Veneto",
+      "province": "PD",
+      "url": "https://www.comune.arzergrande.pd.it/home/novita.html",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
+      "slug": "bovolenta",
+      "title": "Novità Comune di Bovolenta",
+      "region": "Veneto",
+      "province": "PD",
+      "url": "https://www.comune.bovolenta.pd.it/it/novita",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
+      "slug": "altissimo",
+      "title": "Novità Comune di Altissimo",
+      "region": "Veneto",
+      "province": "VI",
+      "url": "https://www.comune.altissimo.vi.it/home/novita.html",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
+      "slug": "arzignano",
+      "title": "Novità Comune di Arzignano",
+      "region": "Veneto",
+      "province": "VI",
+      "url": "https://www.comune.arzignano.vi.it/home/novita.html",
+      "max_items": 30,
+      "mode": "bootstrap_html"
+    },
+    {
+      "slug": "chiampo",
+      "title": "Novità Comune di Chiampo",
+      "region": "Veneto",
+      "province": "VI",
+      "url": "https://www.comune.chiampo.vi.it/it/novita",
+      "max_items": 30,
+      "mode": "bootstrap_html"
     }
   ]
 }

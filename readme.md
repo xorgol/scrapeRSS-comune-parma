@@ -6,43 +6,43 @@ Config-driven RSS 2.0 feed aggregator and generator for Italian regional, provin
 
 - Interactive multi-region & per-province news viewer (filter by region, province, entity, or keyword; browse national, regional, and per-province latest timelines; copy RSS URLs; or deep-link via `?region=<slug>`, `?region=<slug>&province=<prov>`, or `?feed=<slug>`): https://xorgol.github.io/scrapeRSS-comune-parma/
 - Coverage & feed health dashboard (official IndicePA vs covered comuni per province, native vs generated split, build status, last-updated timestamps, and posting frequency): https://xorgol.github.io/scrapeRSS-comune-parma/dashboard.html
-- One-click nationwide OPML subscription bundle (all **6,038** configured feeds): https://xorgol.github.io/scrapeRSS-comune-parma/feeds.opml
+- One-click nationwide OPML subscription bundle (all **7,018** configured feeds): https://xorgol.github.io/scrapeRSS-comune-parma/feeds.opml
 
-**6,038** feeds are currently configured across **all 20 Italian regions** (covering **Regioni**, **Province & Città Metropolitane**, **Università & DSU**, and **Comuni** from IndicePA):
+**7,018** feeds are currently configured across **all 20 Italian regions** (covering **Regioni**, **Province & Città Metropolitane**, **Università & DSU**, and **Comuni** from IndicePA):
 
 | Region | Feeds | Regione | Province / CM | Università / DSU | Comuni | Per-region OPML |
 | --- | ---: | ---: | ---: | ---: | ---: | --- |
-| Lombardia | 1,255 | 0 | 7 | 6 | 1,242 | [lombardia.opml](https://xorgol.github.io/scrapeRSS-comune-parma/opml/lombardia.opml) |
-| Piemonte | 638 | 0 | 6 | 2 | 630 | [piemonte.opml](https://xorgol.github.io/scrapeRSS-comune-parma/opml/piemonte.opml) |
-| Veneto | 428 | 0 | 3 | 3 | 422 | [veneto.opml](https://xorgol.github.io/scrapeRSS-comune-parma/opml/veneto.opml) |
-| Campania | 401 | 2 | 1 | 5 | 393 | [campania.opml](https://xorgol.github.io/scrapeRSS-comune-parma/opml/campania.opml) |
-| Sicilia | 358 | 1 | 5 | 5 | 347 | [sicilia.opml](https://xorgol.github.io/scrapeRSS-comune-parma/opml/sicilia.opml) |
-| Emilia-Romagna | 344 | 12 | 8 | 4 | 320 | [emilia-romagna.opml](https://xorgol.github.io/scrapeRSS-comune-parma/opml/emilia-romagna.opml) |
-| Calabria | 304 | 1 | 0 | 1 | 302 | [calabria.opml](https://xorgol.github.io/scrapeRSS-comune-parma/opml/calabria.opml) |
-| Lazio | 290 | 0 | 2 | 5 | 283 | [lazio.opml](https://xorgol.github.io/scrapeRSS-comune-parma/opml/lazio.opml) |
+| Lombardia | 1,437 | 0 | 8 | 6 | 1,423 | [lombardia.opml](https://xorgol.github.io/scrapeRSS-comune-parma/opml/lombardia.opml) |
+| Piemonte | 751 | 0 | 6 | 2 | 743 | [piemonte.opml](https://xorgol.github.io/scrapeRSS-comune-parma/opml/piemonte.opml) |
+| Veneto | 547 | 0 | 5 | 3 | 539 | [veneto.opml](https://xorgol.github.io/scrapeRSS-comune-parma/opml/veneto.opml) |
+| Campania | 483 | 2 | 2 | 5 | 474 | [campania.opml](https://xorgol.github.io/scrapeRSS-comune-parma/opml/campania.opml) |
+| Sicilia | 381 | 1 | 5 | 5 | 370 | [sicilia.opml](https://xorgol.github.io/scrapeRSS-comune-parma/opml/sicilia.opml) |
+| Emilia-Romagna | 351 | 12 | 8 | 4 | 327 | [emilia-romagna.opml](https://xorgol.github.io/scrapeRSS-comune-parma/opml/emilia-romagna.opml) |
+| Calabria | 342 | 1 | 0 | 2 | 339 | [calabria.opml](https://xorgol.github.io/scrapeRSS-comune-parma/opml/calabria.opml) |
+| Sardegna | 342 | 0 | 4 | 4 | 334 | [sardegna.opml](https://xorgol.github.io/scrapeRSS-comune-parma/opml/sardegna.opml) |
+| Lazio | 338 | 0 | 2 | 5 | 331 | [lazio.opml](https://xorgol.github.io/scrapeRSS-comune-parma/opml/lazio.opml) |
 | Trentino-Alto Adige/Südtirol | 281 | 2 | 0 | 1 | 278 | [trentino-alto-adige-sudtirol.opml](https://xorgol.github.io/scrapeRSS-comune-parma/opml/trentino-alto-adige-sudtirol.opml) |
-| Toscana | 241 | 0 | 7 | 6 | 228 | [toscana.opml](https://xorgol.github.io/scrapeRSS-comune-parma/opml/toscana.opml) |
-| Abruzzo | 239 | 2 | 2 | 3 | 232 | [abruzzo.opml](https://xorgol.github.io/scrapeRSS-comune-parma/opml/abruzzo.opml) |
-| Sardegna | 224 | 0 | 4 | 4 | 216 | [sardegna.opml](https://xorgol.github.io/scrapeRSS-comune-parma/opml/sardegna.opml) |
-| Friuli-Venezia Giulia | 202 | 1 | 0 | 3 | 198 | [friuli-venezia-giulia.opml](https://xorgol.github.io/scrapeRSS-comune-parma/opml/friuli-venezia-giulia.opml) |
-| Puglia | 198 | 1 | 5 | 1 | 191 | [puglia.opml](https://xorgol.github.io/scrapeRSS-comune-parma/opml/puglia.opml) |
-| Marche | 188 | 0 | 1 | 4 | 183 | [marche.opml](https://xorgol.github.io/scrapeRSS-comune-parma/opml/marche.opml) |
-| Liguria | 155 | 1 | 1 | 2 | 151 | [liguria.opml](https://xorgol.github.io/scrapeRSS-comune-parma/opml/liguria.opml) |
-| Molise | 112 | 0 | 0 | 0 | 112 | [molise.opml](https://xorgol.github.io/scrapeRSS-comune-parma/opml/molise.opml) |
-| Umbria | 75 | 1 | 1 | 0 | 73 | [umbria.opml](https://xorgol.github.io/scrapeRSS-comune-parma/opml/umbria.opml) |
+| Toscana | 273 | 0 | 7 | 6 | 260 | [toscana.opml](https://xorgol.github.io/scrapeRSS-comune-parma/opml/toscana.opml) |
+| Abruzzo | 271 | 2 | 2 | 3 | 264 | [abruzzo.opml](https://xorgol.github.io/scrapeRSS-comune-parma/opml/abruzzo.opml) |
+| Puglia | 225 | 1 | 5 | 2 | 217 | [puglia.opml](https://xorgol.github.io/scrapeRSS-comune-parma/opml/puglia.opml) |
+| Marche | 221 | 0 | 2 | 4 | 215 | [marche.opml](https://xorgol.github.io/scrapeRSS-comune-parma/opml/marche.opml) |
+| Friuli-Venezia Giulia | 203 | 1 | 0 | 3 | 199 | [friuli-venezia-giulia.opml](https://xorgol.github.io/scrapeRSS-comune-parma/opml/friuli-venezia-giulia.opml) |
+| Liguria | 180 | 1 | 1 | 2 | 176 | [liguria.opml](https://xorgol.github.io/scrapeRSS-comune-parma/opml/liguria.opml) |
+| Molise | 130 | 0 | 1 | 0 | 129 | [molise.opml](https://xorgol.github.io/scrapeRSS-comune-parma/opml/molise.opml) |
+| Basilicata | 103 | 1 | 0 | 0 | 102 | [basilicata.opml](https://xorgol.github.io/scrapeRSS-comune-parma/opml/basilicata.opml) |
+| Umbria | 89 | 1 | 1 | 0 | 87 | [umbria.opml](https://xorgol.github.io/scrapeRSS-comune-parma/opml/umbria.opml) |
 | Valle d'Aosta/Vallée d'Aoste | 70 | 0 | 0 | 0 | 70 | [valle-d-aosta-vallee-d-aoste.opml](https://xorgol.github.io/scrapeRSS-comune-parma/opml/valle-d-aosta-vallee-d-aoste.opml) |
-| Basilicata | 35 | 1 | 0 | 0 | 34 | [basilicata.opml](https://xorgol.github.io/scrapeRSS-comune-parma/opml/basilicata.opml) |
-| **Total configured** | **6,038** | **25** | **53** | **55** | **5,905** | [feeds.opml](https://xorgol.github.io/scrapeRSS-comune-parma/feeds.opml) |
+| **Total configured** | **7,018** | **25** | **59** | **57** | **6,877** | [feeds.opml](https://xorgol.github.io/scrapeRSS-comune-parma/feeds.opml) |
 
 *(Note: During the Phase 5 full local build, `6,038/6,038` feeds succeeded in `9m29s` with `0` omitted across `47.41 MB` of generated static site output.)*
 
-Breakdown across all **6,038** configured feeds by extraction mode:
+Breakdown across all **7,018** configured feeds by extraction mode:
 
-- **2,875** server-rendered Bootstrap Italia / Design Comuni Italia HTML feeds (`bootstrap_html`)
-- **2,710** official native RSS feeds linked directly in the viewer and OPML bundles (`native_rss`)
-- **335** OpenCity Italia / OpenPA API feeds (`opencity_api`)
-- **71** Lepida MyPortal REST API feeds (`myportal_api`)
-- **39** WordPress REST API feeds (`wp_api`)
+- **3,571** server-rendered Bootstrap Italia / Design Comuni Italia HTML feeds (`bootstrap_html`)
+- **2,901** official native RSS feeds linked directly in the viewer and OPML bundles (`native_rss`)
+- **336** OpenCity Italia / OpenPA API feeds (`opencity_api`)
+- **159** Lepida MyPortal REST API feeds (`myportal_api`)
+- **43** WordPress REST API feeds (`wp_api`)
 - **8** Plone / Volto REST API feeds (`plone_api`)
 
 > **Why are some entities still omitted?** Closed legacy CMS portals without public RSS, REST JSON, or standard Bootstrap Italia cards (`212` in Phase 5, `357` in Phase 4, `243` in Phase 3, `136` in Phase 2 excluding FVG, `17` in FVG, `64` in Phase 1, `6` in Emilia-Romagna) and unreachable hosts during discovery (`607` in Phase 5, `126` in Phase 4, `146` in Phase 3, `106` in Phase 2, `65` in Phase 1, `5` in Emilia-Romagna) are skipped.
@@ -83,7 +83,10 @@ You can discover and publish feeds for any Italian region (or a single province)
    python3 discover_region.py --region "Umbria,Marche,Toscana" --preserve-config feeds.json --output feeds.json
    # Or a single province:
    python3 discover_region.py --region "Toscana" --province FI --output feeds.json
+   # Probe only comuni that still have no feed, and list why the rest failed:
+   python3 discover_region.py --region all --scope comuni_only --preserve-config feeds.json --preserve-mode missing_only --output feeds.json --report unresolved.json
    ```
+   Discovery probes at most 3 portals per server at a time: shared hosting platforms (e.g. Siscom, ~500 comuni on two servers) block clients that send too many requests.
 4. Commit and push `feeds.json` to `main` — GitHub Actions builds `*.rss`, `index.html`, `feeds.opml`, and per-region `opml/*.opml` bundles hourly and publishes them at `https://<your-username>.github.io/<your-repo>/`.
 
 ---
@@ -135,7 +138,7 @@ Required per feed: `slug` (filename stem, `a-zA-Z0-9_-`), `title`, and `url`. Op
 - **Plone / Volto REST API (`plone_api`)**: Portals exposing `@search` JSON at `/++api++/@search` or `/api/@search` return structured titles, descriptions, and UTC-normalized `pubDate`s, with API prefixes stripped from item links.
 - **OpenCity Italia / OpenPA (`opencity_api`)**: Portals built on OpenCity expose recent articles via `/api/opendata/v2/content/search/...`.
 - **WordPress REST API (`wp_api`)**: WordPress sites (such as Provincia di Modena and Provincia di Reggio Emilia) expose JSON posts/custom post types under `/wp-json/wp/v2/<endpoint>`.
-- **Bootstrap Italia HTML fallback (`bootstrap_html`)**: Server-rendered `.card` pages (standard `.card-title` / `<a><h3 class="card-title">` wrappers, `<a class="card-title">`, Design Comuni Italia WordPress `h3/h4.title-small-semi-bold-big`, Kibernetes `.cmp-list-card-img__body-title`, and `.card-calendar` / Italian month dates) are parsed via BeautifulSoup with `?tipo=` taxonomy filters excluded and dated cards sorted newest-first (no Selenium or Chrome needed).
+- **Bootstrap Italia HTML fallback (`bootstrap_html`)**: Server-rendered `.card` and Bootstrap Italia 2 `<article class="it-card">` pages, Wemapp PA `/pageicardext/` card views (standard `.card-title` / `<a><h3 class="card-title">` wrappers, `<a class="card-title">`, Design Comuni Italia WordPress `h3/h4.title-small-semi-bold-big`, Kibernetes `.cmp-list-card-img__body-title`, and `.card-calendar` / Italian month dates) are parsed via BeautifulSoup with `?tipo=` taxonomy filters excluded and dated cards sorted newest-first (no Selenium or Chrome needed).
 - **Resilient parallel builds**: `.github/workflows/publish-feeds.yml` runs every 3 hours (`15 */3 * * *`) using `--workers 40` and `--fallback-base-url`, preserving previously published feeds on transient upstream errors and tolerating single-site outages.
 
 ---
@@ -144,7 +147,7 @@ Required per feed: `slug` (filename stem, `a-zA-Z0-9_-`), `title`, and `url`. Op
 
 ### The problem
 
-**503 Italian public administrations** (as of December 2026) run official websites that refuse connections from outside Italy or Europe. From an Italian connection they load instantly. From the United States, Canada, or Asia, which includes GitHub's hosted CI runners, the connection simply times out.
+**508 Italian public administrations** (as of December 2026) run official websites that refuse connections from outside Italy or Europe. From an Italian connection they load instantly. From the United States, Canada, or Asia, which includes GitHub's hosted CI runners, the connection simply times out.
 
 These are public information sites: news, notices, deadlines, and events that residents are entitled to read. Geo-blocking them locks out Italian citizens living abroad (AIRE), anyone travelling, foreign residents and researchers, and the feed readers, archives, and aggregators people use to follow them. It does little against attackers, who can rent an Italian server or VPN for a few euros a month. If you run, commission, or administer one of these sites, please remove the country filter.
 
@@ -154,7 +157,7 @@ Measured with [check-host.net](https://check-host.net) probes from Italy, the Ne
 
 | Hosting network | Registered as (RIPE whois) | Portals | Reachable from | Notes |
 | --- | --- | ---: | --- | --- |
-| `93.56.55.0/24` | FASTWEB-Boxxapps, "Boxxapps public subnet" | 391 | Europe only | WordPress "Design Comuni" sites. In a sample of 40, the footer **Credits** link points to Halley Veneto (28), Halley Sardegna (4), Immedia S.p.A. (4), and SVIC (4). Tresignana is one of these. |
+| `93.56.55.0/24` | FASTWEB-Boxxapps, "Boxxapps public subnet" | 396 | Europe only | WordPress "Design Comuni" sites. In a sample of 40, the footer **Credits** link points to Halley Veneto (28), Halley Sardegna (4), Immedia S.p.A. (4), and SVIC (4). Tresignana is one of these. |
 | `92.223.222.0/24` | FASTWEB-WE-COM, "WE-COM public subnet" | 73 | **Italy only** | Zagarolo, Bronte, Licata, Naro, Pontinia, … (WordPress on Plesk) |
 | `217.147.144.0/22` | INVA-NET, IN.VA. S.p.A. (Valle d'Aosta in-house IT company) | 30 | Europe only | Valle d'Aosta comuni (Courmayeur, Charvensod, Champdepraz, …) |
 | `195.231.87.0/24` | ARUBA-NET, Aruba S.p.A. Cloud Services | 5 | Europe only | Vobbia, Arquata Scrivia, … |
@@ -168,11 +171,11 @@ A few portals also fail in CI but are **not** geo-blocked, so they are not liste
 
 The full list of geo-blocking administrations, by region and province:
 
-<details><summary><b>Veneto</b> (237)</summary>
+<details><summary><b>Veneto</b> (240)</summary>
 
-- **BL** (6): Alpago, Arsie', La Valle Agordina, Lamon, Ospitale di Cadore, Ponte nelle Alpi
-- **PD** (57): Agna, Anguillara Veneta, Arqua Petrarca, Baone, Barbona, Battaglia Terme, Borgoricco, Brugine, Campo San Martino, Campodoro, Camposampiero, Candiana, Casale di Scodosia, Casalserugo, Castelbaldo, Cinto Euganeo, Curtarolo, Due Carrare, Fontaniva, Galliera Veneta, Galzignano Terme, Gazzo, Grantorto, Legnaro, Limena, Lozzo Atestino, Masera' di Padova, Masi, Massanzago, Megliadino San Vitale, Merlara, Monselice, Montegrotto Terme, Pernumia, Piacenza D'Adige, Ponso, Ponte San Nicolo', Rovolon, Saccolongo, San Giorgio In Bosco, San Martino di Lupari, San Pietro In Gu, San Pietro Viminario, Sant'Elena, Sant'Urbano, Santa Caterina d'Este, Saonara, Selvazzano Dentro, Teolo, Torreglia, Tribano, Veggiano, Villa del Conte, Villa Estense, Villafranca Padovana, Villanova di Camposampiero, Vo'
-- **RO** (22): Badia Polesine, Bergantino, Bosaro, Calto, Castelmassa, Castelnovo Bariano, Ceneselli, Costa di Rovigo, Ficarolo, Fiesso Umbertiano, Frassinelle Polesine, Fratta Polesine, Gaiba, Giacciano Con Baruchella, Lusia, Pettorazza Grimani, Pincara, Porto Tolle, Salara, Stienta, Taglio di Po, Villanova Marchesana
+- **BL** (7): Alpago, Arsie', Fonzaso, La Valle Agordina, Lamon, Ospitale di Cadore, Ponte nelle Alpi
+- **PD** (58): Agna, Anguillara Veneta, Arqua Petrarca, Baone, Barbona, Battaglia Terme, Borgo Veneto, Borgoricco, Brugine, Campo San Martino, Campodoro, Camposampiero, Candiana, Casale di Scodosia, Casalserugo, Castelbaldo, Cinto Euganeo, Curtarolo, Due Carrare, Fontaniva, Galliera Veneta, Galzignano Terme, Gazzo, Grantorto, Legnaro, Limena, Lozzo Atestino, Masera' di Padova, Masi, Massanzago, Megliadino San Vitale, Merlara, Monselice, Montegrotto Terme, Pernumia, Piacenza D'Adige, Ponso, Ponte San Nicolo', Rovolon, Saccolongo, San Giorgio In Bosco, San Martino di Lupari, San Pietro In Gu, San Pietro Viminario, Sant'Elena, Sant'Urbano, Santa Caterina d'Este, Saonara, Selvazzano Dentro, Teolo, Torreglia, Tribano, Veggiano, Villa del Conte, Villa Estense, Villafranca Padovana, Villanova di Camposampiero, Vo'
+- **RO** (23): Badia Polesine, Bergantino, Bosaro, Calto, Castelmassa, Castelnovo Bariano, Ceneselli, Costa di Rovigo, Ficarolo, Fiesso Umbertiano, Frassinelle Polesine, Fratta Polesine, Gaiba, Giacciano Con Baruchella, Lusia, Pettorazza Grimani, Pincara, Porto Tolle, Salara, Stienta, Taglio di Po, Trecenta, Villanova Marchesana
 - **TV** (38): Borso del Grappa, Casale sul Sile, Casier, Castelcucco, Castello di Godego, Cavaso del Tomba, Cessalto, Codogne', Colle Umberto, Cordignano, Crocetta del Montello, Farra di Soligo, Fonte, Giavera del Montello, Gorgo al Monticano, Istrana, Monfumo, Moriago della Battaglia, Nervesa della Battaglia, Pederobba, Pieve del Grappa, Pieve di Soligo, Possagno, Preganziol, Quinto di Treviso, Refrontolo, Riese Pio X, Salgareda, San Biagio di Callalta, San Fior, San Pietro di Feletto, San Zenone degli Ezzelini, Segusino, Sernaglia della Battaglia, Valdobbiadene, Vedelago, Volpago del Montello, Zero Branco
 - **VE** (16): Campagna Lupia, Campolongo Maggiore, Camponogara, Caorle, Ceggia, Cinto Caomaggiore, Fossalta di Piave, Fossalta di Portogruaro, Gruaro, Marcon, Meolo, Musile di Piave, Noale, San Stino di Livenza, Teglio Veneto, Torre di Mosto
 - **VI** (57): Agugliaro, Albettone, Alonte, Arsiero, Asiago, Bolzano Vicentino, Brendola, Brogliano, Caldogno, Caltrano, Calvene, Camisano Vicentino, Carre', Chiuppano, Cogollo del Cengio, Cornedo Vicentino, Creazzo, Crespadoro, Dueville, Fara Vicentino, Foza, Gallio, Grumolo delle Abbadesse, Isola Vicentina, Laghi, Lastebasse, Lonigo, Lugo di Vicenza, Lusiana Conco, Marano Vicentino, Montegalda, Montegaldella, Montorso Vicentino, Nogarole Vicentino, Nove, Pedemonte, Pianezze, Pove del Grappa, Pozzoleone, Roana, Rossano Veneto, Rotzo, Salcedo, Sandrigo, Sarcedo, Sarego, Solagna, Sovizzo, Tonezza del Cimone, Torri di Quartesolo, Trissino, Val Liona, Valbrenta, Valdastico, Zermeghedo, Zovencedo, Zugliano
@@ -180,7 +183,7 @@ The full list of geo-blocking administrations, by region and province:
 
 </details>
 
-<details><summary><b>Sardegna</b> (50)</summary>
+<details><summary><b>Sardegna</b> (51)</summary>
 
 - **CA** (17): Armungia, Decimoputzu, Elmas, Gesico, Goni, Monastir, Nuraminis, Samatzai, Sant'Andrea Frius, Selegas, Senorbi', Serdiana, Serri, Siurgus Donigala, Suelli, Villa San Pietro, Villasimius
 - **CI** (7): Domusnovas, Musei, Nuxis, Perdaxius, Piscinas, Sant'Anna Arresi, Villamassargia
@@ -189,7 +192,7 @@ The full list of geo-blocking administrations, by region and province:
 - **OR** (8): Ales, Asuni, Morgongiori, Narbolia, Norbello, Nurachi, Paulilatino, Seneghe
 - **OT** (2): Aggius, Badesi
 - **SS** (7): Bono, Bulzi, Cheremule, Codrongianos, Nulvi, Tergu, Tula
-- **VS** (7): Barumini, Collinas, Gesturi, Samassi, San Gavino Monreale, Siddi, Villanovaforru
+- **VS** (8): Barumini, Collinas, Gesturi, Samassi, San Gavino Monreale, Segariu, Siddi, Villanovaforru
 
 </details>
 
@@ -199,7 +202,7 @@ The full list of geo-blocking administrations, by region and province:
 - **CL** (7): Marianopoli, Milena, Montedoro, Sommatino, Sutera, Vallelunga Pratameno, Villalba
 - **CT** (9): Aci Bonaccorsi, Adrano, Bronte, Camporotondo Etneo, Catania, Linguaglossa, Raddusa, Riposto, Santa Venerina
 - **EN** (1): Villarosa
-- **ME** (9): Cesaro', Ficarra, Francavilla di Sicilia, Montagnareale, Roccella Valdemone, San Marco d'Alunzio, San Teodoro, Sant'Agata di Militello, Tortorici
+- **ME** (9): Cesaro', Ficarra, Francavilla di Sicilia, Montagnareale, Roccella Valdemone, San Marco d'Alunzio, San Teodoro - Sicilia, Sant'Agata di Militello, Tortorici
 - **PA** (14): Balestrate, Bolognetta, Casteldaccia, Castellana Sicula, Cefala' Diana, Cerda, Chiusa Sclafani, Contessa Entellina, Corleone, Godrano, Isola delle Femmine, Marineo, San Mauro Castelverde, Ventimiglia di Sicilia
 - **SR** (3): Carlentini, Ferla, Priolo Gargallo
 - **TP** (2): Castellammare del Golfo, Santa Ninfa
@@ -218,7 +221,7 @@ The full list of geo-blocking administrations, by region and province:
 
 <details><summary><b>Valle d'Aosta/Vallée d'Aoste</b> (30)</summary>
 
-- **AO** (29): Allein, Aymavilles, Brissogne, Champdepraz, Charvensod, Cogne, Courmayeur, Donnas, Emarese, Fenis, Gignod, Gressan, Introd, Jovencan, Montjovet, Morgex, Nus, Pollein, Pont, Pre', Quart, Saint, Sarre, Valgrisenche, Valpelline, Valsavarenche, Valtournenche, Verres, Villeneuve
+- **AO** (30): Allein, Aymavilles, Brissogne, Champdepraz, Charvensod, Cogne, Courmayeur, Donnas, Emarese, Fenis, Gignod, Gressan, Introd, Jovencan, Montjovet, Morgex, Nus, Pollein, Pont-Saint-Martin, Pre'-saint-didier, Quart, Saint-Marcel, Saint-nicolas, Sarre, Valgrisenche, Valpelline, Valsavarenche, Valtournenche, Verres, Villeneuve
 
 </details>
 
@@ -260,12 +263,12 @@ The full list of geo-blocking administrations, by region and province:
 
 </details>
 
-<details><summary><b>Toscana</b> (4)</summary>
+<details><summary><b>Toscana</b> (5)</summary>
 
 - **FI** (1): Marradi
 - **GR** (1): Orbetello
 - **LI** (1): Capraia Isola
-- **LU** (1): Camporgiano
+- **LU** (2): Borgo a Mozzano, Camporgiano
 
 </details>
 
@@ -326,4 +329,4 @@ The proxy **must be in Italy**: some of the portals above accept Italian IP addr
    ```
    `200` means it works. `407` means a wrong password. `403` means the target host was refused by the filter.
 6. **Add the repository secret.** Under **Settings → Secrets and variables → Actions**, create `EU_PROXY_URL` = `http://feeds:<password>@<vm-ip>:8888`.
-7. **Run the workflow** (**Actions → Publish RSS feeds to GitHub Pages → Run workflow**). The build log should print `503 geo-restricted feeds: via proxy`, and the formerly missing feeds (such as `tresignana.rss`) should appear on the site.
+7. **Run the workflow** (**Actions → Publish RSS feeds to GitHub Pages → Run workflow**). The build log should print `508 geo-restricted feeds: via proxy`, and the formerly missing feeds (such as `tresignana.rss`) should appear on the site.

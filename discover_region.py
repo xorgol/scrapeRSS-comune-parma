@@ -12,6 +12,7 @@ import json
 from pathlib import Path
 import re
 import socket
+import threading
 import unicodedata
 from urllib.parse import urljoin, urlparse
 import xml.etree.ElementTree as ET
@@ -92,6 +93,9 @@ class PreserveMode(str, Enum):
 DEFAULT_REGION = "Emilia-Romagna"
 DEFAULT_OUTPUT_PATH = Path("feeds.json")
 DEFAULT_WORKERS = 32
+# Shared hosting platforms (e.g. Siscom, ~500 comuni on two servers) drop
+# connections when many portals on the same server are probed at once.
+MAX_PROBES_PER_SERVER = 3
 DISCOVERY_TIMEOUT_SECONDS = 10
 INDICEPA_TIMEOUT_SECONDS = 30
 MIN_HTML_CARD_COUNT = 2
@@ -330,19 +334,44 @@ def extract_origin(final_url: str) -> str:
     return match.group(1) if match else final_url.rstrip("/")
 
 
-def fetch_homepage(website: str, session: requests.Session) -> tuple[str, str] | None:
-    """Fetch the homepage over HTTPS (falling back to HTTP) and return (final_url, html)."""
+def homepage_candidates(website: str) -> list[str]:
+    """Return URLs to try for an IndicePA website value, most specific first.
+
+    IndicePA values are often stale or odd ("HTTPS://...", deep paths such as
+    /hh/index.php that now 404, or a host missing its "www."), so after the
+    value itself try the site root over HTTPS/HTTP and the www-toggled host.
+    """
     clean_site = website.strip().rstrip("/")
     if not clean_site:
-        return None
+        return []
 
-    candidates = (
-        [clean_site]
-        if clean_site.startswith(("http://", "https://"))
-        else [f"https://{clean_site}", f"http://{clean_site}"]
-    )
+    scheme_match = re.match(r"(?i)^(https?)://", clean_site)
+    if scheme_match:
+        clean_site = scheme_match.group(1).lower() + clean_site[scheme_match.end(1):]
+    else:
+        clean_site = f"https://{clean_site}"
 
-    for candidate in candidates:
+    parsed = urlparse(clean_site)
+    host = (parsed.hostname or EMPTY_STRING).lower()
+    if not host:
+        return []
+    if not parsed.path:
+        clean_site = f"{clean_site}/"
+
+    alt_host = host[len("www."):] if host.startswith("www.") else f"www.{host}"
+    candidates = [
+        clean_site,
+        f"https://{host}/",
+        f"http://{host}/",
+        f"https://{alt_host}/",
+        f"http://{alt_host}/",
+    ]
+    return list(dict.fromkeys(candidates))
+
+
+def fetch_homepage(website: str, session: requests.Session) -> tuple[str, str] | None:
+    """Fetch the homepage over HTTPS (falling back to HTTP) and return (final_url, html)."""
+    for candidate in homepage_candidates(website):
         try:
             resp = session.get(
                 candidate,
@@ -837,6 +866,35 @@ def retag_geo_config(config_path: Path, workers: int) -> None:
     print(f"{flagged} of {len(data['feeds'])} feeds flagged {KEY_GEO_RESTRICTED} in {config_path}")
 
 
+def row_server_key(row: MunicipalityRow) -> str:
+    """Return the host of an entity's IndicePA website, used to look up its server."""
+    candidates = homepage_candidates(row.website) if row.website else []
+    return (urlparse(candidates[0]).hostname or EMPTY_STRING) if candidates else EMPTY_STRING
+
+
+def build_server_limits(
+    entities: list[MunicipalityRow],
+    workers: int,
+) -> dict[str, threading.BoundedSemaphore]:
+    """Map each entity host to a semaphore shared by every host on the same IP."""
+    hosts = sorted({row_server_key(row) for row in entities} - {EMPTY_STRING})
+
+    def resolve(host: str) -> str:
+        try:
+            return socket.gethostbyname(host)
+        except OSError:
+            return host
+
+    with ThreadPoolExecutor(max_workers=workers) as executor:
+        addresses = dict(zip(hosts, executor.map(resolve, hosts)))
+
+    per_address = {
+        address: threading.BoundedSemaphore(MAX_PROBES_PER_SERVER)
+        for address in set(addresses.values())
+    }
+    return {host: per_address[address] for host, address in addresses.items()}
+
+
 def should_preserve_entry(entry: dict[str, object], target_regions: set[str]) -> bool:
     """Return True if an existing feeds.json entry should be kept verbatim."""
     entry_region = str(entry.get("region") or DEFAULT_REGION).strip().lower()
@@ -982,6 +1040,12 @@ def parse_args() -> argparse.Namespace:
         help="Path to write the generated feeds.json file.",
     )
     parser.add_argument(
+        "--report",
+        type=Path,
+        default=None,
+        help="Optional JSON file listing every probed entity whose portal yielded no feed.",
+    )
+    parser.add_argument(
         "--preserve-config",
         type=Path,
         default=None,
@@ -1032,13 +1096,14 @@ def main() -> None:
     # Distribute probing order across hosts/consortia to avoid burst timeouts (e.g. Siscom).
     entities.sort(key=lambda row: zlib.crc32((row.website or row.name).encode(OUTPUT_ENCODING)))
 
+    server_limits = build_server_limits(entities, args.workers)
+
+    def probe_with_server_limit(row: MunicipalityRow) -> DiscoveryOutcome:
+        with server_limits.get(row_server_key(row), threading.BoundedSemaphore(1)):
+            return probe_municipality(row, reserved_hosts)
+
     with ThreadPoolExecutor(max_workers=args.workers) as executor:
-        outcomes = list(
-            executor.map(
-                lambda row: probe_municipality(row, reserved_hosts),
-                entities,
-            )
-        )
+        outcomes = list(executor.map(probe_with_server_limit, entities))
 
     counts = Counter(outcome.status for outcome in outcomes)
     by_region_counts: dict[str, Counter[str]] = {}
@@ -1076,6 +1141,25 @@ def main() -> None:
         json.dumps(payload, indent=JSON_INDENT, ensure_ascii=False) + "\n",
         encoding=OUTPUT_ENCODING,
     )
+
+    if args.report is not None:
+        misses = [
+            {
+                "name": outcome.municipality.name,
+                "region": outcome.municipality.region,
+                "province": outcome.municipality.province,
+                "website": outcome.municipality.website,
+                "status": outcome.status,
+                "detail": outcome.detail,
+            }
+            for outcome in outcomes
+            if outcome.entry is None and outcome.status != "pinned_skipped"
+        ]
+        args.report.write_text(
+            json.dumps(misses, indent=JSON_INDENT, ensure_ascii=False) + "\n",
+            encoding=OUTPUT_ENCODING,
+        )
+        print(f"Wrote {len(misses)} unresolved entities to {args.report}")
 
     print(f"\nDiscovery summary ({len(all_feeds)} total feeds written to {args.output}):")
     for status, count in sorted(counts.items()):

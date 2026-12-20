@@ -120,13 +120,14 @@ KEY_OBJECT_ID = "id"
 KEY_MAIN_NODE_ID = "mainNodeId"
 KEY_ABSTRACT = "abstract"
 
-SELECTOR_CARD = ".card"
-SELECTOR_CARD_TITLE = ".card-title"
+# Bootstrap Italia 1.x uses .card*, 2.x uses <article class="it-card"> with .it-card-*.
+SELECTOR_CARD = ".card, .it-card"
+SELECTOR_CARD_TITLE = ".card-title, .it-card-title"
 SELECTOR_DESIGN_COMUNI_TITLE = (
     "h3.title-small-semi-bold-big, h4.title-small-semi-bold-big, "
     ".cmp-list-card-img__body-title, .card__title, h3.text-break"
 )
-SELECTOR_CARD_TEXT = ".card-text"
+SELECTOR_CARD_TEXT = ".card-text, .it-card-text"
 SELECTOR_CARD_DESCRIPTION = ".card-description, .cmp-list-card-img__body-description"
 SELECTOR_CARD_DATE = ".data"
 SELECTOR_CARD_CALENDAR = ".card-calendar"
@@ -324,7 +325,9 @@ def parse_pub_date(raw_date: str | None) -> datetime | None:
     if parsed.tzinfo is not None:
         return parsed.astimezone(timezone.utc)
 
-    return parsed
+    # Date-only values (e.g. datetime="2018-01-31") are naive: treat them as UTC
+    # so they can be sorted alongside timezone-aware dates.
+    return parsed.replace(tzinfo=timezone.utc)
 
 
 def strip_api_prefix(item_url: str, prefixes: tuple[ApiPrefix, ...]) -> str:
@@ -713,6 +716,50 @@ def build_card_item(
 HALLEY_NEWS_LINK_SELECTOR = 'a[href*="mostra_news.php"]'
 
 
+WEMAPP_CARD_SELECTOR = "[id^=MainContent_CardView_tccv]"
+WEMAPP_TITLE_SELECTOR = ".text-truncatetitle a[href]"
+WEMAPP_DESCRIPTION_SELECTOR = ".text-truncatedesc"
+WEMAPP_PUBLISHED_PATTERN = re.compile(r"Pubblicat[ao] il\s*-?\s*(\d{1,2}/\d{1,2}/\d{4})", re.I)
+
+
+def parse_wemapp_cards(soup, page_url: str, max_items: int) -> list[rfeed.Item]:
+    """Parse Wemapp PA (DevExpress CardView) /pageicardext/ news listings into RSS items."""
+    items: list[rfeed.Item] = []
+    seen_links: set[str] = set()
+
+    for card in soup.select(WEMAPP_CARD_SELECTOR):
+        anchor = card.select_one(WEMAPP_TITLE_SELECTOR)
+        if anchor is None:
+            continue
+
+        title_text = sanitize_xml_text(anchor.get_text(" ", strip=True))
+        full_link = urljoin(page_url, anchor.get(ATTR_HREF))
+        if not title_text or full_link in seen_links:
+            continue
+
+        description_node = card.select_one(WEMAPP_DESCRIPTION_SELECTOR)
+        description = (
+            sanitize_xml_text(description_node.get_text(" ", strip=True))
+            if description_node is not None
+            else EMPTY_STRING
+        )
+        date_match = WEMAPP_PUBLISHED_PATTERN.search(card.get_text(" ", strip=True))
+        pub_date = parse_italian_date(date_match.group(1)) if date_match else None
+
+        seen_links.add(full_link)
+        items.append(
+            rfeed.Item(
+                title=title_text,
+                link=full_link,
+                description=description,
+                guid=rfeed.Guid(full_link),
+                pubDate=pub_date,
+            )
+        )
+
+    return sort_items_newest_first(items)[:max_items]
+
+
 def parse_halley_news_html(soup, page_url: str, max_items: int) -> list[rfeed.Item]:
     """Parse Halley Informatica elenco_news.php pages into RSS items."""
     items: list[rfeed.Item] = []
@@ -789,7 +836,8 @@ def parse_bootstrap_html(html_text: str, page_url: str, max_items: int) -> list[
             seen_links.add(item.link)
             items.append(item)
 
-        return sort_items_newest_first(items)[:max_items]
+        if items:
+            return sort_items_newest_first(items)[:max_items]
 
     # Fall back to pairing flat .card-title / .card-text lists if no .card wrappers exist.
     titles = soup.select(SELECTOR_CARD_TITLE)
@@ -807,6 +855,10 @@ def parse_bootstrap_html(html_text: str, page_url: str, max_items: int) -> list[
 
     if items:
         return items
+
+    wemapp_items = parse_wemapp_cards(soup, page_url, max_items)
+    if wemapp_items:
+        return wemapp_items
 
     return parse_halley_news_html(soup, page_url, max_items)
 
