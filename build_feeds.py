@@ -20,6 +20,7 @@ import zlib
 
 import requests
 
+from cms_detect import UNIDENTIFIED as UNIDENTIFIED_CMS, detect_cms
 from plone_rss import (
     ApiPrefix,
     DEFAULT_API_PREFIX_ORDER,
@@ -100,6 +101,7 @@ KEY_FEED_URL = "feed_url"
 KEY_TENANT = "tenant"
 KEY_WP_ENDPOINT = "wp_endpoint"
 KEY_GEO_RESTRICTED = "geo_restricted"
+KEY_CMS = "cms"
 KEY_ITEMS_JSON = "items"
 
 SLUG_PATTERN = re.compile(r"^[a-zA-Z0-9_-]+$")
@@ -114,6 +116,7 @@ OPML_DIR = "opml"
 VIEWER_DATA_DIR = "viewer-data"
 CATALOG_FILENAME = "catalog.json"
 DASHBOARD_JSON_FILENAME = "dashboard.json"
+TOP_CMS_REGIONS = 3
 LATEST_FILENAME = "latest.json"
 LATEST_REGION_PREFIX = "latest-"
 LATEST_GROUP_PREFIX = "latest-group-"
@@ -393,6 +396,9 @@ def parse_feed_entry(raw_entry: object, seen_slugs: set[str]) -> FeedConfig:
     raw_geo_restricted = raw_entry.get(KEY_GEO_RESTRICTED, False)
     if not isinstance(raw_geo_restricted, bool):
         raise ValueError(f"Feed '{slug}': {KEY_GEO_RESTRICTED} must be true or false")
+    cms = str(raw_entry.get(KEY_CMS) or EMPTY_STRING).strip() or detect_cms(
+        feed_url or url, mode.value
+    )
 
     return FeedConfig(
         default_url=url,
@@ -410,6 +416,7 @@ def parse_feed_entry(raw_entry: object, seen_slugs: set[str]) -> FeedConfig:
         tenant=tenant,
         wp_endpoint=wp_endpoint,
         geo_restricted=raw_geo_restricted,
+        cms=cms,
     )
 
 
@@ -1208,6 +1215,7 @@ def write_dashboard_bundle(
     institutional_groups = {GROUP_REGIONE, GROUP_PROVINCE, GROUP_UNIVERSITA}
 
     mode_counts: dict[str, int] = defaultdict(int)
+    cms_stats: dict[str, dict[str, object]] = {}
     freshness_counts: dict[str, int] = defaultdict(int)
     frequency_counts: dict[str, int] = defaultdict(int)
 
@@ -1263,6 +1271,30 @@ def write_dashboard_bundle(
 
         mode_counts[feed.mode.value] += 1
         last_updated, freq, avg_days = compute_feed_timing(outcome.items, max_latest_date)
+        cms_name = feed.cms or UNIDENTIFIED_CMS
+        cstat = cms_stats.setdefault(
+            cms_name,
+            {
+                "cms": cms_name,
+                "feed_count": 0,
+                "native_count": 0,
+                "generated_count": 0,
+                "ok_count": 0,
+                "no_preview_count": 0,
+                "failed_count": 0,
+                "_modes": defaultdict(int),
+                "_regions": defaultdict(int),
+                "_latest_dt": None,
+            },
+        )
+        cstat["feed_count"] += 1
+        cstat["native_count" if kind == FeedKind.NATIVE else "generated_count"] += 1
+        cstat[f"{status.value}_count"] += 1
+        cstat["_modes"][feed.mode.value] += 1
+        cstat["_regions"][region_name] += 1
+        prev_cms_dt = cstat["_latest_dt"]
+        if last_updated is not None and (prev_cms_dt is None or last_updated > prev_cms_dt):
+            cstat["_latest_dt"] = last_updated
         freshness_counts[classify_freshness_bucket(last_updated, now_utc)] += 1
         frequency_counts[freq.value] += 1
 
@@ -1298,6 +1330,7 @@ def write_dashboard_bundle(
                 "province_slug": to_region_slug(province_code),
                 "province_label": province_label,
                 KEY_MODE: feed.mode.value,
+                KEY_CMS: cms_name,
                 "kind": kind.value,
                 "status": status.value,
                 "item_count": len(outcome.items),
@@ -1322,6 +1355,21 @@ def write_dashboard_bundle(
         province_rows.append(pstat)
 
     province_rows.sort(key=lambda row: (str(row[KEY_REGION]).lower(), str(row[KEY_PROVINCE])))
+
+    cms_rows: list[dict[str, object]] = []
+    for cstat in cms_stats.values():
+        modes = cstat.pop("_modes")
+        regions = cstat.pop("_regions")
+        latest_dt = cstat.pop("_latest_dt")
+        cstat["share_pct"] = round((int(cstat["feed_count"]) * PERCENT_SCALE) / len(all_outcomes), 1)
+        cstat["modes"] = dict(sorted(modes.items(), key=lambda kv: -kv[1]))
+        cstat["region_count"] = len(regions)
+        cstat["top_regions"] = [
+            name for name, _ in sorted(regions.items(), key=lambda kv: (-kv[1], kv[0]))[:TOP_CMS_REGIONS]
+        ]
+        cstat["latest_post_at"] = latest_dt.isoformat() if latest_dt is not None else None
+        cms_rows.append(cstat)
+    cms_rows.sort(key=lambda row: (-int(row["feed_count"]), str(row["cms"])))
     feed_rows.sort(key=lambda row: (str(row[KEY_REGION]).lower(), str(row[KEY_TITLE]).lower()))
 
     official_total = sum(int(row["official_comuni"]) for row in province_rows)
@@ -1337,11 +1385,15 @@ def write_dashboard_bundle(
             "no_preview_total": no_preview_total,
             "failed_total": failed_total,
             "mode_counts": dict(sorted(mode_counts.items())),
+            "cms_identified_total": sum(
+                int(row["feed_count"]) for row in cms_rows if row["cms"] != UNIDENTIFIED_CMS
+            ),
             "freshness_counts": dict(freshness_counts),
             "frequency_counts": dict(frequency_counts),
             "cron_schedule": BUILD_CRON_LABEL,
         },
         "provinces": province_rows,
+        "platforms": cms_rows,
         KEY_FEEDS: feed_rows,
     }
     (viewer_data_dir / DASHBOARD_JSON_FILENAME).write_text(

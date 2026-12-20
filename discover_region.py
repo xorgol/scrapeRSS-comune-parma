@@ -21,6 +21,7 @@ import zlib
 from bs4 import BeautifulSoup
 import requests
 
+from cms_detect import UNIDENTIFIED as UNIDENTIFIED_CMS, detect_cms
 from plone_rss import (
     ApiPrefix,
     DEFAULT_MAX_ITEMS,
@@ -188,6 +189,10 @@ GEO_RESTRICTED_NETWORKS = tuple(
     )
 )
 KEY_GEO_RESTRICTED = "geo_restricted"
+KEY_CMS = "cms"
+KEY_URL = "url"
+KEY_FEED_URL = "feed_url"
+KEY_MODE = "mode"
 PLONE_PREFIX_ORDER = (ApiPrefix.PLUS_API, ApiPrefix.API)
 
 SLUG_CLEAN_PATTERN = re.compile(r"[^a-z0-9]+")
@@ -822,43 +827,59 @@ CURATED_SLUGS = frozenset({"comune", "comune-eventi", "regione", "reggio", "soli
 CURATED_GROUPS = frozenset({GROUP_REGIONE, GROUP_PROVINCE, GROUP_UNIVERSITA})
 
 
-def resolve_geo_restricted(host: str) -> bool | None:
-    """Return whether a host resolves into GEO_RESTRICTED_NETWORKS (None if DNS fails)."""
+def resolve_host_address(host: str) -> str | None:
+    """Return a host's IPv4 address, or None if DNS fails."""
     try:
-        address = ipaddress.ip_address(socket.gethostbyname(host))
-    except (OSError, ValueError):
+        return socket.gethostbyname(host)
+    except OSError:
         return None
 
-    return any(address in network for network in GEO_RESTRICTED_NETWORKS)
+
+def is_geo_restricted_address(address: str) -> bool:
+    """Return whether an address is inside GEO_RESTRICTED_NETWORKS."""
+    try:
+        parsed = ipaddress.ip_address(address)
+    except ValueError:
+        return False
+    return any(parsed in network for network in GEO_RESTRICTED_NETWORKS)
 
 
-def tag_geo_restricted(entries: list[dict[str, object]], workers: int) -> int:
-    """Set or clear "geo_restricted" on each entry from its hosts; return the flagged count.
+def tag_hosting(entries: list[dict[str, object]], workers: int) -> int:
+    """Set "geo_restricted" and "cms" on each entry from its hosts; return the geo-flagged count.
 
-    Entries whose hosts all fail DNS keep their current flag.
+    Entries whose hosts all fail DNS keep their current geo flag, and keep their
+    current "cms" unless URL rules alone identify the platform.
     """
-    def hosts_of(entry: dict[str, object]) -> set[str]:
-        urls = (entry.get("url"), entry.get("feed_url"))
-        return {urlparse(str(url)).hostname or EMPTY_STRING for url in urls if url} - {EMPTY_STRING}
+    def hosts_of(entry: dict[str, object]) -> list[str]:
+        urls = (entry.get(KEY_URL), entry.get(KEY_FEED_URL))
+        hosts = [urlparse(str(url)).hostname or EMPTY_STRING for url in urls if url]
+        return [host for host in dict.fromkeys(hosts) if host]
 
     all_hosts = sorted({host for entry in entries for host in hosts_of(entry)})
     with ThreadPoolExecutor(max_workers=workers) as executor:
-        verdicts = dict(zip(all_hosts, executor.map(resolve_geo_restricted, all_hosts)))
+        addresses = dict(zip(all_hosts, executor.map(resolve_host_address, all_hosts)))
 
     for entry in entries:
-        results = [verdicts[host] for host in hosts_of(entry)]
-        if any(result is True for result in results):
+        entry_hosts = hosts_of(entry)
+        resolved = [addresses[host] for host in entry_hosts if addresses[host]]
+        if any(is_geo_restricted_address(address) for address in resolved):
             entry[KEY_GEO_RESTRICTED] = True
-        elif any(result is False for result in results):
+        elif resolved:
             entry.pop(KEY_GEO_RESTRICTED, None)
+
+        site_address = addresses.get(entry_hosts[0]) if entry_hosts else None
+        cms_url = str(entry.get(KEY_FEED_URL) or entry.get(KEY_URL) or EMPTY_STRING)
+        cms = detect_cms(cms_url, str(entry.get(KEY_MODE) or EMPTY_STRING), site_address)
+        if cms != UNIDENTIFIED_CMS or site_address or KEY_CMS not in entry:
+            entry[KEY_CMS] = cms
 
     return sum(1 for entry in entries if entry.get(KEY_GEO_RESTRICTED) is True)
 
 
-def retag_geo_config(config_path: Path, workers: int) -> None:
-    """Re-flag geo-restricted feeds in an existing feeds.json without probing portals."""
+def retag_hosting_config(config_path: Path, workers: int) -> None:
+    """Re-derive "geo_restricted" and "cms" in an existing feeds.json without probing portals."""
     data = json.loads(config_path.read_text(encoding=OUTPUT_ENCODING))
-    flagged = tag_geo_restricted(data["feeds"], workers)
+    flagged = tag_hosting(data["feeds"], workers)
     config_path.write_text(
         json.dumps(data, indent=JSON_INDENT, ensure_ascii=False) + "\n",
         encoding=OUTPUT_ENCODING,
@@ -1012,7 +1033,7 @@ def parse_args() -> argparse.Namespace:
         type=Path,
         default=None,
         metavar="FEEDS_JSON",
-        help="Only re-flag geo_restricted feeds in this feeds.json (no discovery).",
+        help="Only re-derive geo_restricted and cms in this feeds.json from DNS (no discovery).",
     )
     parser.add_argument(
         "--region",
@@ -1070,7 +1091,7 @@ def main() -> None:
     """Fetch IndicePA entities, probe portals in parallel, and write feeds.json."""
     args = parse_args()
     if args.retag_geo is not None:
-        retag_geo_config(args.retag_geo, args.workers)
+        retag_hosting_config(args.retag_geo, args.workers)
         return
 
     target_regions = parse_region_list(args.region)
@@ -1118,7 +1139,7 @@ def main() -> None:
     unique_discovered = assign_unique_slugs(discovered, reserved_slugs)
 
     all_feeds = [*preserved_entries, *unique_discovered]
-    geo_flagged = tag_geo_restricted(all_feeds, args.workers)
+    geo_flagged = tag_hosting(all_feeds, args.workers)
     print(f"{geo_flagged} feeds flagged {KEY_GEO_RESTRICTED} (fetched via EU_PROXY_URL in CI)")
     present_regions = {str(entry.get("region") or DEFAULT_REGION) for entry in all_feeds}
     if len(present_regions) > 1:

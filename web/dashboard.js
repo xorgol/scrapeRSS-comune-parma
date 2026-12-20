@@ -11,6 +11,7 @@
 
   const TabMode = Object.freeze({
     PROVINCES: "provinces",
+    PLATFORMS: "platforms",
     FEEDS: "feeds",
   });
   const SortDirection = Object.freeze({
@@ -36,6 +37,16 @@
     failed: "Failed",
   });
 
+  const UNIDENTIFIED_CMS = "Unidentified";
+  const MODE_LABELS = Object.freeze({
+    native_rss: "native RSS",
+    bootstrap_html: "HTML",
+    opencity_api: "OpenCity API",
+    myportal_api: "MyPortal API",
+    wp_api: "WP API",
+    plone_api: "Plone API",
+  });
+
   const summaryEl = document.getElementById("dash-summary");
   const rootEl = document.getElementById("dashboard-root");
 
@@ -46,9 +57,12 @@
   let selectedKind = "";
   let selectedStatus = "";
   let selectedFreq = "";
+  let selectedCms = "";
   let searchQuery = "";
   let provSortKey = "coverage_pct";
   let provSortDir = SortDirection.DESC;
+  let cmsSortKey = "feed_count";
+  let cmsSortDir = SortDirection.DESC;
   let feedSortKey = "last_updated";
   let feedSortDir = SortDirection.DESC;
   let visibleFeedLimit = PAGE_SIZE;
@@ -150,6 +164,20 @@
       )
     );
 
+    const platforms = dashData.platforms || [];
+    const namedPlatforms = platforms.filter((p) => p.cms !== UNIDENTIFIED_CMS);
+    const topPlatforms = namedPlatforms.slice(0, 3).map((p) => `${p.cms} ${p.feed_count.toLocaleString()}`);
+    grid.appendChild(
+      buildKpiCard(
+        "Platforms (CMS)",
+        `${namedPlatforms.length} identified`,
+        [
+          `${(summary.cms_identified_total || 0).toLocaleString()} of ${summary.configured_total.toLocaleString()} feeds attributed`,
+          `Top: ${topPlatforms.join(" · ")}`,
+        ]
+      )
+    );
+
     const fresh = summary.freshness_counts || {};
     grid.appendChild(
       buildKpiCard(
@@ -202,7 +230,20 @@
       renderDashboard();
     });
 
+    const platforms = dashData.platforms || [];
+    const cmsBtn = createEl(
+      "button",
+      `btn${activeTab === TabMode.PLATFORMS ? " btn-primary" : ""}`,
+      `By Platform (${platforms.length})`
+    );
+    cmsBtn.type = "button";
+    cmsBtn.addEventListener("click", () => {
+      activeTab = TabMode.PLATFORMS;
+      renderDashboard();
+    });
+
     bar.appendChild(provBtn);
+    bar.appendChild(cmsBtn);
     bar.appendChild(feedBtn);
     return bar;
   }
@@ -222,6 +263,19 @@
 
   function renderFilters() {
     const bar = createEl("div", "dash-filters");
+
+    if (activeTab === TabMode.PLATFORMS) {
+      const cmsSearch = createEl("input", "search-input dash-filter-search");
+      cmsSearch.type = "search";
+      cmsSearch.placeholder = "Search platform or region...";
+      cmsSearch.value = searchQuery;
+      cmsSearch.addEventListener("input", () => {
+        searchQuery = cmsSearch.value;
+        renderTableOnly();
+      });
+      bar.appendChild(cmsSearch);
+      return bar;
+    }
 
     const regions = Array.from(new Set(dashData.provinces.map((p) => p.region))).sort();
     const regionSelect = createEl("select", "region-select dash-filter-select");
@@ -305,6 +359,21 @@
         renderDashboard();
       });
       bar.appendChild(freqSelect);
+
+      const cmsSelect = createEl("select", "region-select dash-filter-select");
+      cmsSelect.setAttribute("aria-label", "Filter by platform");
+      populateSelectOptions(
+        cmsSelect,
+        (dashData.platforms || []).map((p) => ({ value: p.cms, label: `${p.cms} (${p.feed_count})` })),
+        "All platforms",
+        selectedCms
+      );
+      cmsSelect.addEventListener("change", () => {
+        selectedCms = cmsSelect.value;
+        visibleFeedLimit = PAGE_SIZE;
+        renderDashboard();
+      });
+      bar.appendChild(cmsSelect);
     }
 
     const searchInput = createEl("input", "search-input dash-filter-search");
@@ -312,7 +381,7 @@
     searchInput.placeholder =
       activeTab === TabMode.PROVINCES
         ? "Search province or region..."
-        : "Search feed, municipality, or mode...";
+        : "Search feed, municipality, mode, or platform...";
     searchInput.value = searchQuery;
     searchInput.addEventListener("input", () => {
       searchQuery = searchInput.value;
@@ -450,6 +519,118 @@
     return wrap;
   }
 
+  function renderPlatformsTable() {
+    const q = searchQuery.trim().toLowerCase();
+    const filtered = (dashData.platforms || []).filter((p) => {
+      if (!q) {
+        return true;
+      }
+      return `${p.cms} ${p.top_regions.join(" ")}`.toLowerCase().includes(q);
+    });
+    const sorted = sortRows(filtered, cmsSortKey, cmsSortDir);
+
+    const container = createEl("div");
+    container.appendChild(
+      createEl(
+        "p",
+        "dash-count-note",
+        "Platform is inferred from the feed URL pattern and the hosting network, so treat it as a best guess. " +
+          "\"Unidentified\" means no rule matched."
+      )
+    );
+
+    const wrap = createEl("div", "dash-table-wrap");
+    const table = createEl("table", "dash-table");
+    const thead = createEl("thead");
+    const headRow = createEl("tr");
+
+    const toggleCmsSort = (key) => {
+      if (cmsSortKey === key) {
+        cmsSortDir = cmsSortDir === SortDirection.ASC ? SortDirection.DESC : SortDirection.ASC;
+      } else {
+        cmsSortKey = key;
+        cmsSortDir = typeof sorted[0]?.[key] === "number" ? SortDirection.DESC : SortDirection.ASC;
+      }
+      renderTableOnly();
+    };
+
+    headRow.appendChild(createSortableHeader("Platform", "cms", cmsSortKey, cmsSortDir, toggleCmsSort));
+    headRow.appendChild(createSortableHeader("Feeds", "feed_count", cmsSortKey, cmsSortDir, toggleCmsSort));
+    headRow.appendChild(createSortableHeader("Share", "share_pct", cmsSortKey, cmsSortDir, toggleCmsSort));
+    headRow.appendChild(createSortableHeader("Native", "native_count", cmsSortKey, cmsSortDir, toggleCmsSort));
+    headRow.appendChild(createSortableHeader("Generated", "generated_count", cmsSortKey, cmsSortDir, toggleCmsSort));
+    headRow.appendChild(createSortableHeader("OK", "ok_count", cmsSortKey, cmsSortDir, toggleCmsSort));
+    headRow.appendChild(createSortableHeader("No prev / Fail", "failed_count", cmsSortKey, cmsSortDir, toggleCmsSort));
+    headRow.appendChild(createEl("th", "dash-plain-th", "How fetched"));
+    headRow.appendChild(createSortableHeader("Main regions", "region_count", cmsSortKey, cmsSortDir, toggleCmsSort));
+    headRow.appendChild(createSortableHeader("Latest Post", "latest_post_at", cmsSortKey, cmsSortDir, toggleCmsSort));
+    thead.appendChild(headRow);
+    table.appendChild(thead);
+
+    const tbody = createEl("tbody");
+    for (const row of sorted) {
+      const tr = createEl("tr");
+
+      const nameTd = createEl("td");
+      const nameBtn = createEl("button", "dash-link-btn", row.cms);
+      nameBtn.type = "button";
+      nameBtn.title = "Show this platform's feeds";
+      nameBtn.addEventListener("click", () => {
+        selectedCms = row.cms;
+        selectedRegion = "";
+        selectedProvince = "";
+        searchQuery = "";
+        activeTab = TabMode.FEEDS;
+        visibleFeedLimit = PAGE_SIZE;
+        renderDashboard();
+      });
+      nameTd.appendChild(nameBtn);
+      tr.appendChild(nameTd);
+
+      tr.appendChild(createEl("td", "num", row.feed_count.toLocaleString()));
+
+      const shareTd = createEl("td", "pct-cell");
+      const barWrap = createEl("div", "pct-bar-wrap");
+      const bar = createEl("div", "pct-bar pct-share");
+      const maxShare = Math.max(...(dashData.platforms || []).map((p) => p.share_pct), 1);
+      bar.style.width = `${(row.share_pct * 100) / maxShare}%`;
+      barWrap.appendChild(bar);
+      shareTd.appendChild(barWrap);
+      shareTd.appendChild(createEl("span", "pct-text", `${row.share_pct.toFixed(1)}%`));
+      tr.appendChild(shareTd);
+
+      tr.appendChild(createEl("td", "num", row.native_count.toLocaleString()));
+      tr.appendChild(createEl("td", "num", row.generated_count.toLocaleString()));
+      tr.appendChild(createEl("td", "num", row.ok_count.toLocaleString()));
+      tr.appendChild(createEl("td", "num", `${row.no_preview_count} / ${row.failed_count}`));
+      tr.appendChild(
+        createEl(
+          "td",
+          "",
+          Object.entries(row.modes)
+            .map(([mode, count]) => `${MODE_LABELS[mode] || mode} ${count}`)
+            .join(" · ")
+        )
+      );
+      const regionsLabel = row.top_regions.join(", ");
+      const extraRegions = row.region_count - row.top_regions.length;
+      tr.appendChild(createEl("td", "", extraRegions > 0 ? `${regionsLabel} +${extraRegions}` : regionsLabel));
+      tr.appendChild(
+        createEl(
+          "td",
+          "nowrap",
+          row.latest_post_at ? `${formatDateShort(row.latest_post_at)} (${formatRelativeAge(row.latest_post_at)})` : "—"
+        )
+      );
+      tbody.appendChild(tr);
+    }
+
+    table.appendChild(tbody);
+    wrap.appendChild(table);
+    container.appendChild(wrap);
+    return container;
+  }
+
   function renderFeedsTable() {
     const q = searchQuery.trim().toLowerCase();
     const filtered = dashData.feeds.filter((f) => {
@@ -468,10 +649,13 @@
       if (selectedFreq && f.frequency !== selectedFreq) {
         return false;
       }
+      if (selectedCms && f.cms !== selectedCms) {
+        return false;
+      }
       if (!q) {
         return true;
       }
-      return `${f.title} ${f.slug} ${f.region} ${f.province_label} ${f.mode}`.toLowerCase().includes(q);
+      return `${f.title} ${f.slug} ${f.region} ${f.province_label} ${f.mode} ${f.cms || ""}`.toLowerCase().includes(q);
     });
 
     const sorted = sortRows(filtered, feedSortKey, feedSortDir);
@@ -503,6 +687,7 @@
     headRow.appendChild(createSortableHeader("Feed", "title", feedSortKey, feedSortDir, toggleFeedSort));
     headRow.appendChild(createSortableHeader("Region / Province", "province_label", feedSortKey, feedSortDir, toggleFeedSort));
     headRow.appendChild(createSortableHeader("Kind / Mode", "mode", feedSortKey, feedSortDir, toggleFeedSort));
+    headRow.appendChild(createSortableHeader("Platform", "cms", feedSortKey, feedSortDir, toggleFeedSort));
     headRow.appendChild(createSortableHeader("Status", "status", feedSortKey, feedSortDir, toggleFeedSort));
     headRow.appendChild(createSortableHeader("Items", "item_count", feedSortKey, feedSortDir, toggleFeedSort));
     headRow.appendChild(createSortableHeader("Last Updated", "last_updated", feedSortKey, feedSortDir, toggleFeedSort));
@@ -531,6 +716,18 @@
       modeTd.appendChild(kindBadge);
       modeTd.appendChild(createEl("span", "dash-mode-text", ` ${f.mode}`));
       tr.appendChild(modeTd);
+
+      const cmsTd = createEl("td");
+      const cmsBtn = createEl("button", "dash-link-btn", f.cms || UNIDENTIFIED_CMS);
+      cmsBtn.type = "button";
+      cmsBtn.title = "Show only feeds on this platform";
+      cmsBtn.addEventListener("click", () => {
+        selectedCms = f.cms || UNIDENTIFIED_CMS;
+        visibleFeedLimit = PAGE_SIZE;
+        renderDashboard();
+      });
+      cmsTd.appendChild(cmsBtn);
+      tr.appendChild(cmsTd);
 
       const statusTd = createEl("td");
       statusTd.appendChild(
@@ -581,9 +778,13 @@
       return;
     }
     slot.textContent = "";
-    slot.appendChild(
-      activeTab === TabMode.PROVINCES ? renderProvincesTable() : renderFeedsTable()
-    );
+    if (activeTab === TabMode.PROVINCES) {
+      slot.appendChild(renderProvincesTable());
+    } else if (activeTab === TabMode.PLATFORMS) {
+      slot.appendChild(renderPlatformsTable());
+    } else {
+      slot.appendChild(renderFeedsTable());
+    }
   }
 
   function renderDashboard() {

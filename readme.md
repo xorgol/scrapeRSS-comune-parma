@@ -5,7 +5,7 @@ Config-driven RSS 2.0 feed aggregator and generator for Italian regional, provin
 ## Coverage & live feeds
 
 - Interactive multi-region & per-province news viewer (filter by region, province, entity, or keyword; browse national, regional, and per-province latest timelines; copy RSS URLs; or deep-link via `?region=<slug>`, `?region=<slug>&province=<prov>`, or `?feed=<slug>`): https://xorgol.github.io/scrapeRSS-comune-parma/
-- Coverage & feed health dashboard (official IndicePA vs covered comuni per province, native vs generated split, build status, last-updated timestamps, and posting frequency): https://xorgol.github.io/scrapeRSS-comune-parma/dashboard.html
+- Coverage & feed health dashboard (official IndicePA vs covered comuni per province, native vs generated split, platform/CMS breakdown, build status, last-updated timestamps, and posting frequency): https://xorgol.github.io/scrapeRSS-comune-parma/dashboard.html
 - One-click nationwide OPML subscription bundle (all **7,018** configured feeds): https://xorgol.github.io/scrapeRSS-comune-parma/feeds.opml
 
 **7,018** feeds are currently configured across **all 20 Italian regions** (covering **Regioni**, **Province & Città Metropolitane**, **Università & DSU**, and **Comuni** from IndicePA):
@@ -128,10 +128,27 @@ Required per feed: `slug` (filename stem, `a-zA-Z0-9_-`), `title`, and `url`. Op
 | `wp_endpoint` | `null` | WordPress REST endpoint name for `wp_api` (e.g. `"posts"`, `"avvisi"`, `"news"`). |
 | `max_items` | `30` | Maximum number of items per generated feed. |
 | `language` | `"it"` | RSS `<language>` tag. |
+| `geo_restricted` | `false` | Fetch through `EU_PROXY_URL` (set by discovery, see below). |
+| `cms` | inferred | Platform / vendor shown on the dashboard (e.g. `"Halley"`, `"Municipium (Maggioli)"`). Set by discovery; when omitted the build infers it from the URL alone. |
 
 ---
 
 ## How it works & compatibility notes
+
+### Platform (CMS) detection
+
+The dashboard's **By Platform** tab groups feeds by the CMS or vendor behind each portal. [`cms_detect.py`](cms_detect.py) infers it without fetching anything, in this order:
+
+1. The extraction mode, when it pins the platform (`opencity_api`, `myportal_api`, `wp_api`, `plone_api`).
+2. Distinctive URL patterns, e.g. `/EG0/EGSCHTST0.HBL` (Halley), `/it/news/feed` (Municipium), `/it-it/feed-rss/` (ComWeb), `/RSSNews` (Siscom), `/pageicardext/` (Wemapp).
+3. Hosting networks dedicated to one vendor, e.g. Halley's own ranges or Genesys Informatica's.
+4. Weak URL hints, e.g. `/feed/` for WordPress and `/rss.xml` for Drupal.
+
+The rules come from fingerprinting sample homepages (meta generator, footer credits, RIPE registrant), so treat the result as a best guess; anything no rule matches is `Unidentified` (about 3% of feeds). Discovery stores the result in each entry's `cms` field. To refresh it, together with `geo_restricted`, from DNS only:
+
+```bash
+python3 discover_region.py --retag-geo feeds.json
+```
 
 - **Official RSS first (`native_rss`)**: Portals that already publish an official RSS/Atom feed (including Regione thematic channels, UniBo, ER.GO, TYPO3 `/?type=100`, ASP.NET `/files/rss/notizie.xml`, `/feed-rss` indexes, Municipium, and WordPress portals) are linked directly in `index.html` and `feeds.opml` without redundant scraping, while also generating `viewer-data/*.json` previews for the web viewer.
 - **Lepida MyPortal REST API (`myportal_api`)**: Many Emilia-Romagna municipalities (plus Bologna Città Metropolitana and Provincia di Parma) run Lepida MyPortal; news items are fetched from the public MyPortal content search JSON API by `tenant`.
@@ -302,7 +319,7 @@ The list is generated from the `"geo_restricted": true` entries in [`feeds.json`
 
 ### How the build handles them
 
-- Affected feeds carry `"geo_restricted": true` in `feeds.json`. Discovery sets the flag automatically when a portal's host resolves into `GEO_RESTRICTED_NETWORKS`. To re-flag an existing config without probing anything:
+- Affected feeds carry `"geo_restricted": true` in `feeds.json`. Discovery sets the flag automatically when a portal's host resolves into `GEO_RESTRICTED_NETWORKS`. To re-flag an existing config (this also refreshes each entry's `cms`) without probing anything:
   ```bash
   python3 discover_region.py --retag-geo feeds.json
   ```

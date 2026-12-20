@@ -562,6 +562,10 @@ a:hover {
   background: #dc2626;
 }
 
+.pct-share {
+  background: var(--accent);
+}
+
 .pct-text {
   min-width: 44px;
   text-align: right;

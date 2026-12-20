@@ -225,6 +225,7 @@ class FeedConfig:
     tenant: str | None = None
     wp_endpoint: str | None = None
     geo_restricted: bool = False
+    cms: str | None = None
 
 
 @dataclass(frozen=True)
