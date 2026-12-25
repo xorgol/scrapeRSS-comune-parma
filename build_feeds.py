@@ -40,6 +40,7 @@ from plone_rss import (
     parse_xml_feed_items,
     register_geo_restricted_urls,
     request_with_retries,
+    unavailable_servers,
 )
 
 
@@ -471,7 +472,9 @@ def download_fallback_feed(
     }
 
     try:
-        response = request_with_retries(fallback_url, headers=headers)
+        response = request_with_retries(
+            fallback_url, headers=headers, skip_unavailable=False
+        )
     except Exception:
         return None
 
@@ -1451,6 +1454,9 @@ def build_site(
                 fetch_order,
             )
         )
+
+    for endpoint in unavailable_servers():
+        print(f"::warning::Server {endpoint} stopped answering; its remaining feeds were skipped")
 
     included_outcomes: list[FeedBuildOutcome] = []
     failed_feeds: list[FeedBuildOutcome] = []

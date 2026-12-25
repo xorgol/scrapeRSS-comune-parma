@@ -185,6 +185,7 @@ python3 discover_region.py --retag-geo feeds.json
 - **WordPress REST API (`wp_api`)**: WordPress sites (such as Provincia di Modena and Provincia di Reggio Emilia) expose JSON posts/custom post types under `/wp-json/wp/v2/<endpoint>`.
 - **Bootstrap Italia HTML fallback (`bootstrap_html`)**: Server-rendered `.card` and Bootstrap Italia 2 `<article class="it-card">` pages, Wemapp PA `/pageicardext/` card views (standard `.card-title` / `<a><h3 class="card-title">` wrappers, `<a class="card-title">`, Design Comuni Italia WordPress `h3/h4.title-small-semi-bold-big`, Kibernetes `.cmp-list-card-img__body-title`, and `.card-calendar` / Italian month dates) are parsed via BeautifulSoup with `?tipo=` taxonomy filters excluded and dated cards sorted newest-first (no Selenium or Chrome needed).
 - **Resilient parallel builds**: `.github/workflows/publish-feeds.yml` runs every 3 hours (`15 */3 * * *`) using `--workers 40` and `--fallback-base-url`, preserving previously published feeds on transient upstream errors and tolerating single-site outages.
+- **Unresponsive servers**: a few vendor servers host hundreds of portals each. After 10 connection failures in a row on one server (address and port), the build stops trying it for that run, reuses the previously published copies, and logs a warning. HTTP errors do not count, and certificate errors are ignored.
 
 ---
 

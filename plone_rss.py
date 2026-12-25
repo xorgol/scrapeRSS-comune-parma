@@ -5,11 +5,14 @@ from dataclasses import dataclass
 from datetime import datetime, timedelta, timezone
 from email.utils import parsedate_to_datetime
 from enum import Enum
+from functools import lru_cache
 import html
 import os
 from pathlib import Path
 import re
+import socket
 import sys
+import threading
 import time
 from urllib.parse import parse_qs, quote, urljoin, urlparse, urlunparse
 import xml.etree.ElementTree as ET
@@ -62,6 +65,9 @@ REQUEST_TIMEOUT_SECONDS = 30
 CONNECT_TIMEOUT_SECONDS = 6
 MAX_FETCH_ATTEMPTS = 3
 RETRY_BACKOFF_SECONDS = 2
+# Vendor servers host hundreds of portals: after this many failures in a row, stop
+# trying a server for the rest of the run instead of timing out on every portal.
+MAX_SERVER_FAILURES = 10
 DEFAULT_MAX_ITEMS = 30
 SAMPLE_TITLE_COUNT = 3
 HTTP_TOO_MANY_REQUESTS = 429
@@ -414,17 +420,88 @@ def geo_proxies_for_url(url: str) -> dict[str, str] | None:
     return {"http": proxy_url, "https": proxy_url}
 
 
+class ServerUnavailableError(NonRetryableHttpError):
+    """Raised without a request when the URL's server has stopped answering."""
+
+
+_server_failures: dict[str, int] = {}
+_server_failures_lock = threading.Lock()
+
+
+@lru_cache(maxsize=None)
+def resolve_server(host: str) -> str:
+    """Return the host's IP address, or the host itself if it does not resolve."""
+    try:
+        return socket.gethostbyname(host)
+    except OSError:
+        return host
+
+
+def server_address(url: str) -> str:
+    """Return a key shared by every portal on the same server."""
+    return resolve_server((urlparse(url).hostname or EMPTY_STRING).lower())
+
+
+def server_endpoint(url: str) -> str:
+    """Return the server's "address:port". Some servers refuse HTTPS but answer HTTP."""
+    parsed = urlparse(url)
+    return f"{server_address(url)}:{parsed.port or (80 if parsed.scheme == 'http' else 443)}"
+
+
+def check_server_available(url: str) -> None:
+    """Raise ServerUnavailableError if the URL's server was given up on in this run."""
+    endpoint = server_endpoint(url)
+    with _server_failures_lock:
+        failures = _server_failures.get(endpoint, 0)
+    if failures >= MAX_SERVER_FAILURES:
+        raise ServerUnavailableError(f"Server {endpoint} is not answering, skipped: {url}")
+
+
+def record_server_result(url: str, error: requests.RequestException | None = None) -> None:
+    """Count connection failures in a row; any HTTP response resets the count.
+
+    Certificate errors are ignored: they concern one portal, not its server.
+    """
+    if isinstance(error, requests.exceptions.SSLError):
+        return
+    unreachable = isinstance(error, (requests.ConnectionError, requests.Timeout))
+    endpoint = server_endpoint(url)
+    with _server_failures_lock:
+        failures = _server_failures.get(endpoint, 0)
+        if failures >= MAX_SERVER_FAILURES:
+            return
+        _server_failures[endpoint] = failures + 1 if unreachable else 0
+
+
+def unavailable_servers() -> list[str]:
+    """Return the servers given up on in this run."""
+    with _server_failures_lock:
+        return sorted(
+            endpoint
+            for endpoint, failures in _server_failures.items()
+            if failures >= MAX_SERVER_FAILURES
+        )
+
+
 def request_with_retries(
     url: str,
     headers: dict[str, str],
     params: dict[str, str | int | list[str]] | None = None,
     timeout_seconds: int = REQUEST_TIMEOUT_SECONDS,
+    skip_unavailable: bool = True,
 ) -> requests.Response:
-    """Perform a GET request, retrying only transient network, 429, or 5xx errors."""
+    """Perform a GET request, retrying only transient network, 429, or 5xx errors.
+
+    With skip_unavailable, servers that stopped answering are not tried again.
+    """
     last_error: requests.RequestException | None = None
     proxies = geo_proxies_for_url(url)
+    # Behind the proxy, a failure may be the proxy's rather than the server's.
+    track_server = skip_unavailable and proxies is None
 
     for attempt in range(1, MAX_FETCH_ATTEMPTS + 1):
+        if track_server:
+            check_server_available(url)
         try:
             response = requests.get(
                 url,
@@ -433,6 +510,8 @@ def request_with_retries(
                 timeout=(min(CONNECT_TIMEOUT_SECONDS, timeout_seconds), timeout_seconds),
                 proxies=proxies,
             )
+            if track_server:
+                record_server_result(url)
             if response.ok:
                 return response
 
@@ -444,6 +523,8 @@ def request_with_retries(
             response.raise_for_status()
         except requests.RequestException as exc:
             last_error = exc
+            if track_server:
+                record_server_result(url, exc)
             if attempt < MAX_FETCH_ATTEMPTS:
                 time.sleep(RETRY_BACKOFF_SECONDS * attempt)
 

@@ -15,7 +15,6 @@ from __future__ import annotations
 
 from collections.abc import Callable
 import re
-import socket
 import threading
 import time
 from urllib.parse import urljoin, urlparse
@@ -33,10 +32,13 @@ from plone_rss import (
     REQUEST_TIMEOUT_SECONDS,
     RETRY_BACKOFF_SECONDS,
     USER_AGENT,
+    check_server_available,
     geo_proxies_for_url,
     is_retryable_status,
     parse_italian_date,
+    record_server_result,
     sanitize_xml_text,
+    server_address,
     sort_items_newest_first,
 )
 
@@ -74,11 +76,7 @@ _server_slots_lock = threading.Lock()
 
 def server_slot(url: str) -> threading.BoundedSemaphore:
     """Return the semaphore shared by every albo on the same server."""
-    host = urlparse(url).hostname or ""
-    try:
-        address = socket.gethostbyname(host)
-    except OSError:
-        address = host
+    address = server_address(url)
     with _server_slots_lock:
         return _server_slots.setdefault(
             address, threading.BoundedSemaphore(MAX_SESSIONS_PER_SERVER)
@@ -530,10 +528,17 @@ def fetch_albo_items(
     for attempt in range(1, attempts + 1):
         try:
             with server_slot(page_url), requests.Session() as session:
+                # Checked after waiting for a slot: the server may have failed meanwhile.
+                if proxies is None:
+                    check_server_available(page_url)
                 session.headers[HEADER_USER_AGENT] = USER_AGENT
                 session.proxies.update(proxies or {})
-                return read_albo(page_url, max_items, session, eg)
+                items = read_albo(page_url, max_items, session, eg)
+                record_server_result(page_url)
+                return items
         except requests.RequestException as exc:
+            if proxies is None:
+                record_server_result(page_url, exc)
             status = exc.response.status_code if exc.response is not None else None
             if status is not None and not is_retryable_status(status):
                 raise NonRetryableHttpError(f"HTTP {status} from {page_url}") from exc
