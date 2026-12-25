@@ -4,7 +4,7 @@ Two source modes use this module:
 
 * ``halley_albo``: Halley EG portals, read through their session-based commands.
 * ``albo_html``: server-rendered lists on Halley "mc", Maggioli JCityGov, OpenWeb,
-  dgegovpa.it, APKAPPA Hypersic and TINN. The layout is recognised from the page itself.
+  dgegovpa.it, APKAPPA Hypersic, TINN and PA Digitale Urbi. The layout is recognised from the page itself.
 
 Every notice is kept, so a feed matches the official list. The subject of notices
 about private individuals (marriage banns, service of documents, ...) is redacted:
@@ -51,7 +51,7 @@ PERSONAL_TYPE_PATTERN = re.compile(
     re.I,
 )
 PERSONAL_SUBJECT_PATTERN = re.compile(
-    r"pubblicazion\w* (?:di )?matrimoni|irreperibil|busta chiusa"
+    r"pubblicazion\w* (?:di )?matrimoni|irreperibil|busta chiusa|deposito (?:di |degli )?att[io]\b"
     r"|art\w*\.?\s*14[03]\s+(?:del\s+)?c\.?\s*p\.?\s*c"
     r"|cambi\w*\s+(?:di\s+|del\s+)?(?:nome|cognome)|cancellazion\w* anagrafic"
     r"|\btso\b|trattament\w* sanitari\w* obbligatori|\bsigg?\.|\bsig(?:ra|na|ri)\b|\bsignor[aei]?\b|\bnat[oa] (?:a|il)\b"
@@ -353,6 +353,50 @@ def parse_tinnvision(soup: BeautifulSoup, page_url: str) -> list[rfeed.Item]:
     return items
 
 
+# Urbi serves an empty search form; its script then posts it to get the list.
+URBI_PATH_PATTERN = re.compile(r"/urbi/progs/urp/ur1ME00[12]\.sto$", re.I)
+URBI_LIST_EVENT = "&StwEvent=910001"
+URBI_LIST_FORM = {"Stepper_Id": "idStepper1", "Stepper_StepAttivo": "2", "OggettoType": "%like%"}
+URBI_PAGE_FIELD = "ElencoPubblicazioni_PaginaCorrente"
+URBI_PERIOD_PATTERN = re.compile(
+    r"in pubblicazione dal (\d{2}-\d{2}-\d{4})(?: al (\d{2}-\d{2}-\d{4}))?.*?"
+    r"(?:\(reg\. ([^)]+)\))?$",
+    re.I,
+)
+URBI_ID_PATTERN = re.compile(r"IdMePubblica=(\d+)")
+
+
+def parse_urbi(soup: BeautifulSoup, page_url: str) -> list[rfeed.Item]:
+    """Parse Urbi lists. Expired notices, which Urbi lists too, are left out."""
+    items: list[rfeed.Item] = []
+    for button in soup.select("button[data-w3cbt-button-modale-url*='IdMePubblica=']"):
+        row = button.find_parent("tr")
+        cells = row.find_all("td", recursive=False) if row else []
+        if len(cells) < 2 or "archivio" in squash(cells[0]).lower():
+            continue
+        period = URBI_PERIOD_PATTERN.search(squash(cells[1]))
+        values = [squash(node) for node in cells[1].select("strong")]
+        if period is None or len(values) < 3:
+            continue
+        sender, category, subject = values[:3]
+        start, end, register = period.groups()
+        record_id = URBI_ID_PATTERN.search(button["data-w3cbt-button-modale-url"]).group(1)
+        item = build_item(
+            category.rsplit("/", 1)[-1],
+            subject,
+            f"{page_url}#pubblicazione-{record_id}",
+            start,
+            [
+                f"Pubblicazione n. {register}" if register else "",
+                f"Mittente: {sender}" if sender else "",
+                period_text(start, end or ""),
+            ],
+        )
+        if item is not None:
+            items.append(item)
+    return items
+
+
 # Text that only appears in one layout's list, so the page is parsed just once.
 HTML_LAYOUTS: tuple[tuple[str, Callable[[BeautifulSoup, str], list[rfeed.Item]]], ...] = (
     ("mc_p_dettaglio.php?", parse_halley_mc),
@@ -405,6 +449,27 @@ def read_albo(page_url: str, max_items: int, session: requests.Session, eg: bool
     def load(response: requests.Response) -> BeautifulSoup:
         response.raise_for_status()
         return BeautifulSoup(decode_body(response), HTML_PARSER)
+
+    if URBI_PATH_PATTERN.search(urlparse(page_url).path):
+
+        def fetch_urbi(page: int) -> BeautifulSoup:
+            soup = load(
+                session.post(
+                    f"{page_url}{URBI_LIST_EVENT}",
+                    data={**URBI_LIST_FORM, URBI_PAGE_FIELD: str(page)},
+                    timeout=timeout,
+                )
+            )
+            if soup.select_one("[data-w3cbt-widget='table']") is None:
+                raise NonRetryableHttpError(f"No Urbi albo list found at {page_url}")
+            return soup
+
+        return collect_pages(
+            fetch_urbi(1),
+            lambda soup: parse_urbi(soup, page_url),
+            lambda _soup, page: fetch_urbi(page),
+            max_items,
+        )
 
     response = session.get(page_url, timeout=timeout)
     response.raise_for_status()

@@ -33,10 +33,11 @@ MAX_CANDIDATES = 4
 TITLE_PREFIX_PATTERN = re.compile(r"^(?:Novità|Notizie|News)\s+", re.I)
 EG_NEWS_PATTERN = re.compile(r"/EG0/EGSCHTST\d*\.HBL\?.*\ben=(\w+)", re.I)
 ALBO_LINK_PATTERN = re.compile(
-    r"albo(?!ragn)|mc_p_ricerca|servizio=30\d|halleyegov|trasparenza-valutazione-merito", re.I
+    r"albo(?!ragn)|mc_p_ricerca|servizio=30\d|halleyegov|/urbi/|trasparenza-valutazione-merito", re.I
 )
 
 HYPERSIC_PATH = "/portale/albopretorio/albopretorioconsultazione.aspx"
+URBI_PATH = "/urbi/progs/urp/ur1ME001.sto?w3cbt=S&DB_NAME="
 # Halley entity codes of unions of comuni ("un...", "uc...", "udc..."), not of a comune.
 UNION_CODE_PATTERN = re.compile(
     r"/(?:un|uc|udc)[a-z]\w*(?:/mc/|\.halleyegov\.it)", re.I
@@ -81,6 +82,9 @@ def candidate_from_link(link: str) -> Candidate | None:
         return f"https://{host}/?ente={ente.group(1)}", SourceMode.ALBO_HTML
     if "/openweb/albo/" in path.lower() and "storico" not in path.lower():
         return f"{origin}/openweb/albo/albo_pretorio.php", SourceMode.ALBO_HTML
+    database = re.search(r"\bDB_NAME=(\w+)", parsed.query)
+    if "/urbi/" in path and database:
+        return f"https://{parsed.netloc}{URBI_PATH}{database.group(1)}", SourceMode.ALBO_HTML
     if host.endswith("dgegovpa.it"):
         entity = path.strip("/").split("/")[0]
         if entity:

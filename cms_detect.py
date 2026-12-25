@@ -32,6 +32,7 @@ STRONG_PATH_RULES: tuple[tuple[re.Pattern[str], str], ...] = tuple(
         (r"/mc/mc_p_ricerca\.php$", "Halley"),
         (r"/papca-ap$", "JCityGov (Maggioli)"),
         (r"^/openweb/albo/", "OpenWeb"),
+        (r"^/urbi/progs/", "Urbi (PA Digitale)"),
         (r"/portale/albopretorio/", "Hypersic (APKAPPA)"),
         (r"^/[^/]+/Albo/Albo$", "dgegovpa.it"),
         (r"^/it/(news|eventi)/feed/?$", "Municipium (Maggioli)"),

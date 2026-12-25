@@ -4844,6 +4844,16 @@
       "cms": "ComWeb (ePublic)"
     },
     {
+      "slug": "misano-adriatico-albo-pretorio",
+      "title": "Albo Pretorio Comune di Misano Adriatico",
+      "province": "RN",
+      "url": "https://cloud.urbi.it/urbi/progs/urp/ur1ME001.sto?w3cbt=S&DB_NAME=n1074255",
+      "max_items": 20,
+      "mode": "albo_html",
+      "region": "Emilia-Romagna",
+      "cms": "Urbi (PA Digitale)"
+    },
+    {
       "slug": "mondaino",
       "title": "Novità Comune di Mondaino",
       "province": "RN",
@@ -5984,6 +5994,16 @@
       "cms": "WordPress"
     },
     {
+      "slug": "grottammare-albo-pretorio",
+      "title": "Albo Pretorio Comune di Grottammare",
+      "province": "AP",
+      "url": "https://servizionline.comune.grottammare.ap.it/urbi/progs/urp/ur1ME001.sto?w3cbt=S&DB_NAME=n200286",
+      "max_items": 20,
+      "mode": "albo_html",
+      "region": "Marche",
+      "cms": "Urbi (PA Digitale)"
+    },
+    {
       "slug": "maltignano",
       "title": "Novità Comune di Maltignano",
       "region": "Marche",
@@ -6902,6 +6922,16 @@
       "max_items": 30,
       "mode": "bootstrap_html",
       "cms": "WordPress"
+    },
+    {
+      "slug": "macerata-albo-pretorio",
+      "title": "Albo Pretorio Comune di Macerata",
+      "province": "MC",
+      "url": "https://cloud.urbi.it/urbi/progs/urp/ur1ME001.sto?w3cbt=S&DB_NAME=n1200377",
+      "max_items": 20,
+      "mode": "albo_html",
+      "region": "Marche",
+      "cms": "Urbi (PA Digitale)"
     },
     {
       "slug": "matelica",
@@ -9368,6 +9398,16 @@
       "cms": "ComWeb (ePublic)"
     },
     {
+      "slug": "castell-azzara-albo-pretorio",
+      "title": "Albo Pretorio Comune di Castell'Azzara",
+      "province": "GR",
+      "url": "https://asp.urbi.it/urbi/progs/urp/ur1ME001.sto?w3cbt=S&DB_NAME=n90410",
+      "max_items": 20,
+      "mode": "albo_html",
+      "region": "Toscana",
+      "cms": "Urbi (PA Digitale)"
+    },
+    {
       "slug": "cinigiano",
       "title": "Novità Comune di Cinigiano",
       "region": "Toscana",
@@ -9428,6 +9468,16 @@
       "cms": "WordPress"
     },
     {
+      "slug": "gavorrano-albo-pretorio",
+      "title": "Albo Pretorio Comune di Gavorrano",
+      "province": "GR",
+      "url": "https://asp.urbi.it/urbi/progs/urp/ur1ME001.sto?w3cbt=S&DB_NAME=n000917",
+      "max_items": 20,
+      "mode": "albo_html",
+      "region": "Toscana",
+      "cms": "Urbi (PA Digitale)"
+    },
+    {
       "slug": "grosseto",
       "title": "Novità Comune di Grosseto",
       "region": "Toscana",
@@ -9456,6 +9506,16 @@
       "mode": "native_rss",
       "feed_url": "https://www.comune.isoladelgiglio.gr.it/it-it/feed-rss/ordinanze",
       "cms": "ComWeb (ePublic)"
+    },
+    {
+      "slug": "isola-del-giglio-albo-pretorio",
+      "title": "Albo Pretorio Comune di Isola del Giglio",
+      "province": "GR",
+      "url": "https://asp.urbi.it/urbi/progs/urp/ur1ME001.sto?w3cbt=S&DB_NAME=isogig",
+      "max_items": 20,
+      "mode": "albo_html",
+      "region": "Toscana",
+      "cms": "Urbi (PA Digitale)"
     },
     {
       "slug": "magliano-in-toscana",
@@ -9527,6 +9587,16 @@
       "feed_url": "https://comune.orbetello.gr.it/feed/",
       "geo_restricted": true,
       "cms": "WordPress"
+    },
+    {
+      "slug": "orbetello-albo-pretorio",
+      "title": "Albo Pretorio Comune di Orbetello",
+      "province": "GR",
+      "url": "https://servizionline.comune.orbetello.gr.it/urbi/progs/urp/ur1ME001.sto?w3cbt=S&DB_NAME=N1200263",
+      "max_items": 20,
+      "mode": "albo_html",
+      "region": "Toscana",
+      "cms": "Urbi (PA Digitale)"
     },
     {
       "slug": "pitigliano",
@@ -10571,6 +10641,16 @@
       "cms": "Unidentified"
     },
     {
+      "slug": "massa-albo-pretorio",
+      "title": "Albo Pretorio Comune di Massa",
+      "province": "MS",
+      "url": "https://cloud.urbi.it/urbi/progs/urp/ur1ME001.sto?w3cbt=S&DB_NAME=n201312",
+      "max_items": 20,
+      "mode": "albo_html",
+      "region": "Toscana",
+      "cms": "Urbi (PA Digitale)"
+    },
+    {
       "slug": "mulazzo",
       "title": "Novità Comune di Mulazzo",
       "region": "Toscana",
@@ -10811,6 +10891,16 @@
       "cms": "Drupal"
     },
     {
+      "slug": "crespina-lorenzana-albo-pretorio",
+      "title": "Albo Pretorio Comune di Crespina Lorenzana",
+      "province": "PI",
+      "url": "https://cloud.urbi.it/urbi/progs/urp/ur1ME001.sto?w3cbt=S&DB_NAME=n1200427",
+      "max_items": 20,
+      "mode": "albo_html",
+      "region": "Toscana",
+      "cms": "Urbi (PA Digitale)"
+    },
+    {
       "slug": "fauglia",
       "title": "Novità Comune di Fauglia",
       "region": "Toscana",
@@ -10819,6 +10909,16 @@
       "mode": "native_rss",
       "feed_url": "https://www.comune.fauglia.pi.it/rss.xml",
       "cms": "Drupal"
+    },
+    {
+      "slug": "fauglia-albo-pretorio",
+      "title": "Albo Pretorio Comune di Fauglia",
+      "province": "PI",
+      "url": "https://cloud.urbi.it/urbi/progs/urp/ur1ME001.sto?w3cbt=S&DB_NAME=n1200375",
+      "max_items": 20,
+      "mode": "albo_html",
+      "region": "Toscana",
+      "cms": "Urbi (PA Digitale)"
     },
     {
       "slug": "lajatico",
@@ -11041,6 +11141,16 @@
       "cms": "Drupal"
     },
     {
+      "slug": "santa-luce-albo-pretorio",
+      "title": "Albo Pretorio Comune di Santa Luce",
+      "province": "PI",
+      "url": "https://asp.urbi.it/urbi/progs/urp/ur1ME001.sto?w3cbt=S&DB_NAME=n90351",
+      "max_items": 20,
+      "mode": "albo_html",
+      "region": "Toscana",
+      "cms": "Urbi (PA Digitale)"
+    },
+    {
       "slug": "santa-maria-a-monte",
       "title": "Novità Comune di Santa Maria a Monte",
       "region": "Toscana",
@@ -11231,6 +11341,16 @@
       "cms": "ComWeb (ePublic)"
     },
     {
+      "slug": "agliana-albo-pretorio",
+      "title": "Albo Pretorio Comune di Agliana",
+      "province": "PT",
+      "url": "https://cloud.urbi.it/urbi/progs/urp/ur1ME001.sto?w3cbt=S&DB_NAME=n1200261",
+      "max_items": 20,
+      "mode": "albo_html",
+      "region": "Toscana",
+      "cms": "Urbi (PA Digitale)"
+    },
+    {
       "slug": "buggiano",
       "title": "Novità Comune di Buggiano",
       "region": "Toscana",
@@ -11361,6 +11481,16 @@
       "cms": "WordPress"
     },
     {
+      "slug": "pescia-albo-pretorio",
+      "title": "Albo Pretorio Comune di Pescia",
+      "province": "PT",
+      "url": "https://servizi.comune.pescia.pt.it/urbi/progs/urp/ur1ME001.sto?w3cbt=S&DB_NAME=n90344",
+      "max_items": 20,
+      "mode": "albo_html",
+      "region": "Toscana",
+      "cms": "Urbi (PA Digitale)"
+    },
+    {
       "slug": "pieve-a-nievole",
       "title": "Novità Comune di Pieve a Nievole",
       "region": "Toscana",
@@ -11411,6 +11541,16 @@
       "cms": "WordPress"
     },
     {
+      "slug": "quarrata-albo-pretorio",
+      "title": "Albo Pretorio Comune di Quarrata",
+      "province": "PT",
+      "url": "https://cloud.urbi.it/urbi/progs/urp/ur1ME001.sto?w3cbt=S&DB_NAME=n201246",
+      "max_items": 20,
+      "mode": "albo_html",
+      "region": "Toscana",
+      "cms": "Urbi (PA Digitale)"
+    },
+    {
       "slug": "sambuca-pistoiese",
       "title": "Novità Comune di Sambuca Pistoiese",
       "region": "Toscana",
@@ -11439,6 +11579,16 @@
       "mode": "native_rss",
       "feed_url": "https://www.comune.sanmarcellopiteglio.pt.it/it-it/feed-rss/regolamenti",
       "cms": "ComWeb (ePublic)"
+    },
+    {
+      "slug": "san-marcello-piteglio-albo-pretorio",
+      "title": "Albo Pretorio Comune di San Marcello Piteglio",
+      "province": "PT",
+      "url": "https://cloud.urbi.it/urbi/progs/urp/ur1ME001.sto?w3cbt=S&DB_NAME=n90349a",
+      "max_items": 20,
+      "mode": "albo_html",
+      "region": "Toscana",
+      "cms": "Urbi (PA Digitale)"
     },
     {
       "slug": "serravalle-pistoiese",
@@ -11891,6 +12041,16 @@
       "cms": "Kibernetes"
     },
     {
+      "slug": "torrita-di-siena-albo-pretorio",
+      "title": "Albo Pretorio Comune di Torrita di Siena",
+      "province": "SI",
+      "url": "https://asp.urbi.it/urbi/progs/urp/ur1ME001.sto?w3cbt=S&DB_NAME=c1200005b",
+      "max_items": 20,
+      "mode": "albo_html",
+      "region": "Toscana",
+      "cms": "Urbi (PA Digitale)"
+    },
+    {
       "slug": "trequanda",
       "title": "Novità Comune di Trequanda",
       "region": "Toscana",
@@ -12141,6 +12301,16 @@
       "cms": "Drupal"
     },
     {
+      "slug": "foligno-albo-pretorio",
+      "title": "Albo Pretorio Comune di Foligno",
+      "province": "PG",
+      "url": "https://cloud.urbi.it/urbi/progs/urp/ur1ME001.sto?w3cbt=S&DB_NAME=e054018",
+      "max_items": 20,
+      "mode": "albo_html",
+      "region": "Umbria",
+      "cms": "Urbi (PA Digitale)"
+    },
+    {
       "slug": "fossato-di-vico",
       "title": "Novità Comune di Fossato di Vico",
       "region": "Umbria",
@@ -12170,6 +12340,16 @@
       "feed_url": "https://comune.frattatodina.pg.it/feed/",
       "geo_restricted": true,
       "cms": "WordPress"
+    },
+    {
+      "slug": "fratta-todina-albo-pretorio",
+      "title": "Albo Pretorio Comune di Fratta Todina",
+      "province": "PG",
+      "url": "https://cloud.urbi.it/urbi/progs/urp/ur1ME001.sto?w3cbt=S&DB_NAME=e054020",
+      "max_items": 20,
+      "mode": "albo_html",
+      "region": "Umbria",
+      "cms": "Urbi (PA Digitale)"
     },
     {
       "slug": "giano-dell-umbria",
@@ -12735,6 +12915,16 @@
       "cms": "WordPress"
     },
     {
+      "slug": "acquasparta-albo-pretorio",
+      "title": "Albo Pretorio Comune di Acquasparta",
+      "province": "TR",
+      "url": "https://servizionline.comune.acquasparta.tr.it/urbi/progs/urp/ur1ME001.sto?w3cbt=S&DB_NAME=n1201560",
+      "max_items": 20,
+      "mode": "albo_html",
+      "region": "Umbria",
+      "cms": "Urbi (PA Digitale)"
+    },
+    {
       "slug": "amelia",
       "title": "Novità Comune di Amelia",
       "region": "Umbria",
@@ -12784,6 +12974,16 @@
       "feed_url": "https://comune.baschi.tr.it/feed/",
       "geo_restricted": true,
       "cms": "WordPress"
+    },
+    {
+      "slug": "baschi-albo-pretorio",
+      "title": "Albo Pretorio Comune di Baschi",
+      "province": "TR",
+      "url": "https://servizionline.comune.baschi.tr.it/urbi/progs/urp/ur1ME001.sto?w3cbt=S&DB_NAME=e055007",
+      "max_items": 20,
+      "mode": "albo_html",
+      "region": "Umbria",
+      "cms": "Urbi (PA Digitale)"
     },
     {
       "slug": "calvi-dell-umbria",
@@ -12837,6 +13037,16 @@
       "cms": "WordPress"
     },
     {
+      "slug": "fabro-albo-pretorio",
+      "title": "Albo Pretorio Comune di Fabro",
+      "province": "TR",
+      "url": "https://servizionline.comune.fabro.tr.it/urbi/progs/urp/ur1ME001.sto?w3cbt=S&DB_NAME=e055011",
+      "max_items": 20,
+      "mode": "albo_html",
+      "region": "Umbria",
+      "cms": "Urbi (PA Digitale)"
+    },
+    {
       "slug": "ferentillo",
       "title": "Novità Comune di Ferentillo",
       "region": "Umbria",
@@ -12845,6 +13055,16 @@
       "mode": "native_rss",
       "feed_url": "https://www.comune.ferentillo.tr.it/it/news/feed",
       "cms": "Municipium (Maggioli)"
+    },
+    {
+      "slug": "ferentillo-albo-pretorio",
+      "title": "Albo Pretorio Comune di Ferentillo",
+      "province": "TR",
+      "url": "https://cloud.urbi.it/urbi/progs/urp/ur1ME001.sto?w3cbt=S&DB_NAME=e055012",
+      "max_items": 20,
+      "mode": "albo_html",
+      "region": "Umbria",
+      "cms": "Urbi (PA Digitale)"
     },
     {
       "slug": "ficulle",
@@ -12856,6 +13076,16 @@
       "feed_url": "https://comune.ficulle.tr.it/feed/",
       "geo_restricted": true,
       "cms": "WordPress"
+    },
+    {
+      "slug": "ficulle-albo-pretorio",
+      "title": "Albo Pretorio Comune di Ficulle",
+      "province": "TR",
+      "url": "https://cloud.urbi.it/urbi/progs/urp/ur1ME001.sto?w3cbt=S&DB_NAME=e055013",
+      "max_items": 20,
+      "mode": "albo_html",
+      "region": "Umbria",
+      "cms": "Urbi (PA Digitale)"
     },
     {
       "slug": "giove",
@@ -12989,6 +13219,16 @@
       "cms": "WordPress"
     },
     {
+      "slug": "monteleone-d-orvieto-albo-pretorio",
+      "title": "Albo Pretorio Comune di Monteleone d'Orvieto",
+      "province": "TR",
+      "url": "https://servizionline.comune.monteleone.tr.it/urbi/progs/urp/ur1ME001.sto?w3cbt=S&DB_NAME=n1201762",
+      "max_items": 20,
+      "mode": "albo_html",
+      "region": "Umbria",
+      "cms": "Urbi (PA Digitale)"
+    },
+    {
       "slug": "narni",
       "title": "Novità Comune di Narni",
       "region": "Umbria",
@@ -13019,6 +13259,16 @@
       "cms": "Kibernetes"
     },
     {
+      "slug": "otricoli-albo-pretorio",
+      "title": "Albo Pretorio Comune di Otricoli",
+      "province": "TR",
+      "url": "https://cloud.urbi.it/urbi/progs/urp/ur1ME001.sto?w3cbt=S&DB_NAME=e055024",
+      "max_items": 20,
+      "mode": "albo_html",
+      "region": "Umbria",
+      "cms": "Urbi (PA Digitale)"
+    },
+    {
       "slug": "parrano",
       "title": "Novità Comune di Parrano",
       "region": "Umbria",
@@ -13028,6 +13278,16 @@
       "feed_url": "https://comune.parrano.tr.it/feed/",
       "geo_restricted": true,
       "cms": "WordPress"
+    },
+    {
+      "slug": "parrano-albo-pretorio",
+      "title": "Albo Pretorio Comune di Parrano",
+      "province": "TR",
+      "url": "https://cloud.urbi.it/urbi/progs/urp/ur1ME001.sto?w3cbt=S&DB_NAME=n1201759",
+      "max_items": 20,
+      "mode": "albo_html",
+      "region": "Umbria",
+      "cms": "Urbi (PA Digitale)"
     },
     {
       "slug": "penna-in-teverina",
@@ -13081,6 +13341,16 @@
       "cms": "WordPress"
     },
     {
+      "slug": "porano-albo-pretorio",
+      "title": "Albo Pretorio Comune di Porano",
+      "province": "TR",
+      "url": "https://cloud.urbi.it/urbi/progs/urp/ur1ME001.sto?w3cbt=S&DB_NAME=n1201758",
+      "max_items": 20,
+      "mode": "albo_html",
+      "region": "Umbria",
+      "cms": "Urbi (PA Digitale)"
+    },
+    {
       "slug": "san-gemini",
       "title": "Novità Comune di San Gemini",
       "region": "Umbria",
@@ -13109,6 +13379,16 @@
       "mode": "native_rss",
       "feed_url": "https://www.comune.sanvenanzo.tr.it/feed/",
       "cms": "WordPress"
+    },
+    {
+      "slug": "san-venanzo-albo-pretorio",
+      "title": "Albo Pretorio Comune di San Venanzo",
+      "province": "TR",
+      "url": "https://cloud.urbi.it/urbi/progs/urp/ur1ME001.sto?w3cbt=S&DB_NAME=e055030",
+      "max_items": 20,
+      "mode": "albo_html",
+      "region": "Umbria",
+      "cms": "Urbi (PA Digitale)"
     },
     {
       "slug": "stroncone",
@@ -19797,6 +20077,16 @@
       "cms": "OpenCity Italia"
     },
     {
+      "slug": "cesiomaggiore-albo-pretorio",
+      "title": "Albo Pretorio Comune di Cesiomaggiore",
+      "province": "BL",
+      "url": "https://cloud.urbi.it/urbi/progs/urp/ur1ME001.sto?w3cbt=S&DB_NAME=n1200471",
+      "max_items": 20,
+      "mode": "albo_html",
+      "region": "Veneto",
+      "cms": "Urbi (PA Digitale)"
+    },
+    {
       "slug": "colle-santa-lucia",
       "title": "Novità Comune di Colle Santa Lucia",
       "region": "Veneto",
@@ -19915,6 +20205,16 @@
       "mode": "native_rss",
       "feed_url": "https://comune.feltre.bl.it/rss.xml",
       "cms": "Drupal"
+    },
+    {
+      "slug": "feltre-albo-pretorio",
+      "title": "Albo Pretorio Comune di Feltre",
+      "province": "BL",
+      "url": "https://servizi.comune.feltre.bl.it/urbi/progs/urp/ur1ME001.sto?w3cbt=S&DB_NAME=n1232596",
+      "max_items": 20,
+      "mode": "albo_html",
+      "region": "Veneto",
+      "cms": "Urbi (PA Digitale)"
     },
     {
       "slug": "la-valle-agordina",
@@ -20060,6 +20360,16 @@
       "cms": "Drupal"
     },
     {
+      "slug": "pedavena-albo-pretorio",
+      "title": "Albo Pretorio Comune di Pedavena",
+      "province": "BL",
+      "url": "https://cloud.urbi.it/urbi/progs/urp/ur1ME001.sto?w3cbt=S&DB_NAME=n1200469",
+      "max_items": 20,
+      "mode": "albo_html",
+      "region": "Veneto",
+      "cms": "Urbi (PA Digitale)"
+    },
+    {
       "slug": "perarolo-di-cadore",
       "title": "Novità Comune di Perarolo di Cadore",
       "region": "Veneto",
@@ -20121,6 +20431,16 @@
       "cms": "WordPress"
     },
     {
+      "slug": "san-gregorio-nelle-alpi-albo-pretorio",
+      "title": "Albo Pretorio Comune di San Gregorio nelle Alpi",
+      "province": "BL",
+      "url": "https://cloud.urbi.it/urbi/progs/urp/ur1ME001.sto?w3cbt=S&DB_NAME=n1201636",
+      "max_items": 20,
+      "mode": "albo_html",
+      "region": "Veneto",
+      "cms": "Urbi (PA Digitale)"
+    },
+    {
       "slug": "san-pietro-di-cadore",
       "title": "Novità Comune di San Pietro di Cadore",
       "region": "Veneto",
@@ -20171,6 +20491,16 @@
       "cms": "OpenCity Italia"
     },
     {
+      "slug": "santa-giustina-albo-pretorio",
+      "title": "Albo Pretorio Comune di Santa Giustina",
+      "province": "BL",
+      "url": "https://cloud.urbi.it/urbi/progs/urp/ur1ME001.sto?w3cbt=S&DB_NAME=n1200473",
+      "max_items": 20,
+      "mode": "albo_html",
+      "region": "Veneto",
+      "cms": "Urbi (PA Digitale)"
+    },
+    {
       "slug": "santo-stefano-di-cadore",
       "title": "Novità Comune di Santo Stefano di Cadore",
       "region": "Veneto",
@@ -20199,6 +20529,16 @@
       "mode": "native_rss",
       "feed_url": "https://comune.sedico.bl.it/rss.xml",
       "cms": "Drupal"
+    },
+    {
+      "slug": "sedico-albo-pretorio",
+      "title": "Albo Pretorio Comune di Sedico",
+      "province": "BL",
+      "url": "https://cloud.urbi.it/urbi/progs/urp/ur1ME001.sto?w3cbt=S&DB_NAME=n1201705",
+      "max_items": 20,
+      "mode": "albo_html",
+      "region": "Veneto",
+      "cms": "Urbi (PA Digitale)"
     },
     {
       "slug": "selva-di-cadore",
@@ -20231,6 +20571,16 @@
       "cms": "WordPress"
     },
     {
+      "slug": "seren-del-grappa-albo-pretorio",
+      "title": "Albo Pretorio Comune di Seren del Grappa",
+      "province": "BL",
+      "url": "https://cloud.urbi.it/urbi/progs/urp/ur1ME001.sto?w3cbt=S&DB_NAME=n1200474",
+      "max_items": 20,
+      "mode": "albo_html",
+      "region": "Veneto",
+      "cms": "Urbi (PA Digitale)"
+    },
+    {
       "slug": "setteville",
       "title": "Novità Comune di Setteville",
       "region": "Veneto",
@@ -20241,6 +20591,16 @@
       "cms": "Drupal"
     },
     {
+      "slug": "setteville-albo-pretorio",
+      "title": "Albo Pretorio Comune di Setteville",
+      "province": "BL",
+      "url": "https://cloud.urbi.it/urbi/progs/urp/ur1ME001.sto?w3cbt=S&DB_NAME=n1241647",
+      "max_items": 20,
+      "mode": "albo_html",
+      "region": "Veneto",
+      "cms": "Urbi (PA Digitale)"
+    },
+    {
       "slug": "sospirolo",
       "title": "Novità Comune di Sospirolo",
       "region": "Veneto",
@@ -20249,6 +20609,16 @@
       "max_items": 30,
       "mode": "bootstrap_html",
       "cms": "WordPress"
+    },
+    {
+      "slug": "sospirolo-albo-pretorio",
+      "title": "Albo Pretorio Comune di Sospirolo",
+      "province": "BL",
+      "url": "https://cloud.urbi.it/urbi/progs/urp/ur1ME001.sto?w3cbt=S&DB_NAME=n1201708",
+      "max_items": 20,
+      "mode": "albo_html",
+      "region": "Veneto",
+      "cms": "Urbi (PA Digitale)"
     },
     {
       "slug": "soverzene",
@@ -20279,6 +20649,16 @@
       "mode": "native_rss",
       "feed_url": "https://comune.sovramonte.bl.it/rss.xml",
       "cms": "Drupal"
+    },
+    {
+      "slug": "sovramonte-albo-pretorio",
+      "title": "Albo Pretorio Comune di Sovramonte",
+      "province": "BL",
+      "url": "https://cloud.urbi.it/urbi/progs/urp/ur1ME001.sto?w3cbt=S&DB_NAME=n1200475",
+      "max_items": 20,
+      "mode": "albo_html",
+      "region": "Veneto",
+      "cms": "Urbi (PA Digitale)"
     },
     {
       "slug": "taibon-agordino",
@@ -21802,6 +22182,16 @@
       "mode": "native_rss",
       "feed_url": "https://comune.cappellamaggiore.tv.it/rss.xml",
       "cms": "Drupal"
+    },
+    {
+      "slug": "cappella-maggiore-albo-pretorio",
+      "title": "Albo Pretorio Comune di Cappella Maggiore",
+      "province": "TV",
+      "url": "https://asp.urbi.it/urbi/progs/urp/ur1ME001.sto?w3cbt=S&DB_NAME=n1201230",
+      "max_items": 20,
+      "mode": "albo_html",
+      "region": "Veneto",
+      "cms": "Urbi (PA Digitale)"
     },
     {
       "slug": "casale-sul-sile",
@@ -25872,6 +26262,16 @@
       "cms": "MyCity"
     },
     {
+      "slug": "civitella-alfedena-albo-pretorio",
+      "title": "Albo Pretorio Comune di Civitella Alfedena",
+      "province": "AQ",
+      "url": "https://cloud.urbi.it/urbi/progs/urp/ur1ME001.sto?w3cbt=S&DB_NAME=n101176",
+      "max_items": 20,
+      "mode": "albo_html",
+      "region": "Abruzzo",
+      "cms": "Urbi (PA Digitale)"
+    },
+    {
       "slug": "civitella-roveto",
       "title": "Novità Comune di Civitella Roveto",
       "region": "Abruzzo",
@@ -26320,6 +26720,16 @@
       "mode": "native_rss",
       "feed_url": "https://www.comune.pescasseroli.aq.it/it/news/feed",
       "cms": "Municipium (Maggioli)"
+    },
+    {
+      "slug": "pescasseroli-albo-pretorio",
+      "title": "Albo Pretorio Comune di Pescasseroli",
+      "province": "AQ",
+      "url": "https://cloud.urbi.it/urbi/progs/urp/ur1ME001.sto?w3cbt=S&DB_NAME=wt00038021",
+      "max_items": 20,
+      "mode": "albo_html",
+      "region": "Abruzzo",
+      "cms": "Urbi (PA Digitale)"
     },
     {
       "slug": "pescina",
@@ -32351,6 +32761,16 @@
       "cms": "WordPress"
     },
     {
+      "slug": "botricello-albo-pretorio",
+      "title": "Albo Pretorio Comune di Botricello",
+      "province": "CZ",
+      "url": "https://servizionline.comune.botricello.cz.it/urbi/progs/urp/ur1ME001.sto?w3cbt=S&DB_NAME=wt00035121",
+      "max_items": 20,
+      "mode": "albo_html",
+      "region": "Calabria",
+      "cms": "Urbi (PA Digitale)"
+    },
+    {
       "slug": "caraffa-di-catanzaro",
       "title": "Novità Comune di Caraffa di Catanzaro",
       "region": "Calabria",
@@ -33475,6 +33895,16 @@
       "max_items": 30,
       "mode": "bootstrap_html",
       "cms": "WordPress"
+    },
+    {
+      "slug": "verzino-albo-pretorio",
+      "title": "Albo Pretorio Comune di Verzino",
+      "province": "KR",
+      "url": "https://servizi.comune.verzino.kr.it/urbi/progs/urp/ur1ME001.sto?w3cbt=S&DB_NAME=n1233106",
+      "max_items": 20,
+      "mode": "albo_html",
+      "region": "Calabria",
+      "cms": "Urbi (PA Digitale)"
     },
     {
       "slug": "africo",
@@ -34823,6 +35253,16 @@
       "cms": "WordPress"
     },
     {
+      "slug": "drapia-albo-pretorio",
+      "title": "Albo Pretorio Comune di Drapia",
+      "province": "VV",
+      "url": "https://cloud.urbi.it/urbi/progs/urp/ur1ME001.sto?w3cbt=S&DB_NAME=wt00040849",
+      "max_items": 20,
+      "mode": "albo_html",
+      "region": "Calabria",
+      "cms": "Urbi (PA Digitale)"
+    },
+    {
       "slug": "fabrizia",
       "title": "Novità Comune di Fabrizia",
       "region": "Calabria",
@@ -35330,6 +35770,16 @@
       "cms": "WordPress"
     },
     {
+      "slug": "campochiaro-albo-pretorio",
+      "title": "Albo Pretorio Comune di Campochiaro",
+      "province": "CB",
+      "url": "https://cloud.urbi.it/urbi/progs/urp/ur1ME001.sto?w3cbt=S&DB_NAME=wt00035556",
+      "max_items": 20,
+      "mode": "albo_html",
+      "region": "Molise",
+      "cms": "Urbi (PA Digitale)"
+    },
+    {
       "slug": "campodipietra",
       "title": "Novità Comune di Campodipietra",
       "region": "Molise",
@@ -35400,6 +35850,16 @@
       "cms": "WordPress"
     },
     {
+      "slug": "casacalenda-albo-pretorio",
+      "title": "Albo Pretorio Comune di Casacalenda",
+      "province": "CB",
+      "url": "https://servizionline.comune.casacalenda.cb.it/urbi/progs/urp/ur1ME001.sto?w3cbt=S&DB_NAME=n1200318",
+      "max_items": 20,
+      "mode": "albo_html",
+      "region": "Molise",
+      "cms": "Urbi (PA Digitale)"
+    },
+    {
       "slug": "casalciprano",
       "title": "Novità Comune di Casalciprano",
       "region": "Molise",
@@ -35408,6 +35868,16 @@
       "mode": "native_rss",
       "feed_url": "https://comune.casalciprano.cb.it/feed/",
       "cms": "WordPress"
+    },
+    {
+      "slug": "casalciprano-albo-pretorio",
+      "title": "Albo Pretorio Comune di Casalciprano",
+      "province": "CB",
+      "url": "https://servizionline.comune.casalciprano.cb.it/urbi/progs/urp/ur1ME001.sto?w3cbt=S&DB_NAME=n201815",
+      "max_items": 20,
+      "mode": "albo_html",
+      "region": "Molise",
+      "cms": "Urbi (PA Digitale)"
     },
     {
       "slug": "castelbottaccio",
@@ -35540,6 +36010,16 @@
       "cms": "WordPress"
     },
     {
+      "slug": "duronia-albo-pretorio",
+      "title": "Albo Pretorio Comune di Duronia",
+      "province": "CB",
+      "url": "https://servizionline.comune.duronia.cb.it/urbi/progs/urp/ur1ME001.sto?w3cbt=S&DB_NAME=wt00000593",
+      "max_items": 20,
+      "mode": "albo_html",
+      "region": "Molise",
+      "cms": "Urbi (PA Digitale)"
+    },
+    {
       "slug": "ferrazzano",
       "title": "Novità Comune di Ferrazzano",
       "region": "Molise",
@@ -35550,6 +36030,16 @@
       "cms": "WordPress"
     },
     {
+      "slug": "ferrazzano-albo-pretorio",
+      "title": "Albo Pretorio Comune di Ferrazzano",
+      "province": "CB",
+      "url": "https://cloud.urbi.it/urbi/progs/urp/ur1ME001.sto?w3cbt=S&DB_NAME=n100316",
+      "max_items": 20,
+      "mode": "albo_html",
+      "region": "Molise",
+      "cms": "Urbi (PA Digitale)"
+    },
+    {
       "slug": "fossalto",
       "title": "Novità Comune di Fossalto",
       "region": "Molise",
@@ -35558,6 +36048,16 @@
       "mode": "native_rss",
       "feed_url": "https://comune.fossalto.cb.it/feed/",
       "cms": "WordPress"
+    },
+    {
+      "slug": "fossalto-albo-pretorio",
+      "title": "Albo Pretorio Comune di Fossalto",
+      "province": "CB",
+      "url": "https://cloud.urbi.it/urbi/progs/urp/ur1ME001.sto?w3cbt=S&DB_NAME=wt00033426",
+      "max_items": 20,
+      "mode": "albo_html",
+      "region": "Molise",
+      "cms": "Urbi (PA Digitale)"
     },
     {
       "slug": "gambatesa",
@@ -35830,6 +36330,16 @@
       "cms": "WordPress"
     },
     {
+      "slug": "montagano-albo-pretorio",
+      "title": "Albo Pretorio Comune di Montagano",
+      "province": "CB",
+      "url": "https://cloud.urbi.it/urbi/progs/urp/ur1ME001.sto?w3cbt=S&DB_NAME=n1200325",
+      "max_items": 20,
+      "mode": "albo_html",
+      "region": "Molise",
+      "cms": "Urbi (PA Digitale)"
+    },
+    {
       "slug": "montecilfone",
       "title": "Novità Comune di Montecilfone",
       "region": "Molise",
@@ -35878,6 +36388,16 @@
       "mode": "native_rss",
       "feed_url": "https://comune.montelongo.cb.it/feed/",
       "cms": "WordPress"
+    },
+    {
+      "slug": "montelongo-albo-pretorio",
+      "title": "Albo Pretorio Comune di Montelongo",
+      "province": "CB",
+      "url": "https://cloud.urbi.it/urbi/progs/urp/ur1ME001.sto?w3cbt=S&DB_NAME=n202147",
+      "max_items": 20,
+      "mode": "albo_html",
+      "region": "Molise",
+      "cms": "Urbi (PA Digitale)"
     },
     {
       "slug": "montemitro",
@@ -35938,6 +36458,16 @@
       "mode": "native_rss",
       "feed_url": "https://comune.oratino.cb.it/feed/",
       "cms": "WordPress"
+    },
+    {
+      "slug": "oratino-albo-pretorio",
+      "title": "Albo Pretorio Comune di Oratino",
+      "province": "CB",
+      "url": "https://servizionline.comune.oratino.cb.it/urbi/progs/urp/ur1ME001.sto?w3cbt=S&DB_NAME=n100320",
+      "max_items": 20,
+      "mode": "albo_html",
+      "region": "Molise",
+      "cms": "Urbi (PA Digitale)"
     },
     {
       "slug": "palata",
@@ -36030,6 +36560,16 @@
       "cms": "WordPress"
     },
     {
+      "slug": "portocannone-albo-pretorio",
+      "title": "Albo Pretorio Comune di Portocannone",
+      "province": "CB",
+      "url": "https://cloud.urbi.it/urbi/progs/urp/ur1ME001.sto?w3cbt=S&DB_NAME=wt00037285",
+      "max_items": 20,
+      "mode": "albo_html",
+      "region": "Molise",
+      "cms": "Urbi (PA Digitale)"
+    },
+    {
       "slug": "provvidenti",
       "title": "Novità Comune di Provvidenti",
       "region": "Molise",
@@ -36038,6 +36578,16 @@
       "mode": "native_rss",
       "feed_url": "https://comune.provvidenti.cb.it/feed/",
       "cms": "WordPress"
+    },
+    {
+      "slug": "provvidenti-albo-pretorio",
+      "title": "Albo Pretorio Comune di Provvidenti",
+      "province": "CB",
+      "url": "https://servizionline.comune.provvidenti.cb.it/urbi/progs/urp/ur1ME001.sto?w3cbt=S&DB_NAME=n1200152",
+      "max_items": 20,
+      "mode": "albo_html",
+      "region": "Molise",
+      "cms": "Urbi (PA Digitale)"
     },
     {
       "slug": "riccia",
@@ -36260,6 +36810,16 @@
       "cms": "WordPress"
     },
     {
+      "slug": "san-massimo-albo-pretorio",
+      "title": "Albo Pretorio Comune di San Massimo",
+      "province": "CB",
+      "url": "https://servizionline.comune.sanmassimo.cb.it/urbi/progs/urp/ur1ME001.sto?w3cbt=S&DB_NAME=n1201039",
+      "max_items": 20,
+      "mode": "albo_html",
+      "region": "Molise",
+      "cms": "Urbi (PA Digitale)"
+    },
+    {
       "slug": "san-polo-matese",
       "title": "Novità Comune di San Polo Matese",
       "region": "Molise",
@@ -36308,6 +36868,16 @@
       "mode": "native_rss",
       "feed_url": "https://comune.santacrocedimagliano.cb.it/feed/",
       "cms": "WordPress"
+    },
+    {
+      "slug": "santa-croce-di-magliano-albo-pretorio",
+      "title": "Albo Pretorio Comune di Santa Croce di Magliano",
+      "province": "CB",
+      "url": "https://servizionline.comune.santacrocedimagliano.cb.it/urbi/progs/urp/ur1ME001.sto?w3cbt=S&DB_NAME=n1201144",
+      "max_items": 20,
+      "mode": "albo_html",
+      "region": "Molise",
+      "cms": "Urbi (PA Digitale)"
     },
     {
       "slug": "sepino",
@@ -36380,6 +36950,16 @@
       "cms": "WordPress"
     },
     {
+      "slug": "termoli-albo-pretorio",
+      "title": "Albo Pretorio Comune di Termoli",
+      "province": "CB",
+      "url": "https://servizionline.comune.termoli.cb.it/urbi/progs/urp/ur1ME001.sto?w3cbt=S&DB_NAME=n1039084",
+      "max_items": 20,
+      "mode": "albo_html",
+      "region": "Molise",
+      "cms": "Urbi (PA Digitale)"
+    },
+    {
       "slug": "torella-del-sannio",
       "title": "Novità Comune di Torella del Sannio",
       "region": "Molise",
@@ -36388,6 +36968,16 @@
       "mode": "native_rss",
       "feed_url": "https://comune.torelladelsannio.cb.it/feed/",
       "cms": "WordPress"
+    },
+    {
+      "slug": "torella-del-sannio-albo-pretorio",
+      "title": "Albo Pretorio Comune di Torella del Sannio",
+      "province": "CB",
+      "url": "https://servizionline.comune.torelladelsannio.cb.it/urbi/progs/urp/ur1ME001.sto?w3cbt=S&DB_NAME=wt00037912",
+      "max_items": 20,
+      "mode": "albo_html",
+      "region": "Molise",
+      "cms": "Urbi (PA Digitale)"
     },
     {
       "slug": "toro",
@@ -36498,6 +37088,16 @@
       "mode": "native_rss",
       "feed_url": "https://comune.acquavivadisernia.is.it/feed/",
       "cms": "WordPress"
+    },
+    {
+      "slug": "acquaviva-d-isernia-albo-pretorio",
+      "title": "Albo Pretorio Comune di Acquaviva d'Isernia",
+      "province": "IS",
+      "url": "https://servizionline.comune.acquavivadisernia.is.it/urbi/progs/urp/ur1ME001.sto?w3cbt=S&DB_NAME=wt00034640",
+      "max_items": 20,
+      "mode": "albo_html",
+      "region": "Molise",
+      "cms": "Urbi (PA Digitale)"
     },
     {
       "slug": "agnone",
@@ -36670,6 +37270,16 @@
       "cms": "WordPress"
     },
     {
+      "slug": "castelpizzuto-albo-pretorio",
+      "title": "Albo Pretorio Comune di Castelpizzuto",
+      "province": "IS",
+      "url": "https://cloud.urbi.it/urbi/progs/urp/ur1ME001.sto?w3cbt=S&DB_NAME=n200106",
+      "max_items": 20,
+      "mode": "albo_html",
+      "region": "Molise",
+      "cms": "Urbi (PA Digitale)"
+    },
+    {
       "slug": "castelverrino",
       "title": "Novità Comune di Castelverrino",
       "region": "Molise",
@@ -36708,6 +37318,16 @@
       "mode": "native_rss",
       "feed_url": "https://comune.colliavolturno.is.it/feed/",
       "cms": "WordPress"
+    },
+    {
+      "slug": "colli-a-volturno-albo-pretorio",
+      "title": "Albo Pretorio Comune di Colli a Volturno",
+      "province": "IS",
+      "url": "https://cloud.urbi.it/urbi/progs/urp/ur1ME001.sto?w3cbt=S&DB_NAME=n201351",
+      "max_items": 20,
+      "mode": "albo_html",
+      "region": "Molise",
+      "cms": "Urbi (PA Digitale)"
     },
     {
       "slug": "filignano",
@@ -36770,6 +37390,16 @@
       "cms": "WordPress"
     },
     {
+      "slug": "frosolone-albo-pretorio",
+      "title": "Albo Pretorio Comune di Frosolone",
+      "province": "IS",
+      "url": "https://cloud.urbi.it/urbi/progs/urp/ur1ME001.sto?w3cbt=S&DB_NAME=wt00037281",
+      "max_items": 20,
+      "mode": "albo_html",
+      "region": "Molise",
+      "cms": "Urbi (PA Digitale)"
+    },
+    {
       "slug": "isernia",
       "title": "Novità Comune di Isernia",
       "region": "Molise",
@@ -36810,6 +37440,16 @@
       "cms": "WordPress"
     },
     {
+      "slug": "miranda-albo-pretorio",
+      "title": "Albo Pretorio Comune di Miranda",
+      "province": "IS",
+      "url": "https://servizionline.comune.miranda.is.it/urbi/progs/urp/ur1ME001.sto?w3cbt=S&DB_NAME=n200732",
+      "max_items": 20,
+      "mode": "albo_html",
+      "region": "Molise",
+      "cms": "Urbi (PA Digitale)"
+    },
+    {
       "slug": "montenero-val-cocchiara",
       "title": "Novità Comune di Montenero Val Cocchiara",
       "region": "Molise",
@@ -36820,6 +37460,16 @@
       "cms": "WordPress"
     },
     {
+      "slug": "montenero-val-cocchiara-albo-pretorio",
+      "title": "Albo Pretorio Comune di Montenero Val Cocchiara",
+      "province": "IS",
+      "url": "https://cloud.urbi.it/urbi/progs/urp/ur1ME001.sto?w3cbt=S&DB_NAME=n202159",
+      "max_items": 20,
+      "mode": "albo_html",
+      "region": "Molise",
+      "cms": "Urbi (PA Digitale)"
+    },
+    {
       "slug": "monteroduni",
       "title": "Novità Comune di Monteroduni",
       "region": "Molise",
@@ -36828,6 +37478,16 @@
       "mode": "native_rss",
       "feed_url": "https://comune.monteroduni.is.it/feed/",
       "cms": "WordPress"
+    },
+    {
+      "slug": "monteroduni-albo-pretorio",
+      "title": "Albo Pretorio Comune di Monteroduni",
+      "province": "IS",
+      "url": "https://cloud.urbi.it/urbi/progs/urp/ur1ME001.sto?w3cbt=S&DB_NAME=n202088",
+      "max_items": 20,
+      "mode": "albo_html",
+      "region": "Molise",
+      "cms": "Urbi (PA Digitale)"
     },
     {
       "slug": "pesche",
@@ -36860,6 +37520,16 @@
       "cms": "WordPress"
     },
     {
+      "slug": "pescolanciano-albo-pretorio",
+      "title": "Albo Pretorio Comune di Pescolanciano",
+      "province": "IS",
+      "url": "https://cloud.urbi.it/urbi/progs/urp/ur1ME001.sto?w3cbt=S&DB_NAME=wt00002762",
+      "max_items": 20,
+      "mode": "albo_html",
+      "region": "Molise",
+      "cms": "Urbi (PA Digitale)"
+    },
+    {
       "slug": "pescopennataro",
       "title": "Novità Comune di Pescopennataro",
       "region": "Molise",
@@ -36870,6 +37540,16 @@
       "cms": "WordPress"
     },
     {
+      "slug": "pescopennataro-albo-pretorio",
+      "title": "Albo Pretorio Comune di Pescopennataro",
+      "province": "IS",
+      "url": "https://servizionline.comune.pescopennataro.is.it/urbi/progs/urp/ur1ME001.sto?w3cbt=S&DB_NAME=wt00011763",
+      "max_items": 20,
+      "mode": "albo_html",
+      "region": "Molise",
+      "cms": "Urbi (PA Digitale)"
+    },
+    {
       "slug": "pettoranello-del-molise",
       "title": "Novità Comune di Pettoranello del Molise",
       "region": "Molise",
@@ -36878,6 +37558,16 @@
       "mode": "native_rss",
       "feed_url": "https://comune.pettoranellodelmolise.is.it/feed/",
       "cms": "WordPress"
+    },
+    {
+      "slug": "pettoranello-del-molise-albo-pretorio",
+      "title": "Albo Pretorio Comune di Pettoranello del Molise",
+      "province": "IS",
+      "url": "https://servizionline.comune.pettoranellodelmolise.is.it/urbi/progs/urp/ur1ME001.sto?w3cbt=S&DB_NAME=wt00035342",
+      "max_items": 20,
+      "mode": "albo_html",
+      "region": "Molise",
+      "cms": "Urbi (PA Digitale)"
     },
     {
       "slug": "poggio-sannita",
@@ -36908,6 +37598,16 @@
       "mode": "native_rss",
       "feed_url": "https://comune.pozzilli.is.it/feed/",
       "cms": "WordPress"
+    },
+    {
+      "slug": "pozzilli-albo-pretorio",
+      "title": "Albo Pretorio Comune di Pozzilli",
+      "province": "IS",
+      "url": "https://cloud.urbi.it/urbi/progs/urp/ur1ME001.sto?w3cbt=S&DB_NAME=n200054a",
+      "max_items": 20,
+      "mode": "albo_html",
+      "region": "Molise",
+      "cms": "Urbi (PA Digitale)"
     },
     {
       "slug": "rionero-sannitico",
@@ -37030,6 +37730,16 @@
       "cms": "WordPress"
     },
     {
+      "slug": "sant-elena-sannita-albo-pretorio",
+      "title": "Albo Pretorio Comune di Sant'Elena Sannita",
+      "province": "IS",
+      "url": "https://cloud.urbi.it/urbi/progs/urp/ur1ME001.sto?w3cbt=S&DB_NAME=wt00036960",
+      "max_items": 20,
+      "mode": "albo_html",
+      "region": "Molise",
+      "cms": "Urbi (PA Digitale)"
+    },
+    {
       "slug": "santa-maria-del-molise",
       "title": "Novità Comune di Santa Maria del Molise",
       "region": "Molise",
@@ -37080,6 +37790,16 @@
       "cms": "WordPress"
     },
     {
+      "slug": "sessano-del-molise-albo-pretorio",
+      "title": "Albo Pretorio Comune di Sessano del Molise",
+      "province": "IS",
+      "url": "https://servizionline.comune.sessanodelmolise.is.it/urbi/progs/urp/ur1ME001.sto?w3cbt=S&DB_NAME=n200735",
+      "max_items": 20,
+      "mode": "albo_html",
+      "region": "Molise",
+      "cms": "Urbi (PA Digitale)"
+    },
+    {
       "slug": "vastogirardi",
       "title": "Novità Comune di Vastogirardi",
       "region": "Molise",
@@ -37088,6 +37808,16 @@
       "mode": "native_rss",
       "feed_url": "https://comune.vastogirardi.is.it/feed/",
       "cms": "WordPress"
+    },
+    {
+      "slug": "vastogirardi-albo-pretorio",
+      "title": "Albo Pretorio Comune di Vastogirardi",
+      "province": "IS",
+      "url": "https://servizionline.comune.vastogirardi.is.it/urbi/progs/urp/ur1ME001.sto?w3cbt=S&DB_NAME=n200051",
+      "max_items": 20,
+      "mode": "albo_html",
+      "region": "Molise",
+      "cms": "Urbi (PA Digitale)"
     },
     {
       "slug": "regione-puglia",
@@ -38094,6 +38824,16 @@
       "cms": "WordPress"
     },
     {
+      "slug": "spinazzola-albo-pretorio",
+      "title": "Albo Pretorio Comune di Spinazzola",
+      "province": "BT",
+      "url": "https://servizionline.comune.spinazzola.bt.it/urbi/progs/urp/ur1ME001.sto?w3cbt=S&DB_NAME=n1200227",
+      "max_items": 20,
+      "mode": "albo_html",
+      "region": "Puglia",
+      "cms": "Urbi (PA Digitale)"
+    },
+    {
       "slug": "trani",
       "title": "Novità Comune di Trani",
       "region": "Puglia",
@@ -39056,6 +39796,16 @@
       "mode": "native_rss",
       "feed_url": "https://www.comune.castrignanodeigreci.le.it/rss.xml",
       "cms": "Drupal"
+    },
+    {
+      "slug": "castrignano-de-greci-albo-pretorio",
+      "title": "Albo Pretorio Comune di Castrignano de' Greci",
+      "province": "LE",
+      "url": "https://cloud.urbi.it/urbi/progs/urp/ur1ME001.sto?w3cbt=S&DB_NAME=n1240708",
+      "max_items": 20,
+      "mode": "albo_html",
+      "region": "Puglia",
+      "cms": "Urbi (PA Digitale)"
     },
     {
       "slug": "castrignano-del-capo",
@@ -44417,6 +45167,16 @@
       "cms": "WordPress"
     },
     {
+      "slug": "baselice-albo-pretorio",
+      "title": "Albo Pretorio Comune di Baselice",
+      "province": "BN",
+      "url": "https://cloud.urbi.it/urbi/progs/urp/ur1ME001.sto?w3cbt=S&DB_NAME=n202222",
+      "max_items": 20,
+      "mode": "albo_html",
+      "region": "Campania",
+      "cms": "Urbi (PA Digitale)"
+    },
+    {
       "slug": "benevento",
       "title": "Novità Comune di Benevento",
       "region": "Campania",
@@ -44685,6 +45445,16 @@
       "mode": "native_rss",
       "feed_url": "https://comune.foianodivalfortore.bn.it/feed/",
       "cms": "WordPress"
+    },
+    {
+      "slug": "foiano-di-val-fortore-albo-pretorio",
+      "title": "Albo Pretorio Comune di Foiano di Val Fortore",
+      "province": "BN",
+      "url": "https://cloud.urbi.it/urbi/progs/urp/ur1ME001.sto?w3cbt=S&DB_NAME=n200729",
+      "max_items": 20,
+      "mode": "albo_html",
+      "region": "Campania",
+      "cms": "Urbi (PA Digitale)"
     },
     {
       "slug": "fragneto-l-abate",
@@ -45117,6 +45887,16 @@
       "cms": "WordPress"
     },
     {
+      "slug": "san-marco-dei-cavoti-albo-pretorio",
+      "title": "Albo Pretorio Comune di San Marco Dei Cavoti",
+      "province": "BN",
+      "url": "https://cloud.urbi.it/urbi/progs/urp/ur1ME001.sto?w3cbt=S&DB_NAME=wt00002758",
+      "max_items": 20,
+      "mode": "albo_html",
+      "region": "Campania",
+      "cms": "Urbi (PA Digitale)"
+    },
+    {
       "slug": "san-martino-sannita",
       "title": "Novità Comune di San Martino Sannita",
       "region": "Campania",
@@ -45468,6 +46248,16 @@
       "cms": "ComWeb (ePublic)"
     },
     {
+      "slug": "carinaro-albo-pretorio",
+      "title": "Albo Pretorio Comune di Carinaro",
+      "province": "CE",
+      "url": "https://cloud.urbi.it/urbi/progs/urp/ur1ME001.sto?w3cbt=S&DB_NAME=n200443",
+      "max_items": 20,
+      "mode": "albo_html",
+      "region": "Campania",
+      "cms": "Urbi (PA Digitale)"
+    },
+    {
       "slug": "casal-di-principe",
       "title": "Novità Comune di Casal di Principe",
       "region": "Campania",
@@ -45476,6 +46266,16 @@
       "mode": "native_rss",
       "feed_url": "https://comunecasaldiprincipe.it/feed/",
       "cms": "WordPress"
+    },
+    {
+      "slug": "casal-di-principe-albo-pretorio",
+      "title": "Albo Pretorio Comune di Casal di Principe",
+      "province": "CE",
+      "url": "https://cloud.urbi.it/urbi/progs/urp/ur1ME001.sto?w3cbt=S&DB_NAME=wt00001830",
+      "max_items": 20,
+      "mode": "albo_html",
+      "region": "Campania",
+      "cms": "Urbi (PA Digitale)"
     },
     {
       "slug": "casaluce",
@@ -45668,6 +46468,16 @@
       "cms": "WordPress"
     },
     {
+      "slug": "curti-albo-pretorio",
+      "title": "Albo Pretorio Comune di Curti",
+      "province": "CE",
+      "url": "https://cloud.urbi.it/urbi/progs/urp/ur1ME001.sto?w3cbt=S&DB_NAME=wt00002763",
+      "max_items": 20,
+      "mode": "albo_html",
+      "region": "Campania",
+      "cms": "Urbi (PA Digitale)"
+    },
+    {
       "slug": "dragoni",
       "title": "Novità Comune di Dragoni",
       "region": "Campania",
@@ -45698,6 +46508,16 @@
       "cms": "WordPress"
     },
     {
+      "slug": "falciano-del-massico-albo-pretorio",
+      "title": "Albo Pretorio Comune di Falciano del Massico",
+      "province": "CE",
+      "url": "https://cloud.urbi.it/urbi/progs/urp/ur1ME001.sto?w3cbt=S&DB_NAME=n1200162",
+      "max_items": 20,
+      "mode": "albo_html",
+      "region": "Campania",
+      "cms": "Urbi (PA Digitale)"
+    },
+    {
       "slug": "fontegreca",
       "title": "Novità Comune di Fontegreca",
       "region": "Campania",
@@ -45706,6 +46526,16 @@
       "mode": "native_rss",
       "feed_url": "https://www.comune.fontegreca.ce.it/feed/",
       "cms": "WordPress"
+    },
+    {
+      "slug": "fontegreca-albo-pretorio",
+      "title": "Albo Pretorio Comune di Fontegreca",
+      "province": "CE",
+      "url": "https://servizionline.comune.fontegreca.ce.it/urbi/progs/urp/ur1ME001.sto?w3cbt=S&DB_NAME=n200696a",
+      "max_items": 20,
+      "mode": "albo_html",
+      "region": "Campania",
+      "cms": "Urbi (PA Digitale)"
     },
     {
       "slug": "formicola",
@@ -45776,6 +46606,16 @@
       "mode": "native_rss",
       "feed_url": "https://comune.gallomatese.ce.it/feed/",
       "cms": "WordPress"
+    },
+    {
+      "slug": "gallo-matese-albo-pretorio",
+      "title": "Albo Pretorio Comune di Gallo Matese",
+      "province": "CE",
+      "url": "https://cloud.urbi.it/urbi/progs/urp/ur1ME001.sto?w3cbt=S&DB_NAME=n200695",
+      "max_items": 20,
+      "mode": "albo_html",
+      "region": "Campania",
+      "cms": "Urbi (PA Digitale)"
     },
     {
       "slug": "galluccio",
@@ -45938,6 +46778,16 @@
       "cms": "ComWeb (ePublic)"
     },
     {
+      "slug": "marcianise-albo-pretorio",
+      "title": "Albo Pretorio Comune di Marcianise",
+      "province": "CE",
+      "url": "https://cloud.urbi.it/urbi/progs/urp/ur1ME001.sto?w3cbt=S&DB_NAME=n1239192",
+      "max_items": 20,
+      "mode": "albo_html",
+      "region": "Campania",
+      "cms": "Urbi (PA Digitale)"
+    },
+    {
       "slug": "marzano-appio",
       "title": "Novità Comune di Marzano Appio",
       "region": "Campania",
@@ -46036,6 +46886,16 @@
       "mode": "native_rss",
       "feed_url": "https://www.comune.pietramelara.ce.it/feed/",
       "cms": "WordPress"
+    },
+    {
+      "slug": "pietramelara-albo-pretorio",
+      "title": "Albo Pretorio Comune di Pietramelara",
+      "province": "CE",
+      "url": "https://servizionline.comune.pietramelara.ce.it/urbi/progs/urp/ur1ME001.sto?w3cbt=S&DB_NAME=wt00032544",
+      "max_items": 20,
+      "mode": "albo_html",
+      "region": "Campania",
+      "cms": "Urbi (PA Digitale)"
     },
     {
       "slug": "pontelatone",
@@ -46298,6 +47158,16 @@
       "cms": "WordPress"
     },
     {
+      "slug": "san-pietro-infine-albo-pretorio",
+      "title": "Albo Pretorio Comune di San Pietro Infine",
+      "province": "CE",
+      "url": "https://cloud.urbi.it/urbi/progs/urp/ur1ME001.sto?w3cbt=S&DB_NAME=wt00036153",
+      "max_items": 20,
+      "mode": "albo_html",
+      "region": "Campania",
+      "cms": "Urbi (PA Digitale)"
+    },
+    {
       "slug": "san-potito-sannitico",
       "title": "Novità Comune di San Potito Sannitico",
       "region": "Campania",
@@ -46346,6 +47216,16 @@
       "mode": "native_rss",
       "feed_url": "https://www.comune.santangelodalife.ce.it/feed/",
       "cms": "WordPress"
+    },
+    {
+      "slug": "sant-angelo-d-alife-albo-pretorio",
+      "title": "Albo Pretorio Comune di Sant'Angelo d'Alife",
+      "province": "CE",
+      "url": "https://cloud.urbi.it/urbi/progs/urp/ur1ME001.sto?w3cbt=S&DB_NAME=n201272",
+      "max_items": 20,
+      "mode": "albo_html",
+      "region": "Campania",
+      "cms": "Urbi (PA Digitale)"
     },
     {
       "slug": "sant-arpino",
@@ -46588,6 +47468,16 @@
       "cms": "Drupal"
     },
     {
+      "slug": "bacoli-albo-pretorio",
+      "title": "Albo Pretorio Comune di Bacoli",
+      "province": "NA",
+      "url": "https://cloud.urbi.it/urbi/progs/urp/ur1ME001.sto?w3cbt=S&DB_NAME=n1240170",
+      "max_items": 20,
+      "mode": "albo_html",
+      "region": "Campania",
+      "cms": "Urbi (PA Digitale)"
+    },
+    {
       "slug": "barano-d-ischia",
       "title": "Novità Comune di Barano D'Ischia",
       "region": "Campania",
@@ -46596,6 +47486,16 @@
       "mode": "native_rss",
       "feed_url": "https://www.comune.barano.na.it/feed/",
       "cms": "WordPress"
+    },
+    {
+      "slug": "barano-d-ischia-albo-pretorio",
+      "title": "Albo Pretorio Comune di Barano D'Ischia",
+      "province": "NA",
+      "url": "https://cloud.urbi.it/urbi/progs/urp/ur1ME001.sto?w3cbt=S&DB_NAME=n1201247",
+      "max_items": 20,
+      "mode": "albo_html",
+      "region": "Campania",
+      "cms": "Urbi (PA Digitale)"
     },
     {
       "slug": "brusciano",
@@ -46728,6 +47628,16 @@
       "cms": "WordPress"
     },
     {
+      "slug": "casamarciano-albo-pretorio",
+      "title": "Albo Pretorio Comune di Casamarciano",
+      "province": "NA",
+      "url": "https://asp.urbi.it/urbi/progs/urp/ur1ME001.sto?w3cbt=S&DB_NAME=n201891",
+      "max_items": 20,
+      "mode": "albo_html",
+      "region": "Campania",
+      "cms": "Urbi (PA Digitale)"
+    },
+    {
       "slug": "casandrino",
       "title": "Novità Comune di Casandrino",
       "region": "Campania",
@@ -46846,6 +47756,16 @@
       "max_items": 30,
       "mode": "bootstrap_html",
       "cms": "WordPress"
+    },
+    {
+      "slug": "cicciano-albo-pretorio",
+      "title": "Albo Pretorio Comune di Cicciano",
+      "province": "NA",
+      "url": "https://servizi.comune.cicciano.na.it/urbi/progs/urp/ur1ME001.sto?w3cbt=S&DB_NAME=n201262",
+      "max_items": 20,
+      "mode": "albo_html",
+      "region": "Campania",
+      "cms": "Urbi (PA Digitale)"
     },
     {
       "slug": "comiziano",
@@ -47428,6 +48348,16 @@
       "cms": "WordPress"
     },
     {
+      "slug": "santa-maria-la-carita-albo-pretorio",
+      "title": "Albo Pretorio Comune di Santa Maria La Carita'",
+      "province": "NA",
+      "url": "https://servizi.comune.santamarialacarita.na.it/urbi/progs/urp/ur1ME001.sto?w3cbt=S&DB_NAME=n1200219",
+      "max_items": 20,
+      "mode": "albo_html",
+      "region": "Campania",
+      "cms": "Urbi (PA Digitale)"
+    },
+    {
       "slug": "saviano",
       "title": "Novità Comune di Saviano",
       "region": "Campania",
@@ -47519,6 +48449,16 @@
       "cms": "WordPress"
     },
     {
+      "slug": "torre-del-greco-albo-pretorio",
+      "title": "Albo Pretorio Comune di Torre del Greco",
+      "province": "NA",
+      "url": "https://servizionline.comune.torredelgreco.na.it/urbi/progs/urp/ur1ME001.sto?w3cbt=S&DB_NAME=wt00038560",
+      "max_items": 20,
+      "mode": "albo_html",
+      "region": "Campania",
+      "cms": "Urbi (PA Digitale)"
+    },
+    {
       "slug": "tufino",
       "title": "Novità Comune di Tufino",
       "region": "Campania",
@@ -47567,6 +48507,16 @@
       "mode": "native_rss",
       "feed_url": "https://www.comune.villaricca.na.it/it-it/feed-rss/regolamenti",
       "cms": "ComWeb (ePublic)"
+    },
+    {
+      "slug": "villaricca-albo-pretorio",
+      "title": "Albo Pretorio Comune di Villaricca",
+      "province": "NA",
+      "url": "https://asp.urbi.it/urbi/progs/urp/ur1ME001.sto?w3cbt=S&DB_NAME=n200095",
+      "max_items": 20,
+      "mode": "albo_html",
+      "region": "Campania",
+      "cms": "Urbi (PA Digitale)"
     },
     {
       "slug": "volla",
@@ -47819,6 +48769,16 @@
       "cms": "ComWeb (ePublic)"
     },
     {
+      "slug": "calvanico-albo-pretorio",
+      "title": "Albo Pretorio Comune di Calvanico",
+      "province": "SA",
+      "url": "https://asp.urbi.it/urbi/progs/urp/ur1ME001.sto?w3cbt=S&DB_NAME=n201264",
+      "max_items": 20,
+      "mode": "albo_html",
+      "region": "Campania",
+      "cms": "Urbi (PA Digitale)"
+    },
+    {
       "slug": "campagna",
       "title": "Novità Comune di Campagna",
       "region": "Campania",
@@ -48037,6 +48997,16 @@
       "mode": "native_rss",
       "feed_url": "https://www.comune.centola.sa.it/it-it/feed-rss/regolamenti",
       "cms": "ComWeb (ePublic)"
+    },
+    {
+      "slug": "centola-albo-pretorio",
+      "title": "Albo Pretorio Comune di Centola",
+      "province": "SA",
+      "url": "https://asp.urbi.it/urbi/progs/urp/ur1ME001.sto?w3cbt=S&DB_NAME=n38261",
+      "max_items": 20,
+      "mode": "albo_html",
+      "region": "Campania",
+      "cms": "Urbi (PA Digitale)"
     },
     {
       "slug": "ceraso",
@@ -48859,6 +49829,16 @@
       "cms": "WordPress"
     },
     {
+      "slug": "sala-consilina-albo-pretorio",
+      "title": "Albo Pretorio Comune di Sala Consilina",
+      "province": "SA",
+      "url": "https://cloud.urbi.it/urbi/progs/urp/ur1ME001.sto?w3cbt=S&DB_NAME=n200585",
+      "max_items": 20,
+      "mode": "albo_html",
+      "region": "Campania",
+      "cms": "Urbi (PA Digitale)"
+    },
+    {
       "slug": "salerno",
       "title": "Novità Comune di Salerno",
       "region": "Campania",
@@ -49349,6 +50329,16 @@
       "cms": "OpenCity Italia"
     },
     {
+      "slug": "vallo-della-lucania-albo-pretorio",
+      "title": "Albo Pretorio Comune di Vallo della Lucania",
+      "province": "SA",
+      "url": "https://asp.urbi.it/urbi/progs/urp/ur1ME001.sto?w3cbt=S&DB_NAME=n201919",
+      "max_items": 20,
+      "mode": "albo_html",
+      "region": "Campania",
+      "cms": "Urbi (PA Digitale)"
+    },
+    {
       "slug": "valva",
       "title": "Novità Comune di Valva",
       "region": "Campania",
@@ -49712,6 +50702,16 @@
       "cms": "WordPress"
     },
     {
+      "slug": "castelnuovo-parano-albo-pretorio",
+      "title": "Albo Pretorio Comune di Castelnuovo Parano",
+      "province": "FR",
+      "url": "https://cloud.urbi.it/urbi/progs/urp/ur1ME001.sto?w3cbt=S&DB_NAME=wt00009625",
+      "max_items": 20,
+      "mode": "albo_html",
+      "region": "Lazio",
+      "cms": "Urbi (PA Digitale)"
+    },
+    {
       "slug": "castrocielo",
       "title": "Novità Comune di Castrocielo",
       "region": "Lazio",
@@ -49803,6 +50803,16 @@
       "cms": "WordPress"
     },
     {
+      "slug": "colle-san-magno-albo-pretorio",
+      "title": "Albo Pretorio Comune di Colle San Magno",
+      "province": "FR",
+      "url": "https://servizionline.comune.collesanmagno.fr.it/urbi/progs/urp/ur1ME001.sto?w3cbt=S&DB_NAME=wt00038408",
+      "max_items": 20,
+      "mode": "albo_html",
+      "region": "Lazio",
+      "cms": "Urbi (PA Digitale)"
+    },
+    {
       "slug": "coreno-ausonio",
       "title": "Novità Comune di Coreno Ausonio",
       "region": "Lazio",
@@ -49872,6 +50882,16 @@
       "feed_url": "https://comune.filettino.fr.it/feed/",
       "geo_restricted": true,
       "cms": "WordPress"
+    },
+    {
+      "slug": "filettino-albo-pretorio",
+      "title": "Albo Pretorio Comune di Filettino",
+      "province": "FR",
+      "url": "https://cloud.urbi.it/urbi/progs/urp/ur1ME001.sto?w3cbt=S&DB_NAME=wt00033471",
+      "max_items": 20,
+      "mode": "albo_html",
+      "region": "Lazio",
+      "cms": "Urbi (PA Digitale)"
     },
     {
       "slug": "fiuggi",
@@ -50032,6 +51052,16 @@
       "mode": "native_rss",
       "feed_url": "https://www.comune.picinisco.fr.it/feed/",
       "cms": "WordPress"
+    },
+    {
+      "slug": "picinisco-albo-pretorio",
+      "title": "Albo Pretorio Comune di Picinisco",
+      "province": "FR",
+      "url": "https://servizionline.comune.picinisco.fr.it/urbi/progs/urp/ur1ME001.sto?w3cbt=S&DB_NAME=n1201888",
+      "max_items": 20,
+      "mode": "albo_html",
+      "region": "Lazio",
+      "cms": "Urbi (PA Digitale)"
     },
     {
       "slug": "pico",
@@ -50416,6 +51446,16 @@
       "cms": "WordPress"
     },
     {
+      "slug": "terelle-albo-pretorio",
+      "title": "Albo Pretorio Comune di Terelle",
+      "province": "FR",
+      "url": "https://cloud.urbi.it/urbi/progs/urp/ur1ME001.sto?w3cbt=S&DB_NAME=wt00034972",
+      "max_items": 20,
+      "mode": "albo_html",
+      "region": "Lazio",
+      "cms": "Urbi (PA Digitale)"
+    },
+    {
       "slug": "torre-cajetani",
       "title": "Novità Comune di Torre Cajetani",
       "region": "Lazio",
@@ -50515,6 +51555,16 @@
       "feed_url": "https://comune.viconellazio.fr.it/feed/",
       "geo_restricted": true,
       "cms": "WordPress"
+    },
+    {
+      "slug": "vico-nel-lazio-albo-pretorio",
+      "title": "Albo Pretorio Comune di Vico nel Lazio",
+      "province": "FR",
+      "url": "https://urbi.it/urbi/progs/urp/ur1ME001.sto?w3cbt=S&DB_NAME=wt00042099",
+      "max_items": 20,
+      "mode": "albo_html",
+      "region": "Lazio",
+      "cms": "Urbi (PA Digitale)"
     },
     {
       "slug": "villa-latina",
@@ -50618,6 +51668,16 @@
       "cms": "WordPress"
     },
     {
+      "slug": "bassiano-albo-pretorio",
+      "title": "Albo Pretorio Comune di Bassiano",
+      "province": "LT",
+      "url": "https://servizionline.comune.bassiano.lt.it/urbi/progs/urp/ur1ME001.sto?w3cbt=S&DB_NAME=n1200145",
+      "max_items": 20,
+      "mode": "albo_html",
+      "region": "Lazio",
+      "cms": "Urbi (PA Digitale)"
+    },
+    {
       "slug": "campodimele",
       "title": "Novità Comune di Campodimele",
       "region": "Lazio",
@@ -50648,6 +51708,16 @@
       "cms": "WordPress"
     },
     {
+      "slug": "castelforte-albo-pretorio",
+      "title": "Albo Pretorio Comune di Castelforte",
+      "province": "LT",
+      "url": "https://asp.urbi.it/urbi/progs/urp/ur1ME001.sto?w3cbt=S&DB_NAME=castelfo",
+      "max_items": 20,
+      "mode": "albo_html",
+      "region": "Lazio",
+      "cms": "Urbi (PA Digitale)"
+    },
+    {
       "slug": "cisterna-di-latina",
       "title": "Novità Comune di Cisterna di Latina",
       "region": "Lazio",
@@ -50668,6 +51738,16 @@
       "cms": "ComWeb (ePublic)"
     },
     {
+      "slug": "cori-albo-pretorio",
+      "title": "Albo Pretorio Comune di Cori",
+      "province": "LT",
+      "url": "https://cloud.urbi.it/urbi/progs/urp/ur1ME001.sto?w3cbt=S&DB_NAME=n1233954",
+      "max_items": 20,
+      "mode": "albo_html",
+      "region": "Lazio",
+      "cms": "Urbi (PA Digitale)"
+    },
+    {
       "slug": "fondi",
       "title": "Novità Comune di Fondi",
       "region": "Lazio",
@@ -50677,6 +51757,16 @@
       "feed_url": "https://comune.fondi.lt.it/feed/",
       "geo_restricted": true,
       "cms": "WordPress"
+    },
+    {
+      "slug": "fondi-albo-pretorio",
+      "title": "Albo Pretorio Comune di Fondi",
+      "province": "LT",
+      "url": "https://cloud.urbi.it/urbi/progs/urp/ur1ME001.sto?w3cbt=S&DB_NAME=n1015099",
+      "max_items": 20,
+      "mode": "albo_html",
+      "region": "Lazio",
+      "cms": "Urbi (PA Digitale)"
     },
     {
       "slug": "formia",
@@ -50780,6 +51870,16 @@
       "cms": "WordPress"
     },
     {
+      "slug": "pontinia-albo-pretorio",
+      "title": "Albo Pretorio Comune di Pontinia",
+      "province": "LT",
+      "url": "https://servizionline.comune.pontinia.lt.it/urbi/progs/urp/ur1ME001.sto?w3cbt=S&DB_NAME=wt00036239",
+      "max_items": 20,
+      "mode": "albo_html",
+      "region": "Lazio",
+      "cms": "Urbi (PA Digitale)"
+    },
+    {
       "slug": "ponza",
       "title": "Novità Comune di Ponza",
       "region": "Lazio",
@@ -50788,6 +51888,16 @@
       "mode": "native_rss",
       "feed_url": "https://www.comune.ponza.lt.it/feed/",
       "cms": "WordPress"
+    },
+    {
+      "slug": "ponza-albo-pretorio",
+      "title": "Albo Pretorio Comune di Ponza",
+      "province": "LT",
+      "url": "https://cloud.urbi.it/urbi/progs/urp/ur1ME001.sto?w3cbt=S&DB_NAME=wt00036133",
+      "max_items": 20,
+      "mode": "albo_html",
+      "region": "Lazio",
+      "cms": "Urbi (PA Digitale)"
     },
     {
       "slug": "priverno",
@@ -50831,6 +51941,16 @@
       "cms": "ComWeb (ePublic)"
     },
     {
+      "slug": "santi-cosma-e-damiano-albo-pretorio",
+      "title": "Albo Pretorio Comune di Santi Cosma e Damiano",
+      "province": "LT",
+      "url": "https://asp.urbi.it/urbi/progs/urp/ur1ME001.sto?w3cbt=S&DB_NAME=n85858",
+      "max_items": 20,
+      "mode": "albo_html",
+      "region": "Lazio",
+      "cms": "Urbi (PA Digitale)"
+    },
+    {
       "slug": "sezze",
       "title": "Novità Comune di Sezze",
       "region": "Lazio",
@@ -50850,6 +51970,16 @@
       "feed_url": "https://comune.sonnino.latina.it/feed/",
       "geo_restricted": true,
       "cms": "WordPress"
+    },
+    {
+      "slug": "sonnino-albo-pretorio",
+      "title": "Albo Pretorio Comune di Sonnino",
+      "province": "LT",
+      "url": "https://servizionline.comune.sonnino.latina.it/urbi/progs/urp/ur1ME001.sto?w3cbt=S&DB_NAME=n1201895",
+      "max_items": 20,
+      "mode": "albo_html",
+      "region": "Lazio",
+      "cms": "Urbi (PA Digitale)"
     },
     {
       "slug": "sperlonga",
@@ -51273,6 +52403,16 @@
       "cms": "WordPress"
     },
     {
+      "slug": "contigliano-albo-pretorio",
+      "title": "Albo Pretorio Comune di Contigliano",
+      "province": "RI",
+      "url": "https://cloud.urbi.it/urbi/progs/urp/ur1ME001.sto?w3cbt=S&DB_NAME=wt00031855",
+      "max_items": 20,
+      "mode": "albo_html",
+      "region": "Lazio",
+      "cms": "Urbi (PA Digitale)"
+    },
+    {
       "slug": "fara-in-sabina",
       "title": "Novità Comune di Fara In Sabina",
       "region": "Lazio",
@@ -51534,6 +52674,16 @@
       "cms": "WordPress"
     },
     {
+      "slug": "morro-reatino-albo-pretorio",
+      "title": "Albo Pretorio COMUNE DI MORRO REATINO",
+      "province": "RI",
+      "url": "https://servizionline.comune.morroreatino.ri.it/urbi/progs/urp/ur1ME001.sto?w3cbt=S&DB_NAME=wt00034382",
+      "max_items": 20,
+      "mode": "albo_html",
+      "region": "Lazio",
+      "cms": "Urbi (PA Digitale)"
+    },
+    {
       "slug": "orvinio",
       "title": "Novità Comune di Orvinio",
       "region": "Lazio",
@@ -51543,6 +52693,16 @@
       "feed_url": "https://comune.orvinio.ri.it/feed/",
       "geo_restricted": true,
       "cms": "WordPress"
+    },
+    {
+      "slug": "orvinio-albo-pretorio",
+      "title": "Albo Pretorio Comune di Orvinio",
+      "province": "RI",
+      "url": "https://servizionline.comune.orvinio.ri.it/urbi/progs/urp/ur1ME001.sto?w3cbt=S&DB_NAME=n80146",
+      "max_items": 20,
+      "mode": "albo_html",
+      "region": "Lazio",
+      "cms": "Urbi (PA Digitale)"
     },
     {
       "slug": "pescorocchiano",
@@ -51646,6 +52806,16 @@
       "cms": "WordPress"
     },
     {
+      "slug": "poggio-moiano-albo-pretorio",
+      "title": "Albo Pretorio Comune di Poggio Moiano",
+      "province": "RI",
+      "url": "https://servizionline.comune.poggiomoiano.ri.it/urbi/progs/urp/ur1ME001.sto?w3cbt=S&DB_NAME=n80145",
+      "max_items": 20,
+      "mode": "albo_html",
+      "region": "Lazio",
+      "cms": "Urbi (PA Digitale)"
+    },
+    {
       "slug": "poggio-nativo",
       "title": "Novità Comune di Poggio Nativo",
       "region": "Lazio",
@@ -51675,6 +52845,16 @@
       "feed_url": "https://www.comune.pozzagliasabina.ri.it/feed/",
       "geo_restricted": true,
       "cms": "WordPress"
+    },
+    {
+      "slug": "pozzaglia-sabina-albo-pretorio",
+      "title": "Albo Pretorio Comune di Pozzaglia Sabina",
+      "province": "RI",
+      "url": "https://asp.urbi.it/urbi/progs/urp/ur1ME001.sto?w3cbt=S&DB_NAME=n80144",
+      "max_items": 20,
+      "mode": "albo_html",
+      "region": "Lazio",
+      "cms": "Urbi (PA Digitale)"
     },
     {
       "slug": "rieti",
@@ -51878,6 +53058,16 @@
       "cms": "WordPress"
     },
     {
+      "slug": "albano-laziale-albo-pretorio",
+      "title": "Albo Pretorio Comune di Albano Laziale",
+      "province": "RM",
+      "url": "https://servizionline.comune.albanolaziale.rm.it/urbi/progs/urp/ur1ME001.sto?w3cbt=S&DB_NAME=wt00034460",
+      "max_items": 20,
+      "mode": "albo_html",
+      "region": "Lazio",
+      "cms": "Urbi (PA Digitale)"
+    },
+    {
       "slug": "allumiere",
       "title": "Novità Comune di Allumiere",
       "region": "Lazio",
@@ -51896,6 +53086,16 @@
       "max_items": 30,
       "mode": "bootstrap_html",
       "cms": "WordPress"
+    },
+    {
+      "slug": "anguillara-sabazia-albo-pretorio",
+      "title": "Albo Pretorio Comune di Anguillara Sabazia",
+      "province": "RM",
+      "url": "https://cloud.urbi.it/urbi/progs/urp/ur1ME001.sto?w3cbt=S&DB_NAME=n1200704",
+      "max_items": 20,
+      "mode": "albo_html",
+      "region": "Lazio",
+      "cms": "Urbi (PA Digitale)"
     },
     {
       "slug": "anticoli-corrado",
@@ -51966,6 +53166,16 @@
       "mode": "native_rss",
       "feed_url": "https://www.comune.ardea.rm.it/rss.xml",
       "cms": "Drupal"
+    },
+    {
+      "slug": "ardea-albo-pretorio",
+      "title": "Albo Pretorio Comune di Ardea",
+      "province": "RM",
+      "url": "https://cloud.urbi.it/urbi/progs/urp/ur1ME001.sto?w3cbt=S&DB_NAME=wt00031416",
+      "max_items": 20,
+      "mode": "albo_html",
+      "region": "Lazio",
+      "cms": "Urbi (PA Digitale)"
     },
     {
       "slug": "ariccia",
@@ -52150,6 +53360,16 @@
       "cms": "Unidentified"
     },
     {
+      "slug": "capranica-prenestina-albo-pretorio",
+      "title": "Albo Pretorio Comune di Capranica Prenestina",
+      "province": "RM",
+      "url": "https://cloud.urbi.it/urbi/progs/urp/ur1ME001.sto?w3cbt=S&DB_NAME=n1201664",
+      "max_items": 20,
+      "mode": "albo_html",
+      "region": "Lazio",
+      "cms": "Urbi (PA Digitale)"
+    },
+    {
       "slug": "carpineto-romano",
       "title": "Novità Comune di Carpineto Romano",
       "region": "Lazio",
@@ -52239,6 +53459,16 @@
       "mode": "native_rss",
       "feed_url": "https://www.comune.cave.rm.it/it-it/feed-rss/regolamenti",
       "cms": "ComWeb (ePublic)"
+    },
+    {
+      "slug": "cave-albo-pretorio",
+      "title": "Albo Pretorio Comune di Cave",
+      "province": "RM",
+      "url": "https://cloud.urbi.it/urbi/progs/urp/ur1ME001.sto?w3cbt=S&DB_NAME=n1201258",
+      "max_items": 20,
+      "mode": "albo_html",
+      "region": "Lazio",
+      "cms": "Urbi (PA Digitale)"
     },
     {
       "slug": "cervara-di-roma",
@@ -52429,6 +53659,16 @@
       "mode": "native_rss",
       "feed_url": "https://www.comune.fiumicino.rm.it/it/news/feed",
       "cms": "Municipium (Maggioli)"
+    },
+    {
+      "slug": "fiumicino-albo-pretorio",
+      "title": "Albo Pretorio Comune di Fiumicino",
+      "province": "RM",
+      "url": "https://cloud.urbi.it/urbi/progs/urp/ur1ME001.sto?w3cbt=S&DB_NAME=fiumil",
+      "max_items": 20,
+      "mode": "albo_html",
+      "region": "Lazio",
+      "cms": "Urbi (PA Digitale)"
     },
     {
       "slug": "fonte-nuova",
@@ -52632,6 +53872,16 @@
       "cms": "WordPress"
     },
     {
+      "slug": "licenza-albo-pretorio",
+      "title": "Albo Pretorio Comune di Licenza",
+      "province": "RM",
+      "url": "https://servizionline.comune.licenza.rm.it/urbi/progs/urp/ur1ME001.sto?w3cbt=S&DB_NAME=n1201885",
+      "max_items": 20,
+      "mode": "albo_html",
+      "region": "Lazio",
+      "cms": "Urbi (PA Digitale)"
+    },
+    {
       "slug": "magliano-romano",
       "title": "Novità Comune di Magliano Romano",
       "region": "Lazio",
@@ -52661,6 +53911,16 @@
       "feed_url": "https://comune.mandela.roma.it/feed/",
       "geo_restricted": true,
       "cms": "WordPress"
+    },
+    {
+      "slug": "mandela-albo-pretorio",
+      "title": "Albo Pretorio Comune di Mandela",
+      "province": "RM",
+      "url": "https://servizionline.comune.mandela.roma.it/urbi/progs/urp/ur1ME001.sto?w3cbt=S&DB_NAME=n1201887",
+      "max_items": 20,
+      "mode": "albo_html",
+      "region": "Lazio",
+      "cms": "Urbi (PA Digitale)"
     },
     {
       "slug": "manziana",
@@ -52864,6 +54124,16 @@
       "cms": "WordPress"
     },
     {
+      "slug": "montelibretti-albo-pretorio",
+      "title": "Albo Pretorio Comune di Montelibretti",
+      "province": "RM",
+      "url": "https://servizionline.comune.montelibretti.roma.it/urbi/progs/urp/ur1ME001.sto?w3cbt=S&DB_NAME=wt00038425",
+      "max_items": 20,
+      "mode": "albo_html",
+      "region": "Lazio",
+      "cms": "Urbi (PA Digitale)"
+    },
+    {
       "slug": "monterotondo",
       "title": "Novità Comune di Monterotondo",
       "region": "Lazio",
@@ -52893,6 +54163,16 @@
       "mode": "bootstrap_html",
       "geo_restricted": true,
       "cms": "WordPress"
+    },
+    {
+      "slug": "morlupo-albo-pretorio",
+      "title": "Albo Pretorio Comune di Morlupo",
+      "province": "RM",
+      "url": "https://cloud.urbi.it/urbi/progs/urp/ur1ME001.sto?w3cbt=S&DB_NAME=n1200687",
+      "max_items": 20,
+      "mode": "albo_html",
+      "region": "Lazio",
+      "cms": "Urbi (PA Digitale)"
     },
     {
       "slug": "nazzano",
@@ -52934,6 +54214,16 @@
       "feed_url": "https://comune.nerola.rm.it/feed",
       "geo_restricted": true,
       "cms": "WordPress"
+    },
+    {
+      "slug": "nerola-albo-pretorio",
+      "title": "Albo Pretorio Comune di Nerola",
+      "province": "RM",
+      "url": "https://servizionline.comune.nerola.rm.it/urbi/progs/urp/ur1ME001.sto?w3cbt=S&DB_NAME=wt00036709",
+      "max_items": 20,
+      "mode": "albo_html",
+      "region": "Lazio",
+      "cms": "Urbi (PA Digitale)"
     },
     {
       "slug": "nettuno",
@@ -53005,6 +54295,16 @@
       "feed_url": "https://comune.palombarasabina.rm.it/feed",
       "geo_restricted": true,
       "cms": "WordPress"
+    },
+    {
+      "slug": "palombara-sabina-albo-pretorio",
+      "title": "Albo Pretorio Comune di Palombara Sabina",
+      "province": "RM",
+      "url": "https://cloud.urbi.it/urbi/progs/urp/ur1ME001.sto?w3cbt=S&DB_NAME=wt00003302",
+      "max_items": 20,
+      "mode": "albo_html",
+      "region": "Lazio",
+      "cms": "Urbi (PA Digitale)"
     },
     {
       "slug": "pomezia",
@@ -53106,6 +54406,16 @@
       "feed_url": "https://comune.roccadicave.rm.it/feed/",
       "geo_restricted": true,
       "cms": "WordPress"
+    },
+    {
+      "slug": "rocca-di-cave-albo-pretorio",
+      "title": "Albo Pretorio Comune di Rocca di Cave",
+      "province": "RM",
+      "url": "https://servizionline.comune.roccadicave.rm.it/urbi/progs/urp/ur1ME001.sto?w3cbt=S&DB_NAME=wt00037186",
+      "max_items": 20,
+      "mode": "albo_html",
+      "region": "Lazio",
+      "cms": "Urbi (PA Digitale)"
     },
     {
       "slug": "rocca-di-papa",
@@ -53219,6 +54529,16 @@
       "cms": "WordPress"
     },
     {
+      "slug": "san-gregorio-da-sassola-albo-pretorio",
+      "title": "Albo Pretorio Comune di San Gregorio da Sassola",
+      "province": "RM",
+      "url": "https://cloud.urbi.it/urbi/progs/urp/ur1ME001.sto?w3cbt=S&DB_NAME=wt00002729",
+      "max_items": 20,
+      "mode": "albo_html",
+      "region": "Lazio",
+      "cms": "Urbi (PA Digitale)"
+    },
+    {
       "slug": "san-polo-dei-cavalieri",
       "title": "Novità Comune di San Polo Dei Cavalieri",
       "region": "Lazio",
@@ -53258,6 +54578,16 @@
       "feed_url": "https://comune.santamarinella.rm.it/feed/",
       "geo_restricted": true,
       "cms": "WordPress"
+    },
+    {
+      "slug": "santa-marinella-albo-pretorio",
+      "title": "Albo Pretorio Comune di Santa Marinella",
+      "province": "RM",
+      "url": "https://cloud.urbi.it/urbi/progs/urp/ur1ME001.sto?w3cbt=S&DB_NAME=n1200865",
+      "max_items": 20,
+      "mode": "albo_html",
+      "region": "Lazio",
+      "cms": "Urbi (PA Digitale)"
     },
     {
       "slug": "segni",
@@ -53369,6 +54699,16 @@
       "mode": "bootstrap_html",
       "geo_restricted": true,
       "cms": "WordPress"
+    },
+    {
+      "slug": "zagarolo-albo-pretorio",
+      "title": "Albo Pretorio Comune di Zagarolo",
+      "province": "RM",
+      "url": "https://servizionline.comune.zagarolo.rm.it/urbi/progs/urp/ur1ME001.sto?w3cbt=S&DB_NAME=n201036",
+      "max_items": 20,
+      "mode": "albo_html",
+      "region": "Lazio",
+      "cms": "Urbi (PA Digitale)"
     },
     {
       "slug": "acquapendente",
@@ -53592,6 +54932,16 @@
       "cms": "WordPress"
     },
     {
+      "slug": "caprarola-albo-pretorio",
+      "title": "Albo Pretorio Comune di Caprarola",
+      "province": "VT",
+      "url": "https://servizionline.comune.caprarola.vt.it/urbi/progs/urp/ur1ME001.sto?w3cbt=S&DB_NAME=n1200939",
+      "max_items": 20,
+      "mode": "albo_html",
+      "region": "Lazio",
+      "cms": "Urbi (PA Digitale)"
+    },
+    {
       "slug": "carbognano",
       "title": "Novità Comune di Carbognano",
       "region": "Lazio",
@@ -53621,6 +54971,16 @@
       "feed_url": "https://comune.castelsantelia.vt.it/feed/",
       "geo_restricted": true,
       "cms": "WordPress"
+    },
+    {
+      "slug": "castel-sant-elia-albo-pretorio",
+      "title": "Albo Pretorio Comune di Castel Sant'Elia",
+      "province": "VT",
+      "url": "https://servizionline.comune.castelsantelia.vt.it/urbi/progs/urp/ur1ME001.sto?w3cbt=S&DB_NAME=n1201549",
+      "max_items": 20,
+      "mode": "albo_html",
+      "region": "Lazio",
+      "cms": "Urbi (PA Digitale)"
     },
     {
       "slug": "castiglione-in-teverina",
@@ -53674,6 +55034,16 @@
       "cms": "WordPress"
     },
     {
+      "slug": "civita-castellana-albo-pretorio",
+      "title": "Albo Pretorio Comune di Civita Castellana",
+      "province": "VT",
+      "url": "https://cloud.urbi.it/urbi/progs/urp/ur1ME001.sto?w3cbt=S&DB_NAME=wt00037804",
+      "max_items": 20,
+      "mode": "albo_html",
+      "region": "Lazio",
+      "cms": "Urbi (PA Digitale)"
+    },
+    {
       "slug": "corchiano",
       "title": "Novità Comune di Corchiano",
       "region": "Lazio",
@@ -53685,6 +55055,16 @@
       "cms": "WordPress"
     },
     {
+      "slug": "corchiano-albo-pretorio",
+      "title": "Albo Pretorio Comune di Corchiano",
+      "province": "VT",
+      "url": "https://cloud.urbi.it/urbi/progs/urp/ur1ME001.sto?w3cbt=S&DB_NAME=wt00039396",
+      "max_items": 20,
+      "mode": "albo_html",
+      "region": "Lazio",
+      "cms": "Urbi (PA Digitale)"
+    },
+    {
       "slug": "fabrica-di-roma",
       "title": "Novità Comune di Fabrica di Roma",
       "region": "Lazio",
@@ -53693,6 +55073,16 @@
       "max_items": 30,
       "mode": "bootstrap_html",
       "cms": "Kibernetes"
+    },
+    {
+      "slug": "fabrica-di-roma-albo-pretorio",
+      "title": "Albo Pretorio Comune di Fabrica di Roma",
+      "province": "VT",
+      "url": "https://cloud.urbi.it/urbi/progs/urp/ur1ME001.sto?w3cbt=S&DB_NAME=n1201630",
+      "max_items": 20,
+      "mode": "albo_html",
+      "region": "Lazio",
+      "cms": "Urbi (PA Digitale)"
     },
     {
       "slug": "faleria",
@@ -53807,6 +55197,16 @@
       "cms": "WordPress"
     },
     {
+      "slug": "montalto-di-castro-albo-pretorio",
+      "title": "Albo Pretorio Comune di Montalto di Castro",
+      "province": "VT",
+      "url": "https://servizionline.comune.montaltodicastro.vt.it/urbi/progs/urp/ur1ME001.sto?w3cbt=S&DB_NAME=n1200505",
+      "max_items": 20,
+      "mode": "albo_html",
+      "region": "Lazio",
+      "cms": "Urbi (PA Digitale)"
+    },
+    {
       "slug": "monte-romano",
       "title": "Novità Comune di Monte Romano",
       "region": "Lazio",
@@ -53816,6 +55216,16 @@
       "feed_url": "https://comune.monteromano.vt.it/feed/",
       "geo_restricted": true,
       "cms": "WordPress"
+    },
+    {
+      "slug": "monte-romano-albo-pretorio",
+      "title": "Albo Pretorio Comune di Monte Romano",
+      "province": "VT",
+      "url": "https://cloud.urbi.it/urbi/progs/urp/ur1ME001.sto?w3cbt=S&DB_NAME=n1200866",
+      "max_items": 20,
+      "mode": "albo_html",
+      "region": "Lazio",
+      "cms": "Urbi (PA Digitale)"
     },
     {
       "slug": "montefiascone",
@@ -53939,6 +55349,16 @@
       "cms": "WordPress"
     },
     {
+      "slug": "soriano-nel-cimino-albo-pretorio",
+      "title": "Albo Pretorio Comune di Soriano nel Cimino",
+      "province": "VT",
+      "url": "https://cloud.urbi.it/urbi/progs/urp/ur1ME001.sto?w3cbt=S&DB_NAME=n1200674",
+      "max_items": 20,
+      "mode": "albo_html",
+      "region": "Lazio",
+      "cms": "Urbi (PA Digitale)"
+    },
+    {
       "slug": "sutri",
       "title": "Novità Comune di Sutri",
       "region": "Lazio",
@@ -53948,6 +55368,16 @@
       "feed_url": "https://comune.sutri.vt.it/feed/",
       "geo_restricted": true,
       "cms": "WordPress"
+    },
+    {
+      "slug": "sutri-albo-pretorio",
+      "title": "Albo Pretorio Comune di Sutri",
+      "province": "VT",
+      "url": "https://servizionline.comune.sutri.vt.it/urbi/progs/urp/ur1ME001.sto?w3cbt=S&DB_NAME=n90375",
+      "max_items": 20,
+      "mode": "albo_html",
+      "region": "Lazio",
+      "cms": "Urbi (PA Digitale)"
     },
     {
       "slug": "tarquinia",
@@ -53980,6 +55410,16 @@
       "cms": "WordPress"
     },
     {
+      "slug": "tessennano-albo-pretorio",
+      "title": "Albo Pretorio Comune di Tessennano",
+      "province": "VT",
+      "url": "https://asp.urbi.it/urbi/progs/urp/ur1ME001.sto?w3cbt=S&DB_NAME=n1201789",
+      "max_items": 20,
+      "mode": "albo_html",
+      "region": "Lazio",
+      "cms": "Urbi (PA Digitale)"
+    },
+    {
       "slug": "tuscania",
       "title": "Novità Comune di Tuscania",
       "region": "Lazio",
@@ -54009,6 +55449,16 @@
       "feed_url": "https://comune.vejano.vt.it/feed/",
       "geo_restricted": true,
       "cms": "WordPress"
+    },
+    {
+      "slug": "vejano-albo-pretorio",
+      "title": "Albo Pretorio Comune di Vejano",
+      "province": "VT",
+      "url": "https://servizionline.comune.vejano.vt.it/urbi/progs/urp/ur1ME001.sto?w3cbt=S&DB_NAME=wt00035314",
+      "max_items": 20,
+      "mode": "albo_html",
+      "region": "Lazio",
+      "cms": "Urbi (PA Digitale)"
     },
     {
       "slug": "vetralla",
@@ -54060,6 +55510,16 @@
       "feed_url": "https://comune.viterbo.it/feed/",
       "geo_restricted": true,
       "cms": "WordPress"
+    },
+    {
+      "slug": "viterbo-albo-pretorio",
+      "title": "Albo Pretorio Comune di Viterbo",
+      "province": "VT",
+      "url": "https://servizionline.comune.viterbo.it/urbi/progs/urp/ur1ME001.sto?w3cbt=S&DB_NAME=wt00033418",
+      "max_items": 20,
+      "mode": "albo_html",
+      "region": "Lazio",
+      "cms": "Urbi (PA Digitale)"
     },
     {
       "slug": "provincia-del-medio-campidano",
@@ -55007,6 +56467,16 @@
       "max_items": 30,
       "mode": "bootstrap_html",
       "cms": "WordPress"
+    },
+    {
+      "slug": "carbonia-albo-pretorio",
+      "title": "Albo Pretorio Comune di Carbonia",
+      "province": "CI",
+      "url": "https://cloud.urbi.it/urbi/progs/urp/ur1ME001.sto?w3cbt=S&DB_NAME=n200411",
+      "max_items": 20,
+      "mode": "albo_html",
+      "region": "Sardegna",
+      "cms": "Urbi (PA Digitale)"
     },
     {
       "slug": "carloforte",
@@ -57951,6 +59421,16 @@
       "cms": "Municipium (Maggioli)"
     },
     {
+      "slug": "campobello-di-licata-albo-pretorio",
+      "title": "Albo Pretorio Comune di Campobello di Licata",
+      "province": "AG",
+      "url": "https://cloud.urbi.it/urbi/progs/urp/ur1ME001.sto?w3cbt=S&DB_NAME=n200119",
+      "max_items": 20,
+      "mode": "albo_html",
+      "region": "Sicilia",
+      "cms": "Urbi (PA Digitale)"
+    },
+    {
       "slug": "canicatti",
       "title": "Novità Comune di Canicatti'",
       "region": "Sicilia",
@@ -58050,6 +59530,16 @@
       "feed_url": "https://comune.favara.ag.it/feed/",
       "geo_restricted": true,
       "cms": "WordPress"
+    },
+    {
+      "slug": "favara-albo-pretorio",
+      "title": "Albo Pretorio Comune di Favara",
+      "province": "AG",
+      "url": "https://servizionline.comune.favara.ag.it/urbi/progs/urp/ur1ME001.sto?w3cbt=S&DB_NAME=wt00037115",
+      "max_items": 20,
+      "mode": "albo_html",
+      "region": "Sicilia",
+      "cms": "Urbi (PA Digitale)"
     },
     {
       "slug": "joppolo-giancaxio",
@@ -58206,6 +59696,16 @@
       "cms": "WordPress"
     },
     {
+      "slug": "naro-albo-pretorio",
+      "title": "Albo Pretorio Comune di Naro",
+      "province": "AG",
+      "url": "https://servizionline.comune.naro.ag.it/urbi/progs/urp/ur1ME001.sto?w3cbt=S&DB_NAME=n200490",
+      "max_items": 20,
+      "mode": "albo_html",
+      "region": "Sicilia",
+      "cms": "Urbi (PA Digitale)"
+    },
+    {
       "slug": "porto-empedocle",
       "title": "Novità Comune di Porto Empedocle",
       "region": "Sicilia",
@@ -58244,6 +59744,16 @@
       "mode": "native_rss",
       "feed_url": "https://www.comune.ravanusa.ag.it/feed/",
       "cms": "WordPress"
+    },
+    {
+      "slug": "ravanusa-albo-pretorio",
+      "title": "Albo Pretorio Comune di Ravanusa",
+      "province": "AG",
+      "url": "https://servizi.comune.ravanusa.ag.it/urbi/progs/urp/ur1ME001.sto?w3cbt=S&DB_NAME=n1200698",
+      "max_items": 20,
+      "mode": "albo_html",
+      "region": "Sicilia",
+      "cms": "Urbi (PA Digitale)"
     },
     {
       "slug": "realmonte",
@@ -58306,6 +59816,16 @@
       "cms": "WordPress"
     },
     {
+      "slug": "san-biagio-platani-albo-pretorio",
+      "title": "Albo Pretorio Comune di San Biagio Platani",
+      "province": "AG",
+      "url": "https://cloud.urbi.it/urbi/progs/urp/ur1ME001.sto?w3cbt=S&DB_NAME=wt00035339",
+      "max_items": 20,
+      "mode": "albo_html",
+      "region": "Sicilia",
+      "cms": "Urbi (PA Digitale)"
+    },
+    {
       "slug": "san-giovanni-gemini",
       "title": "Novità Comune di San Giovanni Gemini",
       "region": "Sicilia",
@@ -58344,6 +59864,16 @@
       "mode": "native_rss",
       "feed_url": "https://www.comune.santamargheritadibelice.ag.it/feed/",
       "cms": "WordPress"
+    },
+    {
+      "slug": "santa-margherita-di-belice-albo-pretorio",
+      "title": "Albo Pretorio Comune di Santa Margherita di Belice",
+      "province": "AG",
+      "url": "https://cloud.urbi.it/urbi/progs/urp/ur1ME001.sto?w3cbt=S&DB_NAME=wt00033773",
+      "max_items": 20,
+      "mode": "albo_html",
+      "region": "Sicilia",
+      "cms": "Urbi (PA Digitale)"
     },
     {
       "slug": "santo-stefano-quisquina",
@@ -58385,6 +59915,16 @@
       "feed_url": "https://comune.villafrancasicula.ag.it/feed/",
       "geo_restricted": true,
       "cms": "WordPress"
+    },
+    {
+      "slug": "villafranca-sicula-albo-pretorio",
+      "title": "Albo Pretorio Comune di Villafranca Sicula",
+      "province": "AG",
+      "url": "https://servizionline.comune.villafrancasicula.ag.it/urbi/progs/urp/ur1ME001.sto?w3cbt=S&DB_NAME=wt00033035",
+      "max_items": 20,
+      "mode": "albo_html",
+      "region": "Sicilia",
+      "cms": "Urbi (PA Digitale)"
     },
     {
       "slug": "acquaviva-platani",
@@ -58828,6 +60368,16 @@
       "cms": "WordPress"
     },
     {
+      "slug": "bronte-albo-pretorio",
+      "title": "Albo Pretorio Comune di Bronte",
+      "province": "CT",
+      "url": "https://servizionline.comune.bronte.ct.it/urbi/progs/urp/ur1ME001.sto?w3cbt=S&DB_NAME=wt00036829",
+      "max_items": 20,
+      "mode": "albo_html",
+      "region": "Sicilia",
+      "cms": "Urbi (PA Digitale)"
+    },
+    {
       "slug": "calatabiano",
       "title": "Novità Comune di Calatabiano",
       "region": "Sicilia",
@@ -58857,6 +60407,16 @@
       "feed_url": "https://comune.camporotondoetneo.ct.it/feed/",
       "geo_restricted": true,
       "cms": "WordPress"
+    },
+    {
+      "slug": "camporotondo-etneo-albo-pretorio",
+      "title": "Albo Pretorio Comune di Camporotondo Etneo",
+      "province": "CT",
+      "url": "https://servizionline.comune.camporotondoetneo.ct.it/urbi/progs/urp/ur1ME001.sto?w3cbt=S&DB_NAME=wt00029826",
+      "max_items": 20,
+      "mode": "albo_html",
+      "region": "Sicilia",
+      "cms": "Urbi (PA Digitale)"
     },
     {
       "slug": "castel-di-iudica",
@@ -58908,6 +60468,16 @@
       "mode": "bootstrap_html",
       "geo_restricted": true,
       "cms": "WordPress"
+    },
+    {
+      "slug": "catania-albo-pretorio",
+      "title": "Albo Pretorio Comune di Catania",
+      "province": "CT",
+      "url": "https://servizionline.comune.catania.it/urbi/progs/urp/ur1ME001.sto?w3cbt=S&DB_NAME=wt00041571",
+      "max_items": 20,
+      "mode": "albo_html",
+      "region": "Sicilia",
+      "cms": "Urbi (PA Digitale)"
     },
     {
       "slug": "fiumefreddo-di-sicilia",
@@ -59260,6 +60830,16 @@
       "feed_url": "https://comune.raddusa.ct.it/feed/",
       "geo_restricted": true,
       "cms": "WordPress"
+    },
+    {
+      "slug": "raddusa-albo-pretorio",
+      "title": "Albo Pretorio Comune di Raddusa",
+      "province": "CT",
+      "url": "https://cloud.urbi.it/urbi/progs/urp/ur1ME001.sto?w3cbt=S&DB_NAME=wt00033754",
+      "max_items": 20,
+      "mode": "albo_html",
+      "region": "Sicilia",
+      "cms": "Urbi (PA Digitale)"
     },
     {
       "slug": "ragalna",
@@ -60208,6 +61788,16 @@
       "mode": "native_rss",
       "feed_url": "https://comune.fiumedinisi.me.it/feed/",
       "cms": "WordPress"
+    },
+    {
+      "slug": "fiumedinisi-albo-pretorio",
+      "title": "Albo Pretorio Comune di Fiumedinisi",
+      "province": "ME",
+      "url": "https://cloud.urbi.it/urbi/progs/urp/ur1ME001.sto?w3cbt=S&DB_NAME=wt00039540",
+      "max_items": 20,
+      "mode": "albo_html",
+      "region": "Sicilia",
+      "cms": "Urbi (PA Digitale)"
     },
     {
       "slug": "floresta",
@@ -61592,6 +63182,16 @@
       "cms": "WordPress"
     },
     {
+      "slug": "bolognetta-albo-pretorio",
+      "title": "Albo Pretorio Comune di Bolognetta",
+      "province": "PA",
+      "url": "https://servizionline.comune.bolognetta.pa.it/urbi/progs/urp/ur1ME001.sto?w3cbt=S&DB_NAME=wt00037934",
+      "max_items": 20,
+      "mode": "albo_html",
+      "region": "Sicilia",
+      "cms": "Urbi (PA Digitale)"
+    },
+    {
       "slug": "bompietro",
       "title": "Novità Comune di Bompietro",
       "region": "Sicilia",
@@ -61970,6 +63570,16 @@
       "cms": "WordPress"
     },
     {
+      "slug": "contessa-entellina-albo-pretorio",
+      "title": "Albo Pretorio Comune di Contessa Entellina",
+      "province": "PA",
+      "url": "https://servizionline.comune.contessaentellina.pa.it/urbi/progs/urp/ur1ME001.sto?w3cbt=S&DB_NAME=wt00033459",
+      "max_items": 20,
+      "mode": "albo_html",
+      "region": "Sicilia",
+      "cms": "Urbi (PA Digitale)"
+    },
+    {
       "slug": "corleone",
       "title": "Novità Comune di Corleone",
       "region": "Sicilia",
@@ -61979,6 +63589,16 @@
       "feed_url": "https://comune.corleone.pa.it/feed/",
       "geo_restricted": true,
       "cms": "WordPress"
+    },
+    {
+      "slug": "corleone-albo-pretorio",
+      "title": "Albo Pretorio Comune di Corleone",
+      "province": "PA",
+      "url": "https://cloud.urbi.it/urbi/progs/urp/ur1ME001.sto?w3cbt=S&DB_NAME=wt00032263",
+      "max_items": 20,
+      "mode": "albo_html",
+      "region": "Sicilia",
+      "cms": "Urbi (PA Digitale)"
     },
     {
       "slug": "ficarazzi",
@@ -62060,6 +63680,16 @@
       "feed_url": "https://comune.godrano.pa.it/feed/",
       "geo_restricted": true,
       "cms": "WordPress"
+    },
+    {
+      "slug": "godrano-albo-pretorio",
+      "title": "Albo Pretorio Comune di Godrano",
+      "province": "PA",
+      "url": "https://cloud.urbi.it/urbi/progs/urp/ur1ME001.sto?w3cbt=S&DB_NAME=wt00037019",
+      "max_items": 20,
+      "mode": "albo_html",
+      "region": "Sicilia",
+      "cms": "Urbi (PA Digitale)"
     },
     {
       "slug": "isnello",
@@ -62154,6 +63784,17 @@
       "cms": "WordPress"
     },
     {
+      "slug": "mezzojuso-albo-pretorio",
+      "title": "Albo Pretorio Comune di Mezzojuso",
+      "province": "PA",
+      "url": "https://servizionline.comune.mezzojuso.pa.it/urbi/progs/urp/ur1ME001.sto?w3cbt=S&DB_NAME=wt00032893",
+      "max_items": 20,
+      "mode": "albo_html",
+      "region": "Sicilia",
+      "cms": "Urbi (PA Digitale)",
+      "geo_restricted": true
+    },
+    {
       "slug": "misilmeri",
       "title": "Novità Comune di Misilmeri",
       "region": "Sicilia",
@@ -62223,6 +63864,16 @@
       "mode": "native_rss",
       "feed_url": "https://www.comune.montemaggiorebelsito.pa.it/?format=feed&type=rss",
       "cms": "Unidentified"
+    },
+    {
+      "slug": "montemaggiore-belsito-albo-pretorio",
+      "title": "Albo Pretorio Comune di Montemaggiore Belsito",
+      "province": "PA",
+      "url": "https://cloud.urbi.it/urbi/progs/urp/ur1ME001.sto?w3cbt=S&DB_NAME=wt00041349",
+      "max_items": 20,
+      "mode": "albo_html",
+      "region": "Sicilia",
+      "cms": "Urbi (PA Digitale)"
     },
     {
       "slug": "palazzo-adriano",
@@ -62922,6 +64573,16 @@
       "cms": "WordPress"
     },
     {
+      "slug": "carlentini-albo-pretorio",
+      "title": "Albo Pretorio Comune di Carlentini",
+      "province": "SR",
+      "url": "https://servizionline.comune.carlentini.sr.it/urbi/progs/urp/ur1ME001.sto?w3cbt=S&DB_NAME=wt00034194",
+      "max_items": 20,
+      "mode": "albo_html",
+      "region": "Sicilia",
+      "cms": "Urbi (PA Digitale)"
+    },
+    {
       "slug": "cassaro",
       "title": "Novità Comune di Cassaro",
       "region": "Sicilia",
@@ -62930,6 +64591,16 @@
       "mode": "native_rss",
       "feed_url": "https://www.comune.cassaro.sr.it/feed/",
       "cms": "WordPress"
+    },
+    {
+      "slug": "cassaro-albo-pretorio",
+      "title": "Albo Pretorio Comune di Cassaro",
+      "province": "SR",
+      "url": "https://cloud.urbi.it/urbi/progs/urp/ur1ME001.sto?w3cbt=S&DB_NAME=n93109",
+      "max_items": 20,
+      "mode": "albo_html",
+      "region": "Sicilia",
+      "cms": "Urbi (PA Digitale)"
     },
     {
       "slug": "ferla",
@@ -62961,6 +64632,16 @@
       "mode": "native_rss",
       "feed_url": "https://www.comune.floridia.sr.it/feed/",
       "cms": "WordPress"
+    },
+    {
+      "slug": "floridia-albo-pretorio",
+      "title": "Albo Pretorio Comune di Floridia",
+      "province": "SR",
+      "url": "https://cloud.urbi.it/urbi/progs/urp/ur1ME001.sto?w3cbt=S&DB_NAME=floridia",
+      "max_items": 20,
+      "mode": "albo_html",
+      "region": "Sicilia",
+      "cms": "Urbi (PA Digitale)"
     },
     {
       "slug": "francofonte",
@@ -63072,6 +64753,16 @@
       "feed_url": "https://comune.priologargallo.sr.it/feed/",
       "geo_restricted": true,
       "cms": "WordPress"
+    },
+    {
+      "slug": "priolo-gargallo-albo-pretorio",
+      "title": "Albo Pretorio Comune di Priolo Gargallo",
+      "province": "SR",
+      "url": "https://servizionline.comune.priologargallo.sr.it/urbi/progs/urp/ur1ME001.sto?w3cbt=S&DB_NAME=wt00032598",
+      "max_items": 20,
+      "mode": "albo_html",
+      "region": "Sicilia",
+      "cms": "Urbi (PA Digitale)"
     },
     {
       "slug": "rosolini",
@@ -63999,6 +65690,16 @@
       "cms": "Drupal"
     },
     {
+      "slug": "bagnatica-albo-pretorio",
+      "title": "Albo Pretorio Comune di Bagnatica",
+      "province": "BG",
+      "url": "https://cloud.urbi.it/urbi/progs/urp/ur1ME001.sto?w3cbt=S&DB_NAME=n1241579",
+      "max_items": 20,
+      "mode": "albo_html",
+      "region": "Lombardia",
+      "cms": "Urbi (PA Digitale)"
+    },
+    {
       "slug": "bariano",
       "title": "Novità Comune di Bariano",
       "region": "Lombardia",
@@ -64207,6 +65908,16 @@
       "max_items": 30,
       "mode": "bootstrap_html",
       "cms": "MyCity"
+    },
+    {
+      "slug": "borgo-di-terzo-albo-pretorio",
+      "title": "Albo Pretorio Comune di Borgo di Terzo",
+      "province": "BG",
+      "url": "https://cloud.urbi.it/urbi/progs/urp/ur1ME001.sto?w3cbt=S&DB_NAME=n1200399",
+      "max_items": 20,
+      "mode": "albo_html",
+      "region": "Lombardia",
+      "cms": "Urbi (PA Digitale)"
     },
     {
       "slug": "bottanuco",
@@ -68040,6 +69751,16 @@
       "cms": "WordPress"
     },
     {
+      "slug": "cazzago-san-martino-albo-pretorio",
+      "title": "Albo Pretorio Comune di Cazzago San Martino",
+      "province": "BS",
+      "url": "https://cloud.urbi.it/urbi/progs/urp/ur1ME001.sto?w3cbt=S&DB_NAME=n1200468",
+      "max_items": 20,
+      "mode": "albo_html",
+      "region": "Lombardia",
+      "cms": "Urbi (PA Digitale)"
+    },
+    {
       "slug": "cedegolo",
       "title": "Novità Comune di Cedegolo",
       "region": "Lombardia",
@@ -70660,6 +72381,16 @@
       "cms": "MyCity"
     },
     {
+      "slug": "appiano-gentile-albo-pretorio",
+      "title": "Albo Pretorio Comune di Appiano Gentile",
+      "province": "CO",
+      "url": "https://cloud.urbi.it/urbi/progs/urp/ur1ME001.sto?w3cbt=S&DB_NAME=n200538",
+      "max_items": 20,
+      "mode": "albo_html",
+      "region": "Lombardia",
+      "cms": "Urbi (PA Digitale)"
+    },
+    {
       "slug": "argegno",
       "title": "Novità Comune di Argegno",
       "region": "Lombardia",
@@ -70768,6 +72499,16 @@
       "mode": "native_rss",
       "feed_url": "https://www.comune.benelario.co.it/feed/",
       "cms": "WordPress"
+    },
+    {
+      "slug": "bene-lario-albo-pretorio",
+      "title": "Albo Pretorio Comune di Bene Lario",
+      "province": "CO",
+      "url": "https://cloud.urbi.it/urbi/progs/urp/ur1ME001.sto?w3cbt=S&DB_NAME=benelar",
+      "max_items": 20,
+      "mode": "albo_html",
+      "region": "Lombardia",
+      "cms": "Urbi (PA Digitale)"
     },
     {
       "slug": "blessagno",
@@ -71188,6 +72929,16 @@
       "mode": "native_rss",
       "feed_url": "https://www.comune.cavargna.co.it/feed/",
       "cms": "WordPress"
+    },
+    {
+      "slug": "cavargna-albo-pretorio",
+      "title": "Albo Pretorio Comune di Cavargna",
+      "province": "CO",
+      "url": "https://cloud.urbi.it/urbi/progs/urp/ur1ME001.sto?w3cbt=S&DB_NAME=cavargna",
+      "max_items": 20,
+      "mode": "albo_html",
+      "region": "Lombardia",
+      "cms": "Urbi (PA Digitale)"
     },
     {
       "slug": "cerano-d-intelvi",
@@ -72280,6 +74031,16 @@
       "cms": "WordPress"
     },
     {
+      "slug": "porlezza-albo-pretorio",
+      "title": "Albo Pretorio Comune di Porlezza",
+      "province": "CO",
+      "url": "https://cloud.urbi.it/urbi/progs/urp/ur1ME001.sto?w3cbt=S&DB_NAME=porlezza",
+      "max_items": 20,
+      "mode": "albo_html",
+      "region": "Lombardia",
+      "cms": "Urbi (PA Digitale)"
+    },
+    {
       "slug": "proserpio",
       "title": "Novità Comune di Proserpio",
       "region": "Lombardia",
@@ -72400,6 +74161,16 @@
       "cms": "WordPress"
     },
     {
+      "slug": "san-bartolomeo-val-cavargna-albo-pretorio",
+      "title": "Albo Pretorio Comune di San Bartolomeo Val Cavargna",
+      "province": "CO",
+      "url": "https://cloud.urbi.it/urbi/progs/urp/ur1ME001.sto?w3cbt=S&DB_NAME=sbartoca",
+      "max_items": 20,
+      "mode": "albo_html",
+      "region": "Lombardia",
+      "cms": "Urbi (PA Digitale)"
+    },
+    {
       "slug": "san-fermo-della-battaglia",
       "title": "Novità Comune di San Fermo della Battaglia",
       "region": "Lombardia",
@@ -72428,6 +74199,16 @@
       "mode": "native_rss",
       "feed_url": "https://www.comune.sannazzarovalcavargna.co.it/feed/",
       "cms": "WordPress"
+    },
+    {
+      "slug": "san-nazzaro-val-cavargna-albo-pretorio",
+      "title": "Albo Pretorio Comune di San Nazzaro Val Cavargna",
+      "province": "CO",
+      "url": "https://cloud.urbi.it/urbi/progs/urp/ur1ME001.sto?w3cbt=S&DB_NAME=snazzaro",
+      "max_items": 20,
+      "mode": "albo_html",
+      "region": "Lombardia",
+      "cms": "Urbi (PA Digitale)"
     },
     {
       "slug": "san-siro",
@@ -72650,6 +74431,16 @@
       "cms": "WordPress"
     },
     {
+      "slug": "val-rezzo-albo-pretorio",
+      "title": "Albo Pretorio Comune di Val Rezzo",
+      "province": "CO",
+      "url": "https://cloud.urbi.it/urbi/progs/urp/ur1ME001.sto?w3cbt=S&DB_NAME=n74100",
+      "max_items": 20,
+      "mode": "albo_html",
+      "region": "Lombardia",
+      "cms": "Urbi (PA Digitale)"
+    },
+    {
       "slug": "valmorea",
       "title": "Novità Comune di Valmorea",
       "region": "Lombardia",
@@ -72678,6 +74469,16 @@
       "mode": "native_rss",
       "feed_url": "https://www.comune.valsolda.co.it/feed/",
       "cms": "WordPress"
+    },
+    {
+      "slug": "valsolda-albo-pretorio",
+      "title": "Albo Pretorio Comune di Valsolda",
+      "province": "CO",
+      "url": "https://cloud.urbi.it/urbi/progs/urp/ur1ME001.sto?w3cbt=S&DB_NAME=valsolda",
+      "max_items": 20,
+      "mode": "albo_html",
+      "region": "Lombardia",
+      "cms": "Urbi (PA Digitale)"
     },
     {
       "slug": "veleso",
@@ -73130,6 +74931,16 @@
       "cms": "Drupal"
     },
     {
+      "slug": "castelleone-albo-pretorio",
+      "title": "Albo Pretorio Comune di Castelleone",
+      "province": "CR",
+      "url": "https://cloud.urbi.it/urbi/progs/urp/ur1ME001.sto?w3cbt=S&DB_NAME=l1200054",
+      "max_items": 20,
+      "mode": "albo_html",
+      "region": "Lombardia",
+      "cms": "Urbi (PA Digitale)"
+    },
+    {
       "slug": "castelverde",
       "title": "Novità Comune di Castelverde",
       "region": "Lombardia",
@@ -73368,6 +75179,16 @@
       "mode": "native_rss",
       "feed_url": "https://www.comune.fiesco.cr.it/it-it/feed-rss/regolamenti",
       "cms": "ComWeb (ePublic)"
+    },
+    {
+      "slug": "fiesco-albo-pretorio",
+      "title": "Albo Pretorio Comune di Fiesco",
+      "province": "CR",
+      "url": "https://cloud.urbi.it/urbi/progs/urp/ur1ME001.sto?w3cbt=S&DB_NAME=n1200285",
+      "max_items": 20,
+      "mode": "albo_html",
+      "region": "Lombardia",
+      "cms": "Urbi (PA Digitale)"
     },
     {
       "slug": "gabbioneta-binanuova",
@@ -74500,6 +76321,16 @@
       "cms": "Drupal"
     },
     {
+      "slug": "calco-albo-pretorio",
+      "title": "Albo Pretorio Comune di Calco",
+      "province": "LC",
+      "url": "https://cloud.urbi.it/urbi/progs/urp/ur1ME001.sto?w3cbt=S&DB_NAME=n200238",
+      "max_items": 20,
+      "mode": "albo_html",
+      "region": "Lombardia",
+      "cms": "Urbi (PA Digitale)"
+    },
+    {
       "slug": "calolziocorte",
       "title": "Novità Comune di Calolziocorte",
       "region": "Lombardia",
@@ -74508,6 +76339,16 @@
       "max_items": 30,
       "mode": "opencity_api",
       "cms": "OpenCity Italia"
+    },
+    {
+      "slug": "calolziocorte-albo-pretorio",
+      "title": "Albo Pretorio Comune di Calolziocorte",
+      "province": "LC",
+      "url": "https://cloud.urbi.it/urbi/progs/urp/ur1ME001.sto?w3cbt=S&DB_NAME=n200297",
+      "max_items": 20,
+      "mode": "albo_html",
+      "region": "Lombardia",
+      "cms": "Urbi (PA Digitale)"
     },
     {
       "slug": "carenno",
@@ -74520,6 +76361,16 @@
       "cms": "OpenCity Italia"
     },
     {
+      "slug": "carenno-albo-pretorio",
+      "title": "Albo Pretorio Comune di Carenno",
+      "province": "LC",
+      "url": "https://cloud.urbi.it/urbi/progs/urp/ur1ME001.sto?w3cbt=S&DB_NAME=n200269",
+      "max_items": 20,
+      "mode": "albo_html",
+      "region": "Lombardia",
+      "cms": "Urbi (PA Digitale)"
+    },
+    {
       "slug": "casargo",
       "title": "Novità Comune di Casargo",
       "region": "Lombardia",
@@ -74528,6 +76379,16 @@
       "max_items": 30,
       "mode": "opencity_api",
       "cms": "OpenCity Italia"
+    },
+    {
+      "slug": "casargo-albo-pretorio",
+      "title": "Albo Pretorio Comune di Casargo",
+      "province": "LC",
+      "url": "https://cloud.urbi.it/urbi/progs/urp/ur1ME001.sto?w3cbt=S&DB_NAME=n200809",
+      "max_items": 20,
+      "mode": "albo_html",
+      "region": "Lombardia",
+      "cms": "Urbi (PA Digitale)"
     },
     {
       "slug": "casatenovo",
@@ -74840,6 +76701,16 @@
       "cms": "OpenCity Italia"
     },
     {
+      "slug": "esino-lario-albo-pretorio",
+      "title": "Albo Pretorio Comune di Esino Lario",
+      "province": "LC",
+      "url": "https://cloud.urbi.it/urbi/progs/urp/ur1ME001.sto?w3cbt=S&DB_NAME=n200817",
+      "max_items": 20,
+      "mode": "albo_html",
+      "region": "Lombardia",
+      "cms": "Urbi (PA Digitale)"
+    },
+    {
       "slug": "galbiate",
       "title": "Novità Comune di Galbiate",
       "region": "Lombardia",
@@ -74930,6 +76801,16 @@
       "cms": "OpenCity Italia"
     },
     {
+      "slug": "la-valletta-brianza-albo-pretorio",
+      "title": "Albo Pretorio Comune di La Valletta Brianza",
+      "province": "LC",
+      "url": "https://asp.urbi.it/urbi/progs/urp/ur1ME001.sto?w3cbt=S&DB_NAME=n1200893",
+      "max_items": 20,
+      "mode": "albo_html",
+      "region": "Lombardia",
+      "cms": "Urbi (PA Digitale)"
+    },
+    {
       "slug": "lecco",
       "title": "Novità Comune di Lecco",
       "region": "Lombardia",
@@ -74958,6 +76839,16 @@
       "max_items": 30,
       "mode": "opencity_api",
       "cms": "OpenCity Italia"
+    },
+    {
+      "slug": "lierna-albo-pretorio",
+      "title": "Albo Pretorio Comune di Lierna",
+      "province": "LC",
+      "url": "https://cloud.urbi.it/urbi/progs/urp/ur1ME001.sto?w3cbt=S&DB_NAME=n1200888",
+      "max_items": 20,
+      "mode": "albo_html",
+      "region": "Lombardia",
+      "cms": "Urbi (PA Digitale)"
     },
     {
       "slug": "lomagna",
@@ -75008,6 +76899,16 @@
       "mode": "native_rss",
       "feed_url": "https://www.comune.mandello.lc.it/it-it/feed-rss/regolamenti",
       "cms": "ComWeb (ePublic)"
+    },
+    {
+      "slug": "mandello-del-lario-albo-pretorio",
+      "title": "Albo Pretorio Comune di Mandello del Lario",
+      "province": "LC",
+      "url": "https://cloud.urbi.it/urbi/progs/urp/ur1ME001.sto?w3cbt=S&DB_NAME=mandel",
+      "max_items": 20,
+      "mode": "albo_html",
+      "region": "Lombardia",
+      "cms": "Urbi (PA Digitale)"
     },
     {
       "slug": "margno",
@@ -75098,6 +76999,16 @@
       "max_items": 30,
       "mode": "opencity_api",
       "cms": "OpenCity Italia"
+    },
+    {
+      "slug": "monte-marenzo-albo-pretorio",
+      "title": "Albo Pretorio Comune di Monte Marenzo",
+      "province": "LC",
+      "url": "https://cloud.urbi.it/urbi/progs/urp/ur1ME001.sto?w3cbt=S&DB_NAME=n201255",
+      "max_items": 20,
+      "mode": "albo_html",
+      "region": "Lombardia",
+      "cms": "Urbi (PA Digitale)"
     },
     {
       "slug": "montevecchia",
@@ -75250,6 +77161,16 @@
       "cms": "Drupal"
     },
     {
+      "slug": "paderno-d-adda-albo-pretorio",
+      "title": "Albo Pretorio Comune di Paderno D'Adda",
+      "province": "LC",
+      "url": "https://cloud.urbi.it/urbi/progs/urp/ur1ME001.sto?w3cbt=S&DB_NAME=n200565",
+      "max_items": 20,
+      "mode": "albo_html",
+      "region": "Lombardia",
+      "cms": "Urbi (PA Digitale)"
+    },
+    {
       "slug": "pagnona",
       "title": "Novità Comune di Pagnona",
       "region": "Lombardia",
@@ -75280,6 +77201,16 @@
       "cms": "OpenCity Italia"
     },
     {
+      "slug": "pasturo-albo-pretorio",
+      "title": "Albo Pretorio Comune di Pasturo",
+      "province": "LC",
+      "url": "https://cloud.urbi.it/urbi/progs/urp/ur1ME001.sto?w3cbt=S&DB_NAME=n97167",
+      "max_items": 20,
+      "mode": "albo_html",
+      "region": "Lombardia",
+      "cms": "Urbi (PA Digitale)"
+    },
+    {
       "slug": "perledo",
       "title": "Novità Comune di Perledo",
       "region": "Lombardia",
@@ -75288,6 +77219,16 @@
       "mode": "native_rss",
       "feed_url": "https://comune.perledo.lc.it/rss.xml",
       "cms": "Drupal"
+    },
+    {
+      "slug": "perledo-albo-pretorio",
+      "title": "Albo Pretorio Comune di Perledo",
+      "province": "LC",
+      "url": "https://cloud.urbi.it/urbi/progs/urp/ur1ME001.sto?w3cbt=S&DB_NAME=n200823",
+      "max_items": 20,
+      "mode": "albo_html",
+      "region": "Lombardia",
+      "cms": "Urbi (PA Digitale)"
     },
     {
       "slug": "premana",
@@ -75320,6 +77261,16 @@
       "cms": "OpenCity Italia"
     },
     {
+      "slug": "primaluna-albo-pretorio",
+      "title": "Albo Pretorio Comune di Primaluna",
+      "province": "LC",
+      "url": "https://cloud.urbi.it/urbi/progs/urp/ur1ME001.sto?w3cbt=S&DB_NAME=n97254",
+      "max_items": 20,
+      "mode": "albo_html",
+      "region": "Lombardia",
+      "cms": "Urbi (PA Digitale)"
+    },
+    {
       "slug": "robbiate",
       "title": "Novità Comune di Robbiate",
       "region": "Lombardia",
@@ -75330,6 +77281,16 @@
       "cms": "Drupal"
     },
     {
+      "slug": "robbiate-albo-pretorio",
+      "title": "Albo Pretorio Comune di Robbiate",
+      "province": "LC",
+      "url": "https://servizi.comune.robbiate.lc.it/urbi/progs/urp/ur1ME001.sto?w3cbt=S&DB_NAME=n201684",
+      "max_items": 20,
+      "mode": "albo_html",
+      "region": "Lombardia",
+      "cms": "Urbi (PA Digitale)"
+    },
+    {
       "slug": "santa-maria-hoe",
       "title": "Novità Comune di Santa Maria Hoe'",
       "region": "Lombardia",
@@ -75338,6 +77299,16 @@
       "mode": "native_rss",
       "feed_url": "https://comune.santamariahoe.lc.it/rss.xml",
       "cms": "Drupal"
+    },
+    {
+      "slug": "santa-maria-hoe-albo-pretorio",
+      "title": "Albo Pretorio Comune di Santa Maria Hoe'",
+      "province": "LC",
+      "url": "https://asp.urbi.it/urbi/progs/urp/ur1ME001.sto?w3cbt=S&DB_NAME=n200956",
+      "max_items": 20,
+      "mode": "albo_html",
+      "region": "Lombardia",
+      "cms": "Urbi (PA Digitale)"
     },
     {
       "slug": "sirone",
@@ -75408,6 +77379,16 @@
       "max_items": 30,
       "mode": "opencity_api",
       "cms": "OpenCity Italia"
+    },
+    {
+      "slug": "taceno-albo-pretorio",
+      "title": "Albo Pretorio Comune di Taceno",
+      "province": "LC",
+      "url": "https://cloud.urbi.it/urbi/progs/urp/ur1ME001.sto?w3cbt=S&DB_NAME=n200826",
+      "max_items": 20,
+      "mode": "albo_html",
+      "region": "Lombardia",
+      "cms": "Urbi (PA Digitale)"
     },
     {
       "slug": "valgreghentino",
@@ -75820,6 +77801,16 @@
       "cms": "MyCity"
     },
     {
+      "slug": "corte-palasio-albo-pretorio",
+      "title": "Albo Pretorio Comune di Corte Palasio",
+      "province": "LO",
+      "url": "https://asp.urbi.it/urbi/progs/urp/ur1ME001.sto?w3cbt=S&DB_NAME=n1200288",
+      "max_items": 20,
+      "mode": "albo_html",
+      "region": "Lombardia",
+      "cms": "Urbi (PA Digitale)"
+    },
+    {
       "slug": "crespiatica",
       "title": "Novità Comune di Crespiatica",
       "region": "Lombardia",
@@ -75828,6 +77819,16 @@
       "max_items": 30,
       "mode": "bootstrap_html",
       "cms": "MyCity"
+    },
+    {
+      "slug": "crespiatica-albo-pretorio",
+      "title": "Albo Pretorio Comune di Crespiatica",
+      "province": "LO",
+      "url": "https://asp.urbi.it/urbi/progs/urp/ur1ME001.sto?w3cbt=S&DB_NAME=n1200519",
+      "max_items": 20,
+      "mode": "albo_html",
+      "region": "Lombardia",
+      "cms": "Urbi (PA Digitale)"
     },
     {
       "slug": "fombio",
@@ -76011,6 +78012,16 @@
       "cms": "WordPress"
     },
     {
+      "slug": "orio-litta-albo-pretorio",
+      "title": "Albo Pretorio Comune di Orio Litta",
+      "province": "LO",
+      "url": "https://asp.urbi.it/urbi/progs/urp/ur1ME001.sto?w3cbt=S&DB_NAME=n59066",
+      "max_items": 20,
+      "mode": "albo_html",
+      "region": "Lombardia",
+      "cms": "Urbi (PA Digitale)"
+    },
+    {
       "slug": "ospedaletto-lodigiano",
       "title": "Novità Comune di Ospedaletto Lodigiano",
       "region": "Lombardia",
@@ -76061,6 +78072,16 @@
       "cms": "ComWeb (ePublic)"
     },
     {
+      "slug": "pieve-fissiraga-albo-pretorio",
+      "title": "Albo Pretorio Comune di Pieve Fissiraga",
+      "province": "LO",
+      "url": "https://cloud.urbi.it/urbi/progs/urp/ur1ME001.sto?w3cbt=S&DB_NAME=n1200691",
+      "max_items": 20,
+      "mode": "albo_html",
+      "region": "Lombardia",
+      "cms": "Urbi (PA Digitale)"
+    },
+    {
       "slug": "salerano-sul-lambro",
       "title": "Novità Comune di Salerano Sul Lambro",
       "region": "Lombardia",
@@ -76089,6 +78110,16 @@
       "max_items": 30,
       "mode": "bootstrap_html",
       "cms": "WordPress"
+    },
+    {
+      "slug": "san-fiorano-albo-pretorio",
+      "title": "Albo Pretorio Comune di San Fiorano",
+      "province": "LO",
+      "url": "https://cloud.urbi.it/urbi/progs/urp/ur1ME001.sto?w3cbt=S&DB_NAME=n1231670",
+      "max_items": 20,
+      "mode": "albo_html",
+      "region": "Lombardia",
+      "cms": "Urbi (PA Digitale)"
     },
     {
       "slug": "san-rocco-al-porto",
@@ -76221,6 +78252,16 @@
       "cms": "WordPress"
     },
     {
+      "slug": "sordio-albo-pretorio",
+      "title": "Albo Pretorio Comune di Sordio",
+      "province": "LO",
+      "url": "https://asp.urbi.it/urbi/progs/urp/ur1ME001.sto?w3cbt=S&DB_NAME=n1200265",
+      "max_items": 20,
+      "mode": "albo_html",
+      "region": "Lombardia",
+      "cms": "Urbi (PA Digitale)"
+    },
+    {
       "slug": "turano-lodigiano",
       "title": "Novità Comune di Turano Lodigiano",
       "region": "Lombardia",
@@ -76309,6 +78350,16 @@
       "mode": "native_rss",
       "feed_url": "https://comune.agratebrianza.mb.it:443/feed/",
       "cms": "WordPress"
+    },
+    {
+      "slug": "agrate-brianza-albo-pretorio",
+      "title": "Albo Pretorio Comune di Agrate Brianza",
+      "province": "MB",
+      "url": "https://cloud.urbi.it/urbi/progs/urp/ur1ME001.sto?w3cbt=S&DB_NAME=n202182",
+      "max_items": 20,
+      "mode": "albo_html",
+      "region": "Lombardia",
+      "cms": "Urbi (PA Digitale)"
     },
     {
       "slug": "aicurzio",
@@ -76879,6 +78930,16 @@
       "mode": "native_rss",
       "feed_url": "https://comune.mezzago.mb.it/rss.xml",
       "cms": "Drupal"
+    },
+    {
+      "slug": "mezzago-albo-pretorio",
+      "title": "Albo Pretorio Comune di Mezzago",
+      "province": "MB",
+      "url": "https://asp.urbi.it/urbi/progs/urp/ur1ME001.sto?w3cbt=S&DB_NAME=n200476",
+      "max_items": 20,
+      "mode": "albo_html",
+      "region": "Lombardia",
+      "cms": "Urbi (PA Digitale)"
     },
     {
       "slug": "misinto",
@@ -77721,6 +79782,16 @@
       "cms": "WordPress"
     },
     {
+      "slug": "cernusco-sul-naviglio-albo-pretorio",
+      "title": "Albo Pretorio Comune di Cernusco sul Naviglio",
+      "province": "MI",
+      "url": "https://cloud.urbi.it/urbi/progs/urp/ur1ME001.sto?w3cbt=S&DB_NAME=l200130",
+      "max_items": 20,
+      "mode": "albo_html",
+      "region": "Lombardia",
+      "cms": "Urbi (PA Digitale)"
+    },
+    {
       "slug": "cerro-al-lambro",
       "title": "Novità Comune di Cerro al Lambro",
       "region": "Lombardia",
@@ -77879,6 +79950,16 @@
       "mode": "native_rss",
       "feed_url": "https://comune.cornaredo.mi.it:443/feed/",
       "cms": "WordPress"
+    },
+    {
+      "slug": "cornaredo-albo-pretorio",
+      "title": "Albo Pretorio Comune di Cornaredo",
+      "province": "MI",
+      "url": "https://servizi.comune.cornaredo.mi.it/urbi/progs/urp/ur1ME001.sto?w3cbt=S&DB_NAME=n200365",
+      "max_items": 20,
+      "mode": "albo_html",
+      "region": "Lombardia",
+      "cms": "Urbi (PA Digitale)"
     },
     {
       "slug": "corsico",
@@ -78159,6 +80240,16 @@
       "max_items": 30,
       "mode": "bootstrap_html",
       "cms": "MyCity"
+    },
+    {
+      "slug": "legnano-albo-pretorio",
+      "title": "Albo Pretorio Comune di Legnano",
+      "province": "MI",
+      "url": "https://cloud.urbi.it/urbi/progs/urp/ur1ME001.sto?w3cbt=S&DB_NAME=n1234384",
+      "max_items": 20,
+      "mode": "albo_html",
+      "region": "Lombardia",
+      "cms": "Urbi (PA Digitale)"
     },
     {
       "slug": "liscate",
@@ -78941,6 +81032,16 @@
       "cms": "WordPress"
     },
     {
+      "slug": "settimo-milanese-albo-pretorio",
+      "title": "Albo Pretorio Comune di Settimo Milanese",
+      "province": "MI",
+      "url": "https://cloud.urbi.it/urbi/progs/urp/ur1ME001.sto?w3cbt=S&DB_NAME=n201744",
+      "max_items": 20,
+      "mode": "albo_html",
+      "region": "Lombardia",
+      "cms": "Urbi (PA Digitale)"
+    },
+    {
       "slug": "solaro",
       "title": "Novità Comune di Solaro",
       "region": "Lombardia",
@@ -79099,6 +81200,16 @@
       "mode": "native_rss",
       "feed_url": "https://www.comune.vermezzoconzelo.mi.it/it-it/feed-rss/regolamenti",
       "cms": "ComWeb (ePublic)"
+    },
+    {
+      "slug": "vermezzo-con-zelo-albo-pretorio",
+      "title": "Albo Pretorio Comune di Vermezzo Con Zelo",
+      "province": "MI",
+      "url": "https://cloud.urbi.it/urbi/progs/urp/ur1ME001.sto?w3cbt=S&DB_NAME=n1231753",
+      "max_items": 20,
+      "mode": "albo_html",
+      "region": "Lombardia",
+      "cms": "Urbi (PA Digitale)"
     },
     {
       "slug": "vernate",
@@ -82582,6 +84693,16 @@
       "cms": "WordPress"
     },
     {
+      "slug": "aprica-albo-pretorio",
+      "title": "Albo Pretorio Comune di Aprica",
+      "province": "SO",
+      "url": "https://cloud.urbi.it/urbi/progs/urp/ur1ME001.sto?w3cbt=S&DB_NAME=n200015",
+      "max_items": 20,
+      "mode": "albo_html",
+      "region": "Lombardia",
+      "cms": "Urbi (PA Digitale)"
+    },
+    {
       "slug": "ardenno",
       "title": "Novità Comune di Ardenno",
       "region": "Lombardia",
@@ -82640,6 +84761,16 @@
       "mode": "native_rss",
       "feed_url": "https://comune.bianzone.so.it/rss.xml",
       "cms": "Drupal"
+    },
+    {
+      "slug": "bianzone-albo-pretorio",
+      "title": "Albo Pretorio Comune di Bianzone",
+      "province": "SO",
+      "url": "https://cloud.urbi.it/urbi/progs/urp/ur1ME001.sto?w3cbt=S&DB_NAME=n201006",
+      "max_items": 20,
+      "mode": "albo_html",
+      "region": "Lombardia",
+      "cms": "Urbi (PA Digitale)"
     },
     {
       "slug": "bormio",
@@ -83042,6 +85173,16 @@
       "cms": "Drupal"
     },
     {
+      "slug": "grosio-albo-pretorio",
+      "title": "Albo Pretorio Comune di Grosio",
+      "province": "SO",
+      "url": "https://cloud.urbi.it/urbi/progs/urp/ur1ME001.sto?w3cbt=S&DB_NAME=n200014",
+      "max_items": 20,
+      "mode": "albo_html",
+      "region": "Lombardia",
+      "cms": "Urbi (PA Digitale)"
+    },
+    {
       "slug": "grosotto",
       "title": "Novità Comune di Grosotto",
       "region": "Lombardia",
@@ -83050,6 +85191,16 @@
       "mode": "native_rss",
       "feed_url": "https://comune.grosotto.so.it/rss.xml",
       "cms": "Drupal"
+    },
+    {
+      "slug": "grosotto-albo-pretorio",
+      "title": "Albo Pretorio Comune di Grosotto",
+      "province": "SO",
+      "url": "https://cloud.urbi.it/urbi/progs/urp/ur1ME001.sto?w3cbt=S&DB_NAME=n200022",
+      "max_items": 20,
+      "mode": "albo_html",
+      "region": "Lombardia",
+      "cms": "Urbi (PA Digitale)"
     },
     {
       "slug": "lanzada",
@@ -83130,6 +85281,16 @@
       "mode": "native_rss",
       "feed_url": "https://comune.mazzo.so.it/rss.xml",
       "cms": "Drupal"
+    },
+    {
+      "slug": "mazzo-di-valtellina-albo-pretorio",
+      "title": "Albo Pretorio Comune di Mazzo di Valtellina",
+      "province": "SO",
+      "url": "https://cloud.urbi.it/urbi/progs/urp/ur1ME001.sto?w3cbt=S&DB_NAME=n200017",
+      "max_items": 20,
+      "mode": "albo_html",
+      "region": "Lombardia",
+      "cms": "Urbi (PA Digitale)"
     },
     {
       "slug": "mello",
@@ -83362,6 +85523,16 @@
       "cms": "Drupal"
     },
     {
+      "slug": "sernio-albo-pretorio",
+      "title": "Albo Pretorio Comune di Sernio",
+      "province": "SO",
+      "url": "https://cloud.urbi.it/urbi/progs/urp/ur1ME001.sto?w3cbt=S&DB_NAME=n200018",
+      "max_items": 20,
+      "mode": "albo_html",
+      "region": "Lombardia",
+      "cms": "Urbi (PA Digitale)"
+    },
+    {
       "slug": "sondalo",
       "title": "Novità Comune di Sondalo",
       "region": "Lombardia",
@@ -83502,6 +85673,16 @@
       "cms": "Drupal"
     },
     {
+      "slug": "tovo-di-sant-agata-albo-pretorio",
+      "title": "Albo Pretorio Comune di Tovo di Sant'Agata",
+      "province": "SO",
+      "url": "https://cloud.urbi.it/urbi/progs/urp/ur1ME001.sto?w3cbt=S&DB_NAME=n200016",
+      "max_items": 20,
+      "mode": "albo_html",
+      "region": "Lombardia",
+      "cms": "Urbi (PA Digitale)"
+    },
+    {
       "slug": "traona",
       "title": "Novità Comune di Traona",
       "region": "Lombardia",
@@ -83632,6 +85813,16 @@
       "cms": "WordPress"
     },
     {
+      "slug": "vervio-albo-pretorio",
+      "title": "Albo Pretorio Comune di Vervio",
+      "province": "SO",
+      "url": "https://cloud.urbi.it/urbi/progs/urp/ur1ME001.sto?w3cbt=S&DB_NAME=n200019",
+      "max_items": 20,
+      "mode": "albo_html",
+      "region": "Lombardia",
+      "cms": "Urbi (PA Digitale)"
+    },
+    {
       "slug": "villa-di-chiavenna",
       "title": "Novità Comune di Villa di Chiavenna",
       "region": "Lombardia",
@@ -83660,6 +85851,16 @@
       "mode": "native_rss",
       "feed_url": "https://comune.villaditirano.so.it/rss.xml",
       "cms": "Drupal"
+    },
+    {
+      "slug": "villa-di-tirano-albo-pretorio",
+      "title": "Albo Pretorio Comune di Villa di Tirano",
+      "province": "SO",
+      "url": "https://cloud.urbi.it/urbi/progs/urp/ur1ME001.sto?w3cbt=S&DB_NAME=n200020",
+      "max_items": 20,
+      "mode": "albo_html",
+      "region": "Lombardia",
+      "cms": "Urbi (PA Digitale)"
     },
     {
       "slug": "albizzate",
@@ -83760,6 +85961,16 @@
       "max_items": 30,
       "mode": "bootstrap_html",
       "cms": "MyCity"
+    },
+    {
+      "slug": "brezzo-di-bedero-albo-pretorio",
+      "title": "Albo Pretorio Comune di Brezzo di Bedero",
+      "province": "VA",
+      "url": "https://cloud.urbi.it/urbi/progs/urp/ur1ME001.sto?w3cbt=S&DB_NAME=n1240498",
+      "max_items": 20,
+      "mode": "albo_html",
+      "region": "Lombardia",
+      "cms": "Urbi (PA Digitale)"
     },
     {
       "slug": "brinzio",
@@ -84190,6 +86401,16 @@
       "max_items": 30,
       "mode": "bootstrap_html",
       "cms": "MyCity"
+    },
+    {
+      "slug": "comabbio-albo-pretorio",
+      "title": "Albo Pretorio Comune di Comabbio",
+      "province": "VA",
+      "url": "https://cloud.urbi.it/urbi/progs/urp/ur1ME001.sto?w3cbt=S&DB_NAME=n1239370",
+      "max_items": 20,
+      "mode": "albo_html",
+      "region": "Lombardia",
+      "cms": "Urbi (PA Digitale)"
     },
     {
       "slug": "cremenaga",
@@ -84880,6 +87101,16 @@
       "max_items": 30,
       "mode": "bootstrap_html",
       "cms": "MyCity"
+    },
+    {
+      "slug": "porto-valtravaglia-albo-pretorio",
+      "title": "Albo Pretorio Comune di Porto Valtravaglia",
+      "province": "VA",
+      "url": "https://asp.urbi.it/urbi/progs/urp/ur1ME001.sto?w3cbt=S&DB_NAME=n200698",
+      "max_items": 20,
+      "mode": "albo_html",
+      "region": "Lombardia",
+      "cms": "Urbi (PA Digitale)"
     },
     {
       "slug": "rancio-valcuvia",
@@ -87484,6 +89715,16 @@
       "cms": "ComWeb (ePublic)"
     },
     {
+      "slug": "mongrando-albo-pretorio",
+      "title": "Albo Pretorio Comune di Mongrando",
+      "province": "BI",
+      "url": "https://asp.urbi.it/urbi/progs/urp/ur1ME001.sto?w3cbt=S&DB_NAME=n200499",
+      "max_items": 20,
+      "mode": "albo_html",
+      "region": "Piemonte",
+      "cms": "Urbi (PA Digitale)"
+    },
+    {
       "slug": "occhieppo-inferiore",
       "title": "Novità Comune di Occhieppo Inferiore",
       "region": "Piemonte",
@@ -88944,6 +91185,16 @@
       "cms": "WordPress"
     },
     {
+      "slug": "lesa-albo-pretorio",
+      "title": "Albo Pretorio Comune di Lesa",
+      "province": "NO",
+      "url": "https://asp.urbi.it/urbi/progs/urp/ur1ME001.sto?w3cbt=S&DB_NAME=n1200259b",
+      "max_items": 20,
+      "mode": "albo_html",
+      "region": "Piemonte",
+      "cms": "Urbi (PA Digitale)"
+    },
+    {
       "slug": "maggiora",
       "title": "Novità Comune di Maggiora",
       "region": "Piemonte",
@@ -88982,6 +91233,16 @@
       "max_items": 30,
       "mode": "bootstrap_html",
       "cms": "WordPress"
+    },
+    {
+      "slug": "meina-albo-pretorio",
+      "title": "Albo Pretorio Comune di Meina",
+      "province": "NO",
+      "url": "https://asp.urbi.it/urbi/progs/urp/ur1ME001.sto?w3cbt=S&DB_NAME=n1200259c",
+      "max_items": 20,
+      "mode": "albo_html",
+      "region": "Piemonte",
+      "cms": "Urbi (PA Digitale)"
     },
     {
       "slug": "mezzomerico",
@@ -92175,6 +94436,16 @@
       "cms": "ComWeb (ePublic)"
     },
     {
+      "slug": "baveno-albo-pretorio",
+      "title": "Albo Pretorio Comune di Baveno",
+      "province": "VB",
+      "url": "https://asp.urbi.it/urbi/progs/urp/ur1ME001.sto?w3cbt=S&DB_NAME=n1201381",
+      "max_items": 20,
+      "mode": "albo_html",
+      "region": "Piemonte",
+      "cms": "Urbi (PA Digitale)"
+    },
+    {
       "slug": "bee",
       "title": "Novità Comune di Bee",
       "region": "Piemonte",
@@ -92193,6 +94464,16 @@
       "max_items": 30,
       "mode": "bootstrap_html",
       "cms": "WordPress"
+    },
+    {
+      "slug": "belgirate-albo-pretorio",
+      "title": "Albo Pretorio Comune di Belgirate",
+      "province": "VB",
+      "url": "https://asp.urbi.it/urbi/progs/urp/ur1ME001.sto?w3cbt=S&DB_NAME=n1200259a",
+      "max_items": 20,
+      "mode": "albo_html",
+      "region": "Piemonte",
+      "cms": "Urbi (PA Digitale)"
     },
     {
       "slug": "beura-cardezza",
@@ -93576,6 +95857,16 @@
       "cms": "WordPress"
     },
     {
+      "slug": "amantea-albo-pretorio",
+      "title": "Albo Pretorio Comune di Amantea",
+      "province": "CS",
+      "url": "https://cloud.urbi.it/urbi/progs/urp/ur1ME001.sto?w3cbt=S&DB_NAME=wt00032593",
+      "max_items": 20,
+      "mode": "albo_html",
+      "region": "Calabria",
+      "cms": "Urbi (PA Digitale)"
+    },
+    {
       "slug": "aprigliano",
       "title": "Novità Comune di Aprigliano",
       "region": "Calabria",
@@ -94157,6 +96448,16 @@
       "cms": "ISWEB"
     },
     {
+      "slug": "presenzano-albo-pretorio",
+      "title": "Albo Pretorio Comune di Presenzano",
+      "province": "CE",
+      "url": "https://cloud.urbi.it/urbi/progs/urp/ur1ME001.sto?w3cbt=S&DB_NAME=n200591",
+      "max_items": 20,
+      "mode": "albo_html",
+      "region": "Campania",
+      "cms": "Urbi (PA Digitale)"
+    },
+    {
       "slug": "san-tammaro",
       "title": "Novità Comune di San Tammaro",
       "region": "Campania",
@@ -94677,6 +96978,16 @@
       "cms": "MyCity"
     },
     {
+      "slug": "ceccano-albo-pretorio",
+      "title": "Albo Pretorio Comune di Ceccano",
+      "province": "FR",
+      "url": "https://cloud.urbi.it/urbi/progs/urp/ur1ME001.sto?w3cbt=S&DB_NAME=n201597",
+      "max_items": 20,
+      "mode": "albo_html",
+      "region": "Lazio",
+      "cms": "Urbi (PA Digitale)"
+    },
+    {
       "slug": "fontana-liri",
       "title": "Novità Comune di Fontana Liri",
       "region": "Lazio",
@@ -94965,6 +97276,16 @@
       "max_items": 30,
       "mode": "bootstrap_html",
       "cms": "MyCity"
+    },
+    {
+      "slug": "jenne-albo-pretorio",
+      "title": "Albo Pretorio Comune di Jenne",
+      "province": "RM",
+      "url": "https://cloud.urbi.it/urbi/progs/urp/ur1ME001.sto?w3cbt=S&DB_NAME=wt00003554",
+      "max_items": 20,
+      "mode": "albo_html",
+      "region": "Lazio",
+      "cms": "Urbi (PA Digitale)"
     },
     {
       "slug": "montorio-romano",
@@ -95777,6 +98098,16 @@
       "cms": "MyCity"
     },
     {
+      "slug": "luzzana-albo-pretorio",
+      "title": "Albo Pretorio Comune di Luzzana",
+      "province": "BG",
+      "url": "https://cloud.urbi.it/urbi/progs/urp/ur1ME001.sto?w3cbt=S&DB_NAME=n1200511",
+      "max_items": 20,
+      "mode": "albo_html",
+      "region": "Lombardia",
+      "cms": "Urbi (PA Digitale)"
+    },
+    {
       "slug": "misano-di-gera-d-adda",
       "title": "Novità Comune di Misano di Gera D'Adda",
       "region": "Lombardia",
@@ -95967,6 +98298,16 @@
       "cms": "MyCity"
     },
     {
+      "slug": "gardone-val-trompia-albo-pretorio",
+      "title": "Albo Pretorio Comune di Gardone Val Trompia",
+      "province": "BS",
+      "url": "https://servizi.comune.gardonevaltrompia.bs.it/urbi/progs/urp/ur1ME001.sto?w3cbt=S&DB_NAME=n1200373",
+      "max_items": 20,
+      "mode": "albo_html",
+      "region": "Lombardia",
+      "cms": "Urbi (PA Digitale)"
+    },
+    {
       "slug": "manerba-del-garda",
       "title": "Novità Comune di Manerba del Garda",
       "region": "Lombardia",
@@ -95975,6 +98316,16 @@
       "max_items": 30,
       "mode": "bootstrap_html",
       "cms": "MyCity"
+    },
+    {
+      "slug": "manerba-del-garda-albo-pretorio",
+      "title": "Albo Pretorio Comune di Manerba del Garda",
+      "province": "BS",
+      "url": "https://cloud.urbi.it/urbi/progs/urp/ur1ME001.sto?w3cbt=S&DB_NAME=n1200775",
+      "max_items": 20,
+      "mode": "albo_html",
+      "region": "Lombardia",
+      "cms": "Urbi (PA Digitale)"
     },
     {
       "slug": "moniga-del-garda",
@@ -96055,6 +98406,16 @@
       "max_items": 30,
       "mode": "bootstrap_html",
       "cms": "MyCity"
+    },
+    {
+      "slug": "urago-d-oglio-albo-pretorio",
+      "title": "Albo Pretorio Comune di Urago D' Oglio",
+      "province": "BS",
+      "url": "https://cloud.urbi.it/urbi/progs/urp/ur1ME001.sto?w3cbt=S&DB_NAME=n1200848",
+      "max_items": 20,
+      "mode": "albo_html",
+      "region": "Lombardia",
+      "cms": "Urbi (PA Digitale)"
     },
     {
       "slug": "valvestino",
@@ -96275,6 +98636,16 @@
       "max_items": 30,
       "mode": "bootstrap_html",
       "cms": "Halley"
+    },
+    {
+      "slug": "cusino-albo-pretorio",
+      "title": "Albo Pretorio Comune di Cusino",
+      "province": "CO",
+      "url": "https://asp.urbi.it/urbi/progs/urp/ur1ME001.sto?w3cbt=S&DB_NAME=cusino",
+      "max_items": 20,
+      "mode": "albo_html",
+      "region": "Lombardia",
+      "cms": "Urbi (PA Digitale)"
     },
     {
       "slug": "dizzasco",
@@ -96947,6 +99318,16 @@
       "cms": "MyCity"
     },
     {
+      "slug": "abbadia-cerreto-albo-pretorio",
+      "title": "Albo Pretorio Comune di Abbadia Cerreto",
+      "province": "LO",
+      "url": "https://asp.urbi.it/urbi/progs/urp/ur1ME001.sto?w3cbt=S&DB_NAME=n1200521",
+      "max_items": 20,
+      "mode": "albo_html",
+      "region": "Lombardia",
+      "cms": "Urbi (PA Digitale)"
+    },
+    {
       "slug": "boffalora-d-adda",
       "title": "Novità Comune di Boffalora d'Adda",
       "region": "Lombardia",
@@ -96955,6 +99336,16 @@
       "max_items": 30,
       "mode": "bootstrap_html",
       "cms": "MyCity"
+    },
+    {
+      "slug": "boffalora-d-adda-albo-pretorio",
+      "title": "Albo Pretorio Comune di Boffalora d'Adda",
+      "province": "LO",
+      "url": "https://asp.urbi.it/urbi/progs/urp/ur1ME001.sto?w3cbt=S&DB_NAME=n1200520",
+      "max_items": 20,
+      "mode": "albo_html",
+      "region": "Lombardia",
+      "cms": "Urbi (PA Digitale)"
     },
     {
       "slug": "castelnuovo-bocca-d-adda",
@@ -99107,6 +101498,16 @@
       "cms": "WordPress"
     },
     {
+      "slug": "sesto-campano-albo-pretorio",
+      "title": "Albo Pretorio Comune di Sesto Campano",
+      "province": "IS",
+      "url": "https://cloud.urbi.it/urbi/progs/urp/ur1ME001.sto?w3cbt=S&DB_NAME=n200590",
+      "max_items": 20,
+      "mode": "albo_html",
+      "region": "Molise",
+      "cms": "Urbi (PA Digitale)"
+    },
+    {
       "slug": "altavilla-monferrato",
       "title": "Novità Comune di Altavilla Monferrato",
       "region": "Piemonte",
@@ -101088,6 +103489,16 @@
       "mode": "native_rss",
       "feed_url": "https://www.comune.scarlino.gr.it/it/news/feed",
       "cms": "Municipium (Maggioli)"
+    },
+    {
+      "slug": "scarlino-albo-pretorio",
+      "title": "Albo Pretorio Comune di Scarlino",
+      "province": "GR",
+      "url": "https://cloud.urbi.it/urbi/progs/urp/ur1ME001.sto?w3cbt=S&DB_NAME=n90353",
+      "max_items": 20,
+      "mode": "albo_html",
+      "region": "Toscana",
+      "cms": "Urbi (PA Digitale)"
     },
     {
       "slug": "seggiano",
@@ -103192,6 +105603,16 @@
       "cms": "WordPress"
     },
     {
+      "slug": "mondragone-albo-pretorio",
+      "title": "Albo Pretorio Comune di Mondragone",
+      "province": "CE",
+      "url": "https://cloud.urbi.it/urbi/progs/urp/ur1ME001.sto?w3cbt=S&DB_NAME=n200850",
+      "max_items": 20,
+      "mode": "albo_html",
+      "region": "Campania",
+      "cms": "Urbi (PA Digitale)"
+    },
+    {
       "slug": "cervignano-del-friuli",
       "title": "Novità Comune di Cervignano del Friuli",
       "region": "Friuli-Venezia Giulia",
@@ -103270,6 +105691,16 @@
       "max_items": 30,
       "mode": "bootstrap_html",
       "cms": "MyCity"
+    },
+    {
+      "slug": "san-vito-romano-albo-pretorio",
+      "title": "Albo Pretorio Comune di San Vito Romano",
+      "province": "RM",
+      "url": "https://servizionline.comune.sanvitoromano.rm.it/urbi/progs/urp/ur1ME001.sto?w3cbt=S&DB_NAME=n200438",
+      "max_items": 20,
+      "mode": "albo_html",
+      "region": "Lazio",
+      "cms": "Urbi (PA Digitale)"
     },
     {
       "slug": "caravonica",
@@ -103592,6 +106023,16 @@
       "cms": "MyCity"
     },
     {
+      "slug": "arcisate-albo-pretorio",
+      "title": "Albo Pretorio Comune di Arcisate",
+      "province": "VA",
+      "url": "https://servizi.comune.arcisate.va.it/urbi/progs/urp/ur1ME001.sto?w3cbt=S&DB_NAME=n1233206",
+      "max_items": 20,
+      "mode": "albo_html",
+      "region": "Lombardia",
+      "cms": "Urbi (PA Digitale)"
+    },
+    {
       "slug": "azzate",
       "title": "Novità Comune di Azzate",
       "region": "Lombardia",
@@ -103620,6 +106061,16 @@
       "max_items": 30,
       "mode": "bootstrap_html",
       "cms": "MyCity"
+    },
+    {
+      "slug": "bodio-lomnago-albo-pretorio",
+      "title": "Albo Pretorio Comune di Bodio Lomnago",
+      "province": "VA",
+      "url": "https://asp.urbi.it/urbi/progs/urp/ur1ME001.sto?w3cbt=S&DB_NAME=n200892",
+      "max_items": 20,
+      "mode": "albo_html",
+      "region": "Lombardia",
+      "cms": "Urbi (PA Digitale)"
     },
     {
       "slug": "cislago",
@@ -104914,6 +107365,16 @@
       "max_items": 30,
       "mode": "bootstrap_html",
       "cms": "WordPress"
+    },
+    {
+      "slug": "delia-albo-pretorio",
+      "title": "Albo Pretorio Comune di Delia",
+      "province": "CL",
+      "url": "https://cloud.urbi.it/urbi/progs/urp/ur1ME001.sto?w3cbt=S&DB_NAME=n79447",
+      "max_items": 20,
+      "mode": "albo_html",
+      "region": "Sicilia",
+      "cms": "Urbi (PA Digitale)"
     },
     {
       "slug": "riesi",

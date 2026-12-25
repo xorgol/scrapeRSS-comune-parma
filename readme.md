@@ -7,7 +7,7 @@ Config-driven RSS 2.0 feed aggregator and generator for Italian regional, provin
 - Interactive multi-region & per-province news viewer (filter by region, province, entity, or keyword; browse national, regional, and per-province latest timelines; copy RSS URLs; or deep-link via `?region=<slug>`, `?region=<slug>&province=<prov>`, or `?feed=<slug>`): https://xorgol.github.io/scrapeRSS-comune-parma/
 - Coverage & feed health dashboard (official IndicePA vs covered comuni per province, native vs generated split, platform/CMS breakdown, build status, last-updated timestamps, and posting frequency): https://xorgol.github.io/scrapeRSS-comune-parma/dashboard.html
 - One-click nationwide OPML subscription bundle (all **7,018** news feeds): https://xorgol.github.io/scrapeRSS-comune-parma/feeds.opml
-- Albo Pretorio (official notices) OPML bundle, kept separate from the news (**3,686** comuni): https://xorgol.github.io/scrapeRSS-comune-parma/albo-pretorio.opml
+- Albo Pretorio (official notices) OPML bundle, kept separate from the news (**3,932** comuni): https://xorgol.github.io/scrapeRSS-comune-parma/albo-pretorio.opml
 
 **7,018** news feeds are currently configured across **all 20 Italian regions** (covering **Regioni**, **Province & Città Metropolitane**, **Università & DSU**, and **Comuni** from IndicePA):
 
@@ -138,28 +138,30 @@ Required per feed: `slug` (filename stem, `a-zA-Z0-9_-`), `title`, and `url`. Op
 
 ### Albo Pretorio (official notices)
 
-**3,686** comuni also have an Albo Pretorio feed (`<slug>-albo-pretorio.rss`) with their determine, delibere, ordinanze and avvisi. These feeds have their own OPML bundle and stay out of the viewer's "latest" lists, `feeds.opml` and the regional OPML files.
+**3,932** comuni also have an Albo Pretorio feed (`<slug>-albo-pretorio.rss`) with their determine, delibere, ordinanze and avvisi. These feeds have their own OPML bundle and stay out of the viewer's "latest" lists, `feeds.opml` and the regional OPML files.
 
 | Albo platform | Feeds |
 | --- | ---: |
 | Halley | 2,096 |
 | JCityGov (Maggioli) | 838 |
 | Hypersic (APKAPPA) | 409 |
+| Urbi (PA Digitale) | 246 |
 | OpenWeb | 201 |
 | dgegovpa.it | 82 |
 | TINN | 60 |
 
 - `halley_albo` reads Halley EG portals through their session commands; `albo_html` reads the other platforms' server-rendered lists. Both live in [`albo.py`](albo.py) and are never auto-detected.
-- Each feed carries the 20 most recent notices. Platforms without permalinks (Halley EG, dgegovpa.it, Hypersic, TINN) link to the albo page, with a fragment that keeps each item unique.
+- Each feed carries the 20 most recent notices. Platforms without permalinks (Halley EG, dgegovpa.it, Hypersic, TINN, Urbi) link to the albo page, with a fragment that keeps each item unique.
 - **Unofficial copies**: only the comune's own albo is authoritative, and every feed's description says so.
 - **Personal data**: every notice stays in the feed, so numbering matches the official list. For types that usually name private people (marriage banns, citizenship, service of documents, name changes, untraceable residents, conscription lists, ...), and for subjects containing "Sig."/"Sig.ra", a tax code or similar, the subject is replaced with "Oggetto disponibile sull'albo ufficiale"; only the number, type, dates and link are kept. This works on patterns, so names can still appear in ordinary acts, e.g. a payment to a professional.
+- Urbi also lists expired notices; those are left out.
 - At most 6 sessions run against one server at a time, because a few vendor servers host most albi.
 - To look for more albi (existing entries are kept):
   ```bash
   python3 discover_albo.py --links albo-links.json --report albo-report.json
   python3 discover_region.py --retag-geo feeds.json
   ```
-  It reads the albo link from each homepage and only adds an albo with a notice from the last 120 days. Siscom portals are skipped. Not supported yet: Urbi, Kibernetes, Siscom "Saturn", Asmenet, Albotelematico (Trentino) and the FVG regional albo.
+  It reads the albo link from each homepage and only adds an albo with a notice from the last 120 days. Siscom portals are skipped. Not supported yet: Kibernetes, Siscom "Saturn", Asmenet, Albotelematico (Trentino) and the FVG regional albo.
 
 ### Platform (CMS) detection
 
