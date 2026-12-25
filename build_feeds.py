@@ -22,6 +22,8 @@ import requests
 
 from cms_detect import UNIDENTIFIED as UNIDENTIFIED_CMS, detect_cms
 from plone_rss import (
+    ALBO_FEED_NOTICE,
+    ALBO_MODES,
     ApiPrefix,
     DEFAULT_API_PREFIX_ORDER,
     DEFAULT_MAX_ITEMS,
@@ -113,6 +115,7 @@ INDEX_FILENAME = "index.html"
 DASHBOARD_FILENAME = "dashboard.html"
 OPML_FILENAME = "feeds.opml"
 OPML_DIR = "opml"
+ALBO_OPML_FILENAME = "albo-pretorio.opml"
 VIEWER_DATA_DIR = "viewer-data"
 CATALOG_FILENAME = "catalog.json"
 DASHBOARD_JSON_FILENAME = "dashboard.json"
@@ -475,6 +478,9 @@ def download_fallback_feed(
     content = response.text.strip()
     if not content:
         return None
+    # Never republish an albo feed that predates the redaction of personal data.
+    if feed.mode in ALBO_MODES and ALBO_FEED_NOTICE not in content:
+        return None
 
     target_path.write_text(response.text, encoding=OUTPUT_ENCODING)
     return fallback_url
@@ -790,6 +796,7 @@ def render_index_html(
       <div class="topbar-actions">
         <a id="opml-region-link" class="btn" href="./{OPML_FILENAME}" hidden></a>
         <a class="btn" href="./{DASHBOARD_FILENAME}">Coverage Dashboard</a>
+        <a class="btn" href="./{ALBO_OPML_FILENAME}">Albo Pretorio ({ALBO_OPML_FILENAME})</a>
         <a id="opml-all-link" class="btn btn-primary" href="./{OPML_FILENAME}">Download all ({OPML_FILENAME})</a>
       </div>
     </div>
@@ -813,6 +820,7 @@ def render_index_html(
       <p>JavaScript is disabled. Subscribe via OPML bundles (updated {html.escape(generated_at_utc)}):</p>
       <ul>
         <li><a href="./{OPML_FILENAME}">All regions ({OPML_FILENAME})</a></li>
+        <li><a href="./{ALBO_OPML_FILENAME}">Albo Pretorio, all regions ({ALBO_OPML_FILENAME})</a></li>
 {noscript_block}
       </ul>
     </div>
@@ -850,14 +858,14 @@ def populate_province_outlines(
 
 
 def render_opml(
-    spec: SiteSpec,
+    title: str,
     included_feeds: tuple[FeedConfig, ...],
     base_url: str | None,
 ) -> str:
-    """Serialize all feeds grouped by region and province into an OPML 2.0 bundle."""
+    """Serialize feeds grouped by region and province into an OPML 2.0 bundle."""
     opml = ET.Element("opml", {"version": OPML_VERSION})
     head = ET.SubElement(opml, "head")
-    ET.SubElement(head, "title").text = spec.site_title
+    ET.SubElement(head, "title").text = title
     body = ET.SubElement(opml, "body")
 
     region_groups = group_feeds_by_region(included_feeds)
@@ -980,6 +988,9 @@ def write_viewer_bundle(
         region_name = feed.region or DEFAULT_REGION
         region_slug = to_region_slug(region_name)
         province_slug = to_region_slug(feed.province or DEFAULT_GROUP_KEY)
+        # Notice boards publish dozens of acts a day and would bury the news.
+        if feed.mode in ALBO_MODES:
+            continue
         for item in outcome.items:
             # Skip far-future typos or "never-expire" CMS dates (e.g. 2037, 2070) in Latest views.
             if item.pub_date is None or item.pub_date > max_latest_date:
@@ -1298,7 +1309,8 @@ def write_dashboard_bundle(
         freshness_counts[classify_freshness_bucket(last_updated, now_utc)] += 1
         frequency_counts[freq.value] += 1
 
-        host = normalize_host_for_count(feed.default_url)
+        # Albi often sit on a vendor's host, which is not a comune of its own.
+        host = "" if feed.mode in ALBO_MODES else normalize_host_for_count(feed.default_url)
         if province_code not in institutional_groups and host:
             comuni_hosts.add(host)
 
@@ -1482,17 +1494,24 @@ def build_site(
         viewer_data_dir,
         timestamp_utc,
     )
+    # News and notice boards get separate bundles, so subscribing to one skips the other.
+    news_feeds = tuple(feed for feed in included_feeds if feed.mode not in ALBO_MODES)
+    albo_feeds = tuple(feed for feed in included_feeds if feed.mode in ALBO_MODES)
     (output_dir / INDEX_FILENAME).write_text(
-        render_index_html(spec, included_feeds, timestamp_utc),
+        render_index_html(spec, news_feeds, timestamp_utc),
         encoding=OUTPUT_ENCODING,
     )
     (output_dir / OPML_FILENAME).write_text(
-        render_opml(spec, included_feeds, fallback_base_url),
+        render_opml(spec.site_title, news_feeds, fallback_base_url),
+        encoding=OUTPUT_ENCODING,
+    )
+    (output_dir / ALBO_OPML_FILENAME).write_text(
+        render_opml(f"Albo Pretorio · {spec.site_title}", albo_feeds, fallback_base_url),
         encoding=OUTPUT_ENCODING,
     )
     opml_dir = output_dir / OPML_DIR
     opml_dir.mkdir(parents=True, exist_ok=True)
-    for region_name, region_slug, province_groups in group_feeds_by_region(included_feeds):
+    for region_name, region_slug, province_groups in group_feeds_by_region(news_feeds):
         (opml_dir / f"{region_slug}{OPML_EXTENSION}").write_text(
             render_region_opml(region_name, province_groups, fallback_base_url),
             encoding=OUTPUT_ENCODING,

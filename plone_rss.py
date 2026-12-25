@@ -35,7 +35,16 @@ class SourceMode(str, Enum):
     WP_API = "wp_api"
     BOOTSTRAP_HTML = "bootstrap_html"
     HALLEY_ALBO = "halley_albo"
+    ALBO_HTML = "albo_html"
     NATIVE_RSS = "native_rss"
+
+
+# Official notice boards: separate feeds that sit next to an entity's news feed.
+ALBO_MODES = frozenset({SourceMode.HALLEY_ALBO, SourceMode.ALBO_HTML})
+ALBO_FEED_NOTICE = (
+    "Feed non ufficiale: fa fede solo l'albo pretorio del Comune. "
+    "Alcuni oggetti sono oscurati per tutelare i dati personali."
+)
 
 
 class NonRetryableHttpError(RuntimeError):
@@ -800,143 +809,6 @@ def parse_halley_news_html(soup, page_url: str, max_items: int) -> list[rfeed.It
     return sort_items_newest_first(items)[:max_items]
 
 
-# Halley EG "Albo pretorio" (module MC): the page posts "&F=<function>" commands to a
-# per-session program whose path is published in <meta name="jb">.
-HALLEY_ALBO_SESSION_PATTERN = re.compile(r'<meta\s+name="jb"\s+content="(/[^"]+)"', re.I)
-HALLEY_ALBO_LIST_COMMAND = "&F=MC01"
-HALLEY_ALBO_PAGE_COMMAND = "&F=PMC02&1={page}"
-HALLEY_ALBO_CARD_SELECTOR = "div.cmp-card"
-HALLEY_ALBO_TITLE_SELECTOR = "a[onclick*=MC02] .card-title"
-HALLEY_ALBO_TOTAL_PAGES_SELECTOR = "#totalePagine"
-HALLEY_ALBO_NUMBER_PATTERN = re.compile(r"Pubblicazione n\.\s*(\d+)", re.I)
-HALLEY_ALBO_PERIOD_PATTERN = re.compile(
-    r"Pubblicazione dal\s*(\d{1,2}-\d{1,2}-\d{4})", re.I
-)
-HALLEY_ALBO_SKIPPED_DETAIL_PATTERN = re.compile(
-    r"^Pubblicazione n\.|^Registro generale n\.\s*0?\s*del$|^Atto n\.\s*del$|:$", re.I
-)
-HALLEY_ALBO_BLANK_TAIL_PATTERN = re.compile(r"\s+(?:al|del)$", re.I)
-HALLEY_ALBO_TYPE_PATTERN = re.compile(r"^Tipo:\s*(.+)$", re.I)
-
-
-def decode_halley_response(response: requests.Response) -> str:
-    """Decode Halley EG responses: UTF-8 bodies mislabelled as ISO-8859-1."""
-    try:
-        return response.content.decode(UTF8_ENCODING)
-    except UnicodeDecodeError:
-        return response.content.decode("cp1252", errors="replace")
-
-
-def parse_halley_albo(html_text: str, page_url: str) -> list[rfeed.Item]:
-    """Parse one page of a Halley EG Albo Pretorio listing.
-
-    Publications have no permalink (details live in the server session), so each
-    item links to the albo page with a "#pubblicazione-<year>-<number>" fragment
-    that keeps links and GUIDs unique and stable between builds.
-    """
-    from bs4 import BeautifulSoup
-
-    items: list[rfeed.Item] = []
-    for card in BeautifulSoup(html_text, HTML_PARSER).select(HALLEY_ALBO_CARD_SELECTOR):
-        title_node = card.select_one(HALLEY_ALBO_TITLE_SELECTOR)
-        card_text = " ".join(card.get_text(" ", strip=True).split())
-        number = HALLEY_ALBO_NUMBER_PATTERN.search(card_text)
-        period = HALLEY_ALBO_PERIOD_PATTERN.search(card_text)
-        if title_node is None or number is None or period is None:
-            continue
-        subject = sanitize_xml_text(" ".join(title_node.get_text(" ", strip=True).split()))
-        pub_date = parse_italian_date(period.group(1))
-        if not subject or pub_date is None:
-            continue
-
-        details = [
-            sanitize_xml_text(" ".join(span.get_text(" ", strip=True).split()))
-            for span in card.select("div.row span")
-        ]
-        # Drop the repeated heading and tidy fields the comune left blank.
-        details = [
-            HALLEY_ALBO_BLANK_TAIL_PATTERN.sub(EMPTY_STRING, text).replace("n. del", "del")
-            for text in details
-            if not HALLEY_ALBO_SKIPPED_DETAIL_PATTERN.search(text)
-        ]
-        kind = next(
-            (match.group(1) for text in details if (match := HALLEY_ALBO_TYPE_PATTERN.match(text))),
-            EMPTY_STRING,
-        )
-        link = f"{page_url}#pubblicazione-{pub_date.year}-{number.group(1)}"
-        items.append(
-            rfeed.Item(
-                title=f"{kind}: {subject}" if kind else subject,
-                link=link,
-                description=" · ".join([f"Pubblicazione n. {number.group(1)}", *filter(None, details)]),
-                guid=rfeed.Guid(link, isPermaLink=False),
-                pubDate=pub_date,
-            )
-        )
-    return items
-
-
-def fetch_halley_albo_once(page_url: str, max_items: int) -> list[rfeed.Item]:
-    """Open an albo session and read listing pages until max_items or the last page."""
-    from bs4 import BeautifulSoup
-
-    with requests.Session() as session:
-        session.headers[HEADER_USER_AGENT] = USER_AGENT
-        session.proxies.update(geo_proxies_for_url(page_url) or {})
-        timeout = (CONNECT_TIMEOUT_SECONDS, REQUEST_TIMEOUT_SECONDS)
-
-        response = session.get(page_url, timeout=timeout)
-        response.raise_for_status()
-        match = HALLEY_ALBO_SESSION_PATTERN.search(decode_halley_response(response))
-        if match is None:
-            raise NonRetryableHttpError(f"No Halley albo session found at {page_url}")
-        command_url = urljoin(response.url, match.group(1))
-
-        def run(command: str) -> str:
-            reply = session.post(
-                command_url,
-                data=command.encode(UTF8_ENCODING),
-                headers={"Content-Type": "text/plain;charset=UTF-8"},
-                timeout=timeout,
-            )
-            reply.raise_for_status()
-            return decode_halley_response(reply)
-
-        html_text = run(HALLEY_ALBO_LIST_COMMAND)
-        total_node = BeautifulSoup(html_text, HTML_PARSER).select_one(HALLEY_ALBO_TOTAL_PAGES_SELECTOR)
-        total_text = total_node.get_text(strip=True) if total_node is not None else EMPTY_STRING
-        total_pages = int(total_text) if total_text.isdigit() else 1
-
-        by_link = {item.link: item for item in parse_halley_albo(html_text, page_url)}
-        for page in range(2, total_pages + 1):
-            if len(by_link) >= max_items:
-                break
-            page_items = parse_halley_albo(run(HALLEY_ALBO_PAGE_COMMAND.format(page=page)), page_url)
-            new_items = {item.link: item for item in page_items if item.link not in by_link}
-            if not new_items:
-                break
-            by_link.update(new_items)
-
-    return sort_items_newest_first(list(by_link.values()))[:max_items]
-
-
-def fetch_halley_albo_items(page_url: str, config: FeedConfig) -> list[rfeed.Item]:
-    """Fetch a Halley EG albo, restarting the whole session on transient errors."""
-    for attempt in range(1, MAX_FETCH_ATTEMPTS + 1):
-        try:
-            return fetch_halley_albo_once(page_url, config.max_items)
-        except requests.RequestException as exc:
-            status = exc.response.status_code if exc.response is not None else None
-            if status is not None and not is_retryable_status(status):
-                raise NonRetryableHttpError(f"HTTP {status} from {page_url}") from exc
-            if attempt == MAX_FETCH_ATTEMPTS:
-                raise RuntimeError(
-                    f"Request failed after {MAX_FETCH_ATTEMPTS} attempts: {page_url}"
-                ) from exc
-            time.sleep(RETRY_BACKOFF_SECONDS * attempt)
-    return []
-
-
 def parse_bootstrap_html(html_text: str, page_url: str, max_items: int) -> list[rfeed.Item]:
     """Parse server-rendered Bootstrap Italia cards into RSS items."""
     # Lazy import keeps Plone-only environments functional without BeautifulSoup installed.
@@ -1018,7 +890,9 @@ def serialize_rss(config: FeedConfig, page_url: str, items: list[rfeed.Item]) ->
     feed_title = build_feed_title(page_url, config)
     feed = rfeed.Feed(
         title=feed_title,
-        description=feed_title,
+        description=(
+            f"{feed_title}. {ALBO_FEED_NOTICE}" if config.mode in ALBO_MODES else feed_title
+        ),
         language=config.language,
         items=items,
         link=page_url,
@@ -1233,9 +1107,14 @@ def fetch_items_for_mode(
         items = fetch_bootstrap_html_items(page_url, config)
         return items, SourceMode.BOOTSTRAP_HTML, None, None, None
 
-    if config.mode == SourceMode.HALLEY_ALBO:
-        items = fetch_halley_albo_items(page_url, config)
-        return items, SourceMode.HALLEY_ALBO, None, None, None
+    if config.mode in ALBO_MODES:
+        # Imported here because albo.py builds on this module's helpers.
+        from albo import fetch_albo_items
+
+        items = fetch_albo_items(
+            page_url, config.max_items, eg=config.mode == SourceMode.HALLEY_ALBO
+        )
+        return items, config.mode, None, None, None
 
     # Auto mode tries Plone, OpenCity, MyPortal, WordPress, then Bootstrap Italia HTML.
     errors: list[str] = []

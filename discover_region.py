@@ -23,6 +23,7 @@ import requests
 
 from cms_detect import UNIDENTIFIED as UNIDENTIFIED_CMS, detect_cms
 from plone_rss import (
+    ALBO_MODES,
     ApiPrefix,
     DEFAULT_MAX_ITEMS,
     DEFAULT_PORTAL_TYPES,
@@ -918,7 +919,7 @@ def build_server_limits(
 
 def is_albo_entry(entry: dict[str, object]) -> bool:
     """Return True for Albo Pretorio feeds, which sit alongside an entity's news feed."""
-    return entry.get(KEY_MODE) == SourceMode.HALLEY_ALBO.value
+    return entry.get(KEY_MODE) in {mode.value for mode in ALBO_MODES}
 
 
 def should_preserve_entry(entry: dict[str, object], target_regions: set[str]) -> bool:

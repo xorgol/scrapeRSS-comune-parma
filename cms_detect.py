@@ -29,6 +29,11 @@ STRONG_PATH_RULES: tuple[tuple[re.Pattern[str], str], ...] = tuple(
     for pattern, cms in (
         (r"/EG\d+/EGSCHTST\d+\.HBL$", "Halley"),
         (r"/po/elenco_news\.php$", "Halley"),
+        (r"/mc/mc_p_ricerca\.php$", "Halley"),
+        (r"/papca-ap$", "JCityGov (Maggioli)"),
+        (r"^/openweb/albo/", "OpenWeb"),
+        (r"/portale/albopretorio/", "Hypersic (APKAPPA)"),
+        (r"^/[^/]+/Albo/Albo$", "dgegovpa.it"),
         (r"^/it/(news|eventi)/feed/?$", "Municipium (Maggioli)"),
         (r"^/it/menu/news/?$", "Municipium (Maggioli)"),
         (r"^/it-it/feed-rss/", "ComWeb (ePublic)"),
@@ -95,7 +100,10 @@ def detect_cms(url: str, mode: str, ip: str | None = None) -> str:
     """Return the platform name for a feed, or UNIDENTIFIED."""
     if mode in MODE_CMS:
         return MODE_CMS[mode]
-    path = urlparse(url).path or "/"
+    parsed = urlparse(url)
+    if parsed.hostname == "albo.tinnvision.cloud":
+        return "TINN"
+    path = parsed.path or "/"
     for pattern, cms in STRONG_PATH_RULES:
         if pattern.search(path):
             return cms

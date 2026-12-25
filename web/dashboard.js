@@ -46,6 +46,7 @@
     wp_api: "WP API",
     plone_api: "Plone API",
     halley_albo: "Halley albo",
+    albo_html: "albo HTML",
   });
 
   const summaryEl = document.getElementById("dash-summary");

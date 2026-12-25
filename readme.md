@@ -6,9 +6,10 @@ Config-driven RSS 2.0 feed aggregator and generator for Italian regional, provin
 
 - Interactive multi-region & per-province news viewer (filter by region, province, entity, or keyword; browse national, regional, and per-province latest timelines; copy RSS URLs; or deep-link via `?region=<slug>`, `?region=<slug>&province=<prov>`, or `?feed=<slug>`): https://xorgol.github.io/scrapeRSS-comune-parma/
 - Coverage & feed health dashboard (official IndicePA vs covered comuni per province, native vs generated split, platform/CMS breakdown, build status, last-updated timestamps, and posting frequency): https://xorgol.github.io/scrapeRSS-comune-parma/dashboard.html
-- One-click nationwide OPML subscription bundle (all **7,019** configured feeds): https://xorgol.github.io/scrapeRSS-comune-parma/feeds.opml
+- One-click nationwide OPML subscription bundle (all **7,018** news feeds): https://xorgol.github.io/scrapeRSS-comune-parma/feeds.opml
+- Albo Pretorio (official notices) OPML bundle, kept separate from the news (**3,686** comuni): https://xorgol.github.io/scrapeRSS-comune-parma/albo-pretorio.opml
 
-**7,019** feeds are currently configured across **all 20 Italian regions** (covering **Regioni**, **Province & Città Metropolitane**, **Università & DSU**, and **Comuni** from IndicePA):
+**7,018** news feeds are currently configured across **all 20 Italian regions** (covering **Regioni**, **Province & Città Metropolitane**, **Università & DSU**, and **Comuni** from IndicePA):
 
 | Region | Feeds | Regione | Province / CM | Università / DSU | Comuni | Per-region OPML |
 | --- | ---: | ---: | ---: | ---: | ---: | --- |
@@ -17,7 +18,7 @@ Config-driven RSS 2.0 feed aggregator and generator for Italian regional, provin
 | Veneto | 547 | 0 | 5 | 3 | 539 | [veneto.opml](https://xorgol.github.io/scrapeRSS-comune-parma/opml/veneto.opml) |
 | Campania | 483 | 2 | 2 | 5 | 474 | [campania.opml](https://xorgol.github.io/scrapeRSS-comune-parma/opml/campania.opml) |
 | Sicilia | 381 | 1 | 5 | 5 | 370 | [sicilia.opml](https://xorgol.github.io/scrapeRSS-comune-parma/opml/sicilia.opml) |
-| Emilia-Romagna | 352 | 12 | 8 | 4 | 328 | [emilia-romagna.opml](https://xorgol.github.io/scrapeRSS-comune-parma/opml/emilia-romagna.opml) |
+| Emilia-Romagna | 351 | 12 | 8 | 4 | 327 | [emilia-romagna.opml](https://xorgol.github.io/scrapeRSS-comune-parma/opml/emilia-romagna.opml) |
 | Calabria | 342 | 1 | 0 | 2 | 339 | [calabria.opml](https://xorgol.github.io/scrapeRSS-comune-parma/opml/calabria.opml) |
 | Sardegna | 342 | 0 | 4 | 4 | 334 | [sardegna.opml](https://xorgol.github.io/scrapeRSS-comune-parma/opml/sardegna.opml) |
 | Lazio | 338 | 0 | 2 | 5 | 331 | [lazio.opml](https://xorgol.github.io/scrapeRSS-comune-parma/opml/lazio.opml) |
@@ -32,18 +33,17 @@ Config-driven RSS 2.0 feed aggregator and generator for Italian regional, provin
 | Basilicata | 103 | 1 | 0 | 0 | 102 | [basilicata.opml](https://xorgol.github.io/scrapeRSS-comune-parma/opml/basilicata.opml) |
 | Umbria | 89 | 1 | 1 | 0 | 87 | [umbria.opml](https://xorgol.github.io/scrapeRSS-comune-parma/opml/umbria.opml) |
 | Valle d'Aosta/Vallée d'Aoste | 70 | 0 | 0 | 0 | 70 | [valle-d-aosta-vallee-d-aoste.opml](https://xorgol.github.io/scrapeRSS-comune-parma/opml/valle-d-aosta-vallee-d-aoste.opml) |
-| **Total configured** | **7,019** | **25** | **59** | **57** | **6,878** | [feeds.opml](https://xorgol.github.io/scrapeRSS-comune-parma/feeds.opml) |
+| **Total configured** | **7,018** | **25** | **59** | **57** | **6,877** | [feeds.opml](https://xorgol.github.io/scrapeRSS-comune-parma/feeds.opml) |
 
 *(Note: During the Phase 5 full local build, `6,038/6,038` feeds succeeded in `9m29s` with `0` omitted across `47.41 MB` of generated static site output.)*
 
-Breakdown across all **7,019** configured feeds by extraction mode:
+Breakdown across all **7,018** configured news feeds by extraction mode:
 
 - **3,571** server-rendered Bootstrap Italia / Design Comuni Italia HTML feeds (`bootstrap_html`)
 - **2,901** official native RSS feeds linked directly in the viewer and OPML bundles (`native_rss`)
 - **336** OpenCity Italia / OpenPA API feeds (`opencity_api`)
 - **159** Lepida MyPortal REST API feeds (`myportal_api`)
 - **43** WordPress REST API feeds (`wp_api`)
-- **1** Halley Albo Pretorio feed (`halley_albo`)
 - **8** Plone / Volto REST API feeds (`plone_api`)
 
 > **Why are some entities still omitted?** Closed legacy CMS portals without public RSS, REST JSON, or standard Bootstrap Italia cards (`212` in Phase 5, `357` in Phase 4, `243` in Phase 3, `136` in Phase 2 excluding FVG, `17` in FVG, `64` in Phase 1, `6` in Emilia-Romagna) and unreachable hosts during discovery (`607` in Phase 5, `126` in Phase 4, `146` in Phase 3, `106` in Phase 2, `65` in Phase 1, `5` in Emilia-Romagna) are skipped.
@@ -118,7 +118,7 @@ Required per feed: `slug` (filename stem, `a-zA-Z0-9_-`), `title`, and `url`. Op
 
 | Field | Default | Description |
 | --- | --- | --- |
-| `mode` | `"auto"` | `"native_rss"`, `"plone_api"`, `"opencity_api"`, `"myportal_api"`, `"wp_api"`, `"bootstrap_html"`, `"halley_albo"`, or `"auto"`. |
+| `mode` | `"auto"` | `"native_rss"`, `"plone_api"`, `"opencity_api"`, `"myportal_api"`, `"wp_api"`, `"bootstrap_html"`, `"halley_albo"`, `"albo_html"`, or `"auto"`. |
 | `feed_url` | `null` | Required when `mode` is `"native_rss"`; linked directly without scraping. |
 | `province` | `""` | Two-letter province code (e.g. `"PR"`, `"RE"`) or curated group (`"Regione"`, `"Province"`, `"Università"`) in HTML/OPML. |
 | `region` | `"Emilia-Romagna"` | Region name used for top-level viewer filtering, regional `latest-<slug>.json`, and `opml/<slug>.opml`. |
@@ -135,6 +135,31 @@ Required per feed: `slug` (filename stem, `a-zA-Z0-9_-`), `title`, and `url`. Op
 ---
 
 ## How it works & compatibility notes
+
+### Albo Pretorio (official notices)
+
+**3,686** comuni also have an Albo Pretorio feed (`<slug>-albo-pretorio.rss`) with their determine, delibere, ordinanze and avvisi. These feeds have their own OPML bundle and stay out of the viewer's "latest" lists, `feeds.opml` and the regional OPML files.
+
+| Albo platform | Feeds |
+| --- | ---: |
+| Halley | 2,096 |
+| JCityGov (Maggioli) | 838 |
+| Hypersic (APKAPPA) | 409 |
+| OpenWeb | 201 |
+| dgegovpa.it | 82 |
+| TINN | 60 |
+
+- `halley_albo` reads Halley EG portals through their session commands; `albo_html` reads the other platforms' server-rendered lists. Both live in [`albo.py`](albo.py) and are never auto-detected.
+- Each feed carries the 20 most recent notices. Platforms without permalinks (Halley EG, dgegovpa.it, Hypersic, TINN) link to the albo page, with a fragment that keeps each item unique.
+- **Unofficial copies**: only the comune's own albo is authoritative, and every feed's description says so.
+- **Personal data**: every notice stays in the feed, so numbering matches the official list. For types that usually name private people (marriage banns, citizenship, service of documents, name changes, untraceable residents, conscription lists, ...), and for subjects containing "Sig."/"Sig.ra", a tax code or similar, the subject is replaced with "Oggetto disponibile sull'albo ufficiale"; only the number, type, dates and link are kept. This works on patterns, so names can still appear in ordinary acts, e.g. a payment to a professional.
+- At most 6 sessions run against one server at a time, because a few vendor servers host most albi.
+- To look for more albi (existing entries are kept):
+  ```bash
+  python3 discover_albo.py --links albo-links.json --report albo-report.json
+  python3 discover_region.py --retag-geo feeds.json
+  ```
+  It reads the albo link from each homepage and only adds an albo with a notice from the last 120 days. Siscom portals are skipped. Not supported yet: Urbi, Kibernetes, Siscom "Saturn", Asmenet, Albotelematico (Trentino) and the FVG regional albo.
 
 ### Platform (CMS) detection
 
@@ -156,7 +181,6 @@ python3 discover_region.py --retag-geo feeds.json
 - **Plone / Volto REST API (`plone_api`)**: Portals exposing `@search` JSON at `/++api++/@search` or `/api/@search` return structured titles, descriptions, and UTC-normalized `pubDate`s, with API prefixes stripped from item links.
 - **OpenCity Italia / OpenPA (`opencity_api`)**: Portals built on OpenCity expose recent articles via `/api/opendata/v2/content/search/...`.
 - **WordPress REST API (`wp_api`)**: WordPress sites (such as Provincia di Modena and Provincia di Reggio Emilia) expose JSON posts/custom post types under `/wp-json/wp/v2/<endpoint>`.
-- **Halley Albo Pretorio (`halley_albo`)**: Official notices (determine, delibere, ordinanze, avvisi) from Halley EG portals, as a separate feed next to the comune's news; Comune di Solignano is the first. To add another Halley comune (news URL containing `/EG0/EGSCHTST`), reuse its `en=` code: `https://<host>/EG0/EGHOMEPAGE.HBL?ss=1&F=MC09&en=<code>&freeze=1&P=`. Halley has no permalinks for single publications, so items open the albo page. Only notices currently on the albo are included, up to `max_items`. This mode is never auto-detected.
 - **Bootstrap Italia HTML fallback (`bootstrap_html`)**: Server-rendered `.card` and Bootstrap Italia 2 `<article class="it-card">` pages, Wemapp PA `/pageicardext/` card views (standard `.card-title` / `<a><h3 class="card-title">` wrappers, `<a class="card-title">`, Design Comuni Italia WordPress `h3/h4.title-small-semi-bold-big`, Kibernetes `.cmp-list-card-img__body-title`, and `.card-calendar` / Italian month dates) are parsed via BeautifulSoup with `?tipo=` taxonomy filters excluded and dated cards sorted newest-first (no Selenium or Chrome needed).
 - **Resilient parallel builds**: `.github/workflows/publish-feeds.yml` runs every 3 hours (`15 */3 * * *`) using `--workers 40` and `--fallback-base-url`, preserving previously published feeds on transient upstream errors and tolerating single-site outages.
 
