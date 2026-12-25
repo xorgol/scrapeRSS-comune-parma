@@ -45,6 +45,7 @@
     myportal_api: "MyPortal API",
     wp_api: "WP API",
     plone_api: "Plone API",
+    halley_albo: "Halley albo",
   });
 
   const summaryEl = document.getElementById("dash-summary");

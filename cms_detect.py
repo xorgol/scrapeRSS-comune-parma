@@ -20,6 +20,7 @@ MODE_CMS = {
     "myportal_api": "Lepida MyPortal",
     "wp_api": "WordPress",
     "plone_api": "Plone",
+    "halley_albo": "Halley",
 }
 
 # (regex on URL path, CMS) checked before the hosting network.

@@ -329,6 +329,16 @@
       "cms": "Halley"
     },
     {
+      "slug": "solignano-albo-pretorio",
+      "title": "Albo Pretorio Comune di Solignano",
+      "province": "PR",
+      "url": "https://www.comune.solignano.pr.it/EG0/EGHOMEPAGE.HBL?ss=1&F=MC09&en=eg260&freeze=1&P=",
+      "max_items": 100,
+      "mode": "halley_albo",
+      "region": "Emilia-Romagna",
+      "cms": "Halley"
+    },
+    {
       "slug": "alto-reno-terme",
       "title": "Novità Comune di Alto Reno Terme",
       "province": "BO",

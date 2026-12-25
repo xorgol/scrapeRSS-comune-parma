@@ -916,13 +916,18 @@ def build_server_limits(
     return {host: per_address[address] for host, address in addresses.items()}
 
 
+def is_albo_entry(entry: dict[str, object]) -> bool:
+    """Return True for Albo Pretorio feeds, which sit alongside an entity's news feed."""
+    return entry.get(KEY_MODE) == SourceMode.HALLEY_ALBO.value
+
+
 def should_preserve_entry(entry: dict[str, object], target_regions: set[str]) -> bool:
     """Return True if an existing feeds.json entry should be kept verbatim."""
     entry_region = str(entry.get("region") or DEFAULT_REGION).strip().lower()
     if entry_region not in target_regions:
         return True
 
-    if entry.get("slug") in CURATED_SLUGS:
+    if entry.get("slug") in CURATED_SLUGS or is_albo_entry(entry):
         return True
 
     return entry_region == DEFAULT_REGION.lower() and entry.get("province") in CURATED_GROUPS
@@ -955,6 +960,10 @@ def load_preserved_entries(
         normalized = dict(raw_entry)
         normalized.setdefault("region", DEFAULT_REGION)
         kept_entries.append(normalized)
+
+        # An albo feed must not stop discovery from finding the same host's news feed.
+        if is_albo_entry(normalized):
+            continue
 
         entry_region = str(normalized["region"]).strip().lower()
         if (include_all or entry_region in target_regions) and normalized.get("url"):
